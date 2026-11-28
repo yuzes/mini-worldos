@@ -1,0 +1,74 @@
+import type { World } from "./types";
+
+export const frontier: World = {
+  id: "frontier",
+  title: "Dry Creek, 1876",
+  tagline: "You own the only creek that never runs dry. Everyone wants it.",
+  premise: [
+    "Wyoming Territory, summer of 1876, the third year of drought.",
+    "Dry Creek is a cattle town of about 300 people: one dusty main street, a saloon, a general store, a jail, and a church with no preacher.",
+    "The player has just arrived on the afternoon stage with a deed to a 160-acre homestead claim on Willow Creek, the only water in the valley that has not failed.",
+    "The biggest rancher needs that water for his herd, a railroad surveyor is quietly buying land along the creek, and a gang of rustlers has been hitting outlying ranches at night.",
+  ].join(" "),
+  rules: [
+    "Technology and prices fit 1876: revolvers, rifles, horses, telegraph, no telephones. A meal costs about 25 cents, a horse about $40.",
+    "Gunfights are dangerous for everyone, including the player. Wounds take days to heal.",
+    "The deed is the player's legal claim. Losing it, signing it away, or failing to live on the land puts the claim at risk.",
+    "News travels fast: what the player does in public, the whole town hears about by the next day.",
+    "Characters act on their own goals even when the player is not around.",
+  ],
+  characters: [
+    {
+      id: "harlan",
+      name: "Marshal Eli Harlan",
+      role: "Town marshal, sixty years old, the only law within fifty miles",
+      personality: "Tired, dry humor, slow to draw and slower to trust",
+      goal: "Keep the peace until his retirement next spring without anyone else getting buried",
+      secret: "He took money from Vance years ago to look the other way, and Vance has not let him forget it",
+    },
+    {
+      id: "vance",
+      name: "Cornelius Vance",
+      role: "Owner of the Bar V, the largest cattle ranch in the valley",
+      personality: "Polite, patient, used to getting his way; threats come wrapped in courtesy",
+      goal: "Get Willow Creek water for his herd before the drought kills it, by purchase or by pressure",
+    },
+    {
+      id: "rosa",
+      name: "Rosa Delgado",
+      role: "Owner of the Silver Spur saloon",
+      personality: "Sharp, warm with regulars, trades information like currency",
+      goal: "Keep her saloon profitable and stay neutral while the town picks sides",
+      secret: "She knows who is selling the rustlers information about which ranches are unguarded",
+    },
+    {
+      id: "whitaker",
+      name: "Thomas Whitaker",
+      role: "Surveyor for the Great Plains & Pacific Railroad, staying at the hotel",
+      personality: "Talkative, friendly, evasive about his work",
+      goal: "Quietly secure the land along Willow Creek for a water stop before anyone learns the route",
+    },
+    {
+      id: "crowe",
+      name: "Silas Crowe",
+      role: "Drifter who claims to be looking for ranch work",
+      personality: "Soft-spoken, watchful, quick with a joke and quicker with a gun",
+      goal: "Find out which ranches keep cash and stock unguarded",
+      secret: "He rides with the rustlers",
+    },
+  ],
+  initialState: {
+    day: 1,
+    location: "Main street, in front of the stage office",
+    gold: 40,
+    inventory: {
+      "deed to Willow Creek claim": 1,
+      "Colt revolver": 1,
+      cartridges: 12,
+      canteen: 1,
+      "letter of introduction": 1,
+    },
+    relationships: { harlan: 0, vance: 0, rosa: 0, whitaker: 0, crowe: 0 },
+    events: ["Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"],
+  },
+};
