@@ -13,6 +13,9 @@ export type Character = {
   secret?: string; // optional: something they hide from the player
 };
 
+// A question shown while the player waits for the referee (step 2.8).
+export type Trivia = { question: string; answer: string };
+
 export type World = {
   id: string; // used in the URL: /world/[id]
   title: string;
@@ -20,5 +23,6 @@ export type World = {
   premise: string; // setting and the player's situation
   rules: string[]; // world-specific rules for the game master
   characters: Character[];
+  trivia: Trivia[]; // static, so waiting costs no extra model call
   initialState: WorldState;
 };

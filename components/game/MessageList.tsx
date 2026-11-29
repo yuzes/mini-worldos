@@ -1,8 +1,14 @@
 import type { Message } from "@/lib/game/types";
+import type { Trivia } from "@/lib/worlds/types";
+import TriviaCard from "./TriviaCard";
 
 // No "use client" needed: it is imported by GameScreen, so it already
 // runs in the browser. It has no state of its own; it just renders props.
-export default function MessageList({ messages }: { messages: Message[] }) {
+//
+// While the game master's reply is still empty (the referee is deciding), a
+// TriviaCard fills the bubble. Each turn adds a new <li> with a new key, so
+// React creates a new TriviaCard and a new random question every turn.
+export default function MessageList({ messages, trivia }: { messages: Message[]; trivia: Trivia[] }) {
   if (messages.length === 0) {
     return (
       <p className="mt-8 flex-1 text-zinc-500">What do you do? Try: “Walk into the Silver Spur and order a whiskey.”</p>
@@ -20,7 +26,7 @@ export default function MessageList({ messages }: { messages: Message[] }) {
               : "max-w-[90%] whitespace-pre-wrap leading-7"
           }
         >
-          {m.text || <span className="text-zinc-400">…</span>}
+          {m.text || <TriviaCard trivia={trivia} />}
         </li>
       ))}
     </ol>

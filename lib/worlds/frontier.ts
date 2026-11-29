@@ -59,6 +59,50 @@ export const frontier: World = {
       secret: "He rides with the rustlers",
     },
   ],
+  // Half real history around 1876, half in-game tips. Drafted by a model,
+  // reviewed by hand, then fixed here like the price list.
+  trivia: [
+    {
+      question: "Which territory was the first in the US to give women the vote?",
+      answer: "Wyoming Territory, in 1869. You are standing in it.",
+    },
+    {
+      question: "What new invention, patented in 1874, began fencing off the open range?",
+      answer: "Barbed wire, patented by Joseph Glidden.",
+    },
+    {
+      question: "Your Colt revolver's model came out in what year?",
+      answer: "1873: the Colt Single Action Army, soon called the Peacemaker.",
+    },
+    {
+      question: "Where was the golden spike driven to finish the first transcontinental railroad?",
+      answer: "Promontory Summit, Utah Territory, on May 10, 1869.",
+    },
+    {
+      question: "What put the Pony Express out of business after only 18 months?",
+      answer: "The transcontinental telegraph, finished in October 1861.",
+    },
+    {
+      question: "In 1873, Levi Strauss and Jacob Davis patented what?",
+      answer: "Work pants reinforced with copper rivets: the first blue jeans.",
+    },
+    {
+      question: "How much does a night at the Dry Creek hotel cost?",
+      answer: "75 cents. A whiskey at the Silver Spur is 15.",
+    },
+    {
+      question: "What is the only way to restore your stamina?",
+      answer: "A full night's sleep. It also moves the story to the next day.",
+    },
+    {
+      question: "Why does everyone in town care about your deed?",
+      answer: "Willow Creek is the only water in the valley that has not run dry.",
+    },
+    {
+      question: "Can you buy a horse on your first day?",
+      answer: "Not yet: the cheapest horse is $45, and you arrived with $40.",
+    },
+  ],
   initialState: {
     day: 1,
     location: "Main street, in front of the stage office",

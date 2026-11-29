@@ -11,7 +11,7 @@ export type Message = {
 // the server: anything passed to a Client Component is visible in devtools.
 export type PublicCharacter = Pick<Character, "id" | "name" | "role">;
 
-export type PublicWorld = Pick<World, "id" | "title" | "premise"> & {
+export type PublicWorld = Pick<World, "id" | "title" | "premise" | "trivia"> & {
   characters: PublicCharacter[];
   initialState: WorldState;
 };
@@ -21,6 +21,7 @@ export function toPublicWorld(world: World): PublicWorld {
     id: world.id,
     title: world.title,
     premise: world.premise,
+    trivia: world.trivia,
     characters: world.characters.map(({ id, name, role }) => ({ id, name, role })),
     initialState: world.initialState,
   };

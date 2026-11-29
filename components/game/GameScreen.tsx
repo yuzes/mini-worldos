@@ -77,7 +77,7 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
       <section className="flex min-h-[70vh] flex-col">
         <h1 className="text-2xl font-semibold">{world.title}</h1>
         <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{world.premise}</p>
-        <MessageList messages={messages} />
+        <MessageList messages={messages} trivia={world.trivia} />
         {error && <p className="mt-4 text-sm text-red-600">{error} Try again.</p>}
         <ActionInput onSubmit={handleAction} disabled={isStreaming} />
       </section>
