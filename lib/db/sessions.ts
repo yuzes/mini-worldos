@@ -10,11 +10,19 @@ export type Session = {
   worldId: string;
   state: WorldState;
   summary: string;
+  summaryThrough: number; // turns 1..summaryThrough are in `summary`
   turnCount: number;
 };
 
-type SessionRow = { id: string; world_id: string; state: unknown; summary: string; turn_count: number };
-const SESSION_COLUMNS = "id, world_id, state, summary, turn_count";
+type SessionRow = {
+  id: string;
+  world_id: string;
+  state: unknown;
+  summary: string;
+  summary_through: number;
+  turn_count: number;
+};
+const SESSION_COLUMNS = "id, world_id, state, summary, summary_through, turn_count";
 
 // The database hands back plain JSON: check the state before trusting it.
 function toSession(row: SessionRow): Session {
@@ -23,6 +31,7 @@ function toSession(row: SessionRow): Session {
     worldId: row.world_id,
     state: WorldStateSchema.parse(row.state),
     summary: row.summary,
+    summaryThrough: row.summary_through,
     turnCount: row.turn_count,
   };
 }
@@ -55,6 +64,30 @@ export async function getRecentTurns(sessionId: string, limit: number): Promise<
   return (data ?? [])
     .reverse()
     .map((r) => ({ turnNumber: r.turn_number, playerText: r.player_text, narration: r.narration }));
+}
+
+// Turns from `fromTurn` to `toTurn` (inclusive), oldest first.
+export async function getTurnRange(sessionId: string, fromTurn: number, toTurn: number): Promise<TurnText[]> {
+  const { data, error } = await db()
+    .from("turns")
+    .select("turn_number, player_text, narration")
+    .eq("session_id", sessionId)
+    .gte("turn_number", fromTurn)
+    .lte("turn_number", toTurn)
+    .order("turn_number", { ascending: true });
+  if (error) throw new Error(`getTurnRange: ${error.message}`);
+  return (data ?? []).map((r) => ({ turnNumber: r.turn_number, playerText: r.player_text, narration: r.narration }));
+}
+
+// Stores a new summary covering turns 1..newThrough, but only if nobody else
+// moved the summary since we read it (same optimistic lock as saveTurn).
+export async function saveSummary(sessionId: string, oldThrough: number, newThrough: number, summary: string) {
+  const { error } = await db()
+    .from("sessions")
+    .update({ summary, summary_through: newThrough })
+    .eq("id", sessionId)
+    .eq("summary_through", oldThrough);
+  if (error) throw new Error(`saveSummary: ${error.message}`);
 }
 
 export type TurnToSave = {

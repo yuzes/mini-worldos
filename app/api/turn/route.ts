@@ -1,17 +1,26 @@
 import { streamText } from "ai";
+import { after } from "next/server";
 import { z } from "zod";
 import { getWorld } from "@/lib/worlds";
 import { buildInstructions } from "@/lib/game/prompt";
-import { getTurnModel, costUsd } from "@/lib/ai/models";
+import { getTurnModel, costUsd, MODELS } from "@/lib/ai/models";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
 import { encodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
 import { turnsToModelHistory } from "@/lib/game/history";
-import { getRecentTurns, getSession, saveTurn, TurnConflictError, type Session } from "@/lib/db/sessions";
+import {
+  getRecentTurns,
+  getSession,
+  getTurnRange,
+  saveSummary,
+  saveTurn,
+  TurnConflictError,
+  type Session,
+} from "@/lib/db/sessions";
+import { MAX_UNSUMMARIZED_TURNS, planSummary, summarize } from "@/lib/game/memory";
 
 // Vercel stops the function after this many seconds.
 export const maxDuration = 30;
 
-const MAX_HISTORY_TURNS = 10; // past turns sent to the model; caps cost
 const MAX_ACTION_CHARS = 500; // longest player action we accept
 
 // The browser sends only which game and what the player does. State and
@@ -41,7 +50,9 @@ export async function POST(req: Request) {
   let pastTurns;
   try {
     session = await getSession(sessionId);
-    pastTurns = session ? await getRecentTurns(session.id, MAX_HISTORY_TURNS) : [];
+    // Word for word: every turn not yet folded into the summary (8 to 17).
+    const unsummarized = session ? Math.min(session.turnCount - session.summaryThrough, MAX_UNSUMMARIZED_TURNS) : 0;
+    pastTurns = session && unsummarized > 0 ? await getRecentTurns(session.id, unsummarized) : [];
   } catch (error) {
     log("turn_error", { stage: "load", sessionId, message: errorMessage(error) });
     return Response.json({ error: "Saved games are unavailable right now." }, { status: 503 });
@@ -60,7 +71,7 @@ export async function POST(req: Request) {
   // 1. Referee: propose a state change, validate it, retry once if needed.
   let resolution: TurnResolution;
   try {
-    resolution = await resolveTurn({ world, state: session.state, history, model: turnModel });
+    resolution = await resolveTurn({ world, state: session.state, summary: session.summary, history, model: turnModel });
   } catch (error) {
     log("turn_error", { stage: "resolve", model: turnModel.id, sessionId, message: errorMessage(error) });
     return unavailable();
@@ -83,7 +94,7 @@ export async function POST(req: Request) {
   const result = streamText({
     model: turnModel.model,
     providerOptions: turnModel.providerOptions,
-    instructions: buildInstructions(world, resolution.state, resolution.outcome),
+    instructions: buildInstructions(world, resolution.state, resolution.outcome, session.summary),
     messages: history,
     maxOutputTokens: 600,
     temperature: turnModel.temperature,
@@ -110,7 +121,8 @@ export async function POST(req: Request) {
   //    end the response: the browser applies the new state only after a
   //    complete stream, so screen and database always agree.
   const encoder = new TextEncoder();
-  const savedSession = session; // narrowed to Session for the closure below
+  const savedSession = session; // narrowed to Session for the closures below
+  let saved = false;
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
       controller.enqueue(encoder.encode(first.value));
@@ -170,11 +182,41 @@ export async function POST(req: Request) {
         outputTokens: resolution.outputTokens + (usage.outputTokens ?? 0),
         costUsd: totalCost,
       });
+      saved = true;
       controller.close();
     },
     async cancel() {
       await iterator.return?.(); // the player left: stop generating (and paying); nothing is saved
     },
+  });
+
+  // 4. After the response has finished: fold old turns into the summary if
+  //    it is time. The player never waits for this. `after` also runs when the
+  //    turn failed, so check that it was saved first.
+  after(async () => {
+    if (!saved) return;
+    const turnCount = savedSession.turnCount + 1;
+    const plan = planSummary(turnCount, savedSession.summaryThrough);
+    if (!plan) return;
+    try {
+      const turns = await getTurnRange(savedSession.id, plan.from, plan.to);
+      const s = await summarize({ world, previousSummary: savedSession.summary, turns, model: MODELS.cheap });
+      await saveSummary(savedSession.id, savedSession.summaryThrough, plan.to, s.summary);
+      log("summary", {
+        sessionId,
+        model: MODELS.cheap.id,
+        turns: `${plan.from}-${plan.to}`,
+        words: s.summary.split(/\s+/).length,
+        ms: s.ms,
+        inputTokens: s.inputTokens,
+        outputTokens: s.outputTokens,
+        costUsd: costUsd(MODELS.cheap.id, s.inputTokens, s.outputTokens),
+      });
+    } catch (error) {
+      // Not fatal: the next turns still send the raw history (up to the cap),
+      // and the summary is retried after the next turn.
+      log("turn_error", { stage: "summary", sessionId, message: errorMessage(error) });
+    }
   });
 
   return new Response(body, {

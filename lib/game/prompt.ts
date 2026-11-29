@@ -3,7 +3,12 @@ import { formatMoney } from "@/lib/game/state";
 
 // Builds the instructions (system prompt) for one turn. Runs only on the
 // server, so it may include character goals and secrets.
-export function buildInstructions(world: World, state: WorldState, outcome: string): string {
+// Earlier turns that no longer fit in the conversation, as one summary.
+function storySoFar(summary: string): string {
+  return summary.trim() ? `\n## Story so far (summary of earlier turns)\n${summary.trim()}\n` : "";
+}
+
+export function buildInstructions(world: World, state: WorldState, outcome: string, summary = ""): string {
   const characters = world.characters
     .map((c) => {
       const lines = [
@@ -30,6 +35,7 @@ never state them outright. Let them leak only through actions and clues the
 story has earned.
 ${characters}
 
+${storySoFar(summary)}
 ## Current state (authoritative)
 ${JSON.stringify({ ...state, moneyCents: undefined, money: formatMoney(state.moneyCents) }, null, 2)}
 
@@ -50,7 +56,7 @@ ${outcome}
 }
 
 // Instructions for the referee call. Starter version: step 2.4 rewrites it.
-export function buildResolveInstructions(world: World, state: WorldState): string {
+export function buildResolveInstructions(world: World, state: WorldState, summary = ""): string {
   const characters = world.characters
     .map((c) => `- id "${c.id}": ${c.name}, ${c.role}. Goal: ${c.goal}.${c.secret ? ` Secret: ${c.secret}.` : ""}`)
     .join("\n");
@@ -68,6 +74,7 @@ ${world.rules.map((r) => `- ${r}`).join("\n")}
 ## Characters (ids are exact)
 ${characters}
 
+${storySoFar(summary)}
 ## Current state
 ${JSON.stringify(state, null, 2)}
 (moneyCents is in cents: 4000 means $40.00.)
@@ -126,3 +133,24 @@ ${JSON.stringify(state, null, 2)}
   about the creek by Sunday".`;
 }
 
+
+// Instructions for folding older turns into the running summary.
+export function buildSummaryInstructions(world: World): string {
+  return `You keep the memory of a text adventure: "${world.title}". Merge the
+previous summary and the turns below into one updated summary that the game
+master will read instead of those turns.
+
+Keep:
+- promises, deals, threats and debts, and who made them
+- what characters said, asked for or revealed, and how each one now treats
+  the player and why
+- open threads: plans, appointments, unanswered questions
+- places and people that matter for what comes next
+
+Drop: descriptions, weather, small purchases, anything the story will not
+need again. Money, inventory, stamina and the day are tracked elsewhere.
+
+Write at most 200 words, past tense, about "the player". Plain sentences, no
+headings. Never invent anything, and include a character's secret only if the
+player actually learned it.`;
+}

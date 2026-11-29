@@ -10,7 +10,8 @@ create table public.sessions (
   id          uuid primary key default gen_random_uuid(),
   world_id    text not null,
   state       jsonb not null,                -- current WorldState
-  summary     text not null default '',      -- compressed memory (step 2.11)
+  summary     text not null default '',      -- compressed memory of older turns
+  summary_through integer not null default 0, -- turns 1..N are folded into summary
   turn_count  integer not null default 0,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()

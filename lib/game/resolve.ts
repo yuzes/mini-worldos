@@ -31,6 +31,7 @@ export type ProposeResult = {
 export async function proposeResolution(args: {
   world: World;
   state: WorldState;
+  summary?: string;
   history: ModelMessage[];
   model: ModelConfig;
 }): Promise<ProposeResult> {
@@ -39,7 +40,7 @@ export async function proposeResolution(args: {
     const result = await generateText({
       model: args.model.model,
       providerOptions: args.model.providerOptions,
-      instructions: buildResolveInstructions(args.world, args.state),
+      instructions: buildResolveInstructions(args.world, args.state, args.summary),
       messages: args.history,
       output: Output.object({ schema: ResolutionSchema }),
       maxOutputTokens: 500,
@@ -90,7 +91,7 @@ type ProposeFn = typeof proposeResolution;
 
 // `propose` is a parameter so tests can pass a fake model.
 export async function resolveTurn(
-  args: { world: World; state: WorldState; history: ModelMessage[]; model: ModelConfig },
+  args: { world: World; state: WorldState; summary?: string; history: ModelMessage[]; model: ModelConfig },
   propose: ProposeFn = proposeResolution,
 ): Promise<TurnResolution> {
   const characterIds = args.world.characters.map((c) => c.id);
