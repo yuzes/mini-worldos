@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 
 type Props = {
-  onSubmit: (text: string) => void; // ~ Kotlin (String) -> Unit
+  // ~ Kotlin suspend (String) -> Boolean; false means the turn failed
+  onSubmit: (text: string) => Promise<boolean>;
   disabled?: boolean;
 };
 
@@ -11,12 +12,13 @@ export default function ActionInput({ onSubmit, disabled = false }: Props) {
   // "Controlled input": React state is the source of truth for the text box.
   const [text, setText] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); // stop the browser from reloading the page
     const trimmed = text.trim();
     if (!trimmed || disabled) return;
-    onSubmit(trimmed);
-    setText("");
+    setText(""); // clear right away so the box feels responsive
+    const ok = await onSubmit(trimmed);
+    if (!ok) setText(trimmed); // the turn failed: give the player their text back
   }
 
   return (

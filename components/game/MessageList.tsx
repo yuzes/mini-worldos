@@ -20,7 +20,7 @@ export default function MessageList({ messages }: { messages: Message[] }) {
               : "max-w-[90%] whitespace-pre-wrap leading-7"
           }
         >
-          {m.text}
+          {m.text || <span className="text-zinc-400">…</span>}
         </li>
       ))}
     </ol>
