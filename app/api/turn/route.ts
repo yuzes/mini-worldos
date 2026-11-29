@@ -86,7 +86,7 @@ export async function POST(req: Request) {
   const result = streamText({
     model: turnModel.model,
     providerOptions: turnModel.providerOptions,
-    instructions: buildInstructions(world, state),
+    instructions: buildInstructions(world, resolution.state, resolution.outcome),
     messages: history,
     maxOutputTokens: 600,
     temperature: turnModel.temperature,
