@@ -1,5 +1,5 @@
 import type { PublicCharacter } from "@/lib/game/types";
-import { formatMoney } from "@/lib/game/state";
+import { formatMoney, LIMITS } from "@/lib/game/state";
 import type { WorldState } from "@/lib/worlds/types";
 
 type Props = { state: WorldState; characters: PublicCharacter[] };
@@ -10,6 +10,17 @@ export default function StatePanel({ state, characters }: Props) {
       <h2 className="font-medium">Day {state.day}</h2>
       <p className="mt-1 text-zinc-600 dark:text-zinc-400">{state.location}</p>
       <p className="mt-3">{formatMoney(state.moneyCents)}</p>
+
+      {/*
+        TODO(you, stamina e): show stamina as a bar, e.g. "Stamina 80 / 100" above it.
+          - Percentage: state.stamina / LIMITS.maxStamina * 100
+          - A bar is two divs: an outer track (full width, light gray, rounded,
+            fixed height like h-2) and an inner fill whose width is the percentage:
+            style={{ width: `${percent}%` }}. Tailwind cannot build class names
+            from runtime numbers, so the width goes in `style`, not in className.
+          - Optional: a different fill color when stamina is low (e.g. <= 20),
+            so the player sees "you need to sleep" before an action fails.
+      */}
 
       <h3 className="mt-4 font-medium">Inventory</h3>
       <ul className="mt-1 text-zinc-600 dark:text-zinc-400">

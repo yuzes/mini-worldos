@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { decodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
 import type { Message, PublicWorld } from "@/lib/game/types";
 import type { WorldState } from "@/lib/worlds/types";
 import MessageList from "./MessageList";
@@ -10,7 +11,7 @@ import StatePanel from "./StatePanel";
 // The one stateful component on the page. Children only receive props.
 export default function GameScreen({ world }: { world: PublicWorld }) {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [state] = useState<WorldState>(world.initialState); // setter comes in stage 2
+  const [state, setState] = useState<WorldState>(world.initialState);
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,6 +41,9 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
         throw new Error(data?.error ?? `Request failed (${res.status}).`);
       }
 
+      // The state after this turn, sent by the server in a response header.
+      const newState = decodeStateHeader(res.headers.get(STATE_HEADER));
+
       // Read the response body chunk by chunk, like collecting a Kotlin Flow.
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let received = "";
@@ -51,6 +55,12 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
         setMessages((prev) => prev.map((m) => (m.id === gmId ? { ...m, text: snapshot } : m)));
       }
       if (!received.trim()) throw new Error("The game master had nothing to say.");
+
+      // Only now, once the turn has succeeded: if the stream had failed, the
+      // catch below rolls the turn back and the state must not change either.
+      if (newState) {
+        setState(newState);
+      }
       return true;
     } catch (e) {
       // Roll back this turn so the player can try again.

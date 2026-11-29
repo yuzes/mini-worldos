@@ -4,7 +4,8 @@ import { getWorld } from "@/lib/worlds";
 import { buildInstructions } from "@/lib/game/prompt";
 import { getTurnModel, costUsd } from "@/lib/ai/models";
 import { WorldStateSchema } from "@/lib/game/state";
-import { resolveTurn } from "@/lib/game/resolve";
+import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
+import { encodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
 
 // Vercel stops the function after this many seconds.
 export const maxDuration = 30;
@@ -64,8 +65,19 @@ export async function POST(req: Request) {
   const turnModel = getTurnModel();
 
   // Referee: propose a state change, validate it, retry once if needed.
-  // Not yet used by the narration (step 2.5) or sent to the browser (2.6).
-  const resolution = await resolveTurn({ world, state, history, model: turnModel });
+  let resolution: TurnResolution;
+  try {
+    resolution = await resolveTurn({ world, state, history, model: turnModel });
+  } catch (error) {
+    // Network, auth or outage on the referee call: a clean 502, not a crash.
+    log("turn_error", {
+      model: turnModel.id,
+      worldId,
+      stage: "resolve",
+      message: error instanceof Error ? error.message : String(error),
+    });
+    return Response.json({ error: "The game master is unavailable right now." }, { status: 502 });
+  }
   log("resolve", {
     model: turnModel.id,
     status: resolution.status,
@@ -144,5 +156,11 @@ export async function POST(req: Request) {
       await iterator.return?.(); // the player left: stop generating (and paying)
     },
   });
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      // The state after this turn; the browser updates its panel from it.
+      [STATE_HEADER]: encodeStateHeader(resolution.state),
+    },
+  });
 }
