@@ -60,7 +60,7 @@ export const frontier: World = {
   initialState: {
     day: 1,
     location: "Main street, in front of the stage office",
-    gold: 40,
+    moneyCents: 4000, // $40.00
     inventory: {
       "deed to Willow Creek claim": 1,
       "Colt revolver": 1,

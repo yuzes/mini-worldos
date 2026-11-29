@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getWorld } from "@/lib/worlds";
 import { buildInstructions } from "@/lib/game/prompt";
 import { getTurnModel, costUsd } from "@/lib/ai/models";
+import { WorldStateSchema } from "@/lib/game/state";
 
 // Vercel stops the function after this many seconds.
 export const maxDuration = 30;
@@ -17,21 +18,13 @@ const MessageSchema = z.object({
   text: z.string().max(4000),
 });
 
-// Stage 1 trusts the state the browser sends. Stage 2 moves the source of
-// truth to the server (Supabase) and validates every change the model makes.
-const StateSchema = z.object({
-  day: z.number().int().min(1),
-  location: z.string().max(200),
-  gold: z.number().min(0),
-  inventory: z.record(z.string(), z.number().int().min(0)),
-  relationships: z.record(z.string(), z.number().min(-10).max(10)),
-  events: z.array(z.string().max(300)).max(50),
-});
+// For now the browser sends the state; the schema is shared with the rest of
+// the app. Later in stage 2 the server (Supabase) becomes the source of truth.
 
 const BodySchema = z.object({
   worldId: z.string().max(100),
   messages: z.array(MessageSchema).min(1).max(200),
-  state: StateSchema,
+  state: WorldStateSchema,
 });
 
 function log(event: string, data: Record<string, unknown>) {

@@ -1,6 +1,8 @@
-// Shapes shared by every world. Plain TypeScript types for now;
-// in stage 2 WorldState moves to a zod schema so the server can
-// validate what the model returns at runtime.
+// Shapes shared by every world. WorldState is defined by a zod schema in
+// lib/game/state.ts (runtime validation + type); it is re-exported here.
+import type { WorldState } from "@/lib/game/state";
+
+export type { WorldState };
 
 export type Character = {
   id: string; // stable key, also used in WorldState.relationships
@@ -9,15 +11,6 @@ export type Character = {
   personality: string; // how they talk and act
   goal: string; // what they want; drives their choices
   secret?: string; // optional: something they hide from the player
-};
-
-export type WorldState = {
-  day: number;
-  location: string;
-  gold: number; // dollars; can never go below 0
-  inventory: Record<string, number>; // item name -> count
-  relationships: Record<string, number>; // character id -> -10..10
-  events: string[]; // key facts the story must not forget
 };
 
 export type World = {

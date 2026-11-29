@@ -1,4 +1,5 @@
 import type { PublicCharacter } from "@/lib/game/types";
+import { formatMoney } from "@/lib/game/state";
 import type { WorldState } from "@/lib/worlds/types";
 
 type Props = { state: WorldState; characters: PublicCharacter[] };
@@ -8,7 +9,7 @@ export default function StatePanel({ state, characters }: Props) {
     <aside className="h-fit rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800">
       <h2 className="font-medium">Day {state.day}</h2>
       <p className="mt-1 text-zinc-600 dark:text-zinc-400">{state.location}</p>
-      <p className="mt-3">${state.gold}</p>
+      <p className="mt-3">{formatMoney(state.moneyCents)}</p>
 
       <h3 className="mt-4 font-medium">Inventory</h3>
       <ul className="mt-1 text-zinc-600 dark:text-zinc-400">
