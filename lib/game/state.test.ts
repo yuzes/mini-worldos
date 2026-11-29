@@ -9,6 +9,7 @@ const base: WorldState = {
   inventory: { "Colt revolver": 1, cartridges: 12 },
   relationships: { rosa: 0, vance: 0 },
   events: ["Arrived in Dry Creek"],
+  stamina: 100
 };
 const change = (c: Partial<StateChange>): StateChange => ({ ...NO_CHANGE, ...c });
 
@@ -68,6 +69,51 @@ describe("applyStateChange", () => {
     const r = applyStateChange(full, change({ newEvents: ["newest"] }), ids);
     expect(r.ok && r.state.events.length).toBe(50);
     expect(r.ok && r.state.events.at(-1)).toBe("newest");
+  });
+});
+
+describe("itemsUsed", () => {
+  it("rejects an action that needs an item the player does not carry", () => {
+    const r = applyStateChange(base, change({ itemsUsed: ["dynamite"] }), ids);
+    expect(r).toEqual({ ok: false, errors: ['Action needs "dynamite", which the player does not carry'] });
+  });
+
+  it("allows using an item the player carries, without losing it", () => {
+    const r = applyStateChange(base, change({ itemsUsed: ["Colt revolver"] }), ids);
+    expect(r.ok && r.state.inventory["Colt revolver"]).toBe(1);
+  });
+
+  it("allows buying an item and using it in the same turn", () => {
+    const r = applyStateChange(
+      base,
+      change({ moneyCentsDelta: -30, itemsGained: [{ item: "rope", count: 1 }], itemsUsed: ["rope"] }),
+      ids,
+    );
+    expect(r.ok).toBe(true);
+  });
+});
+
+describe("stamina", () => {
+  it("spends stamina, and stops at 0 instead of going negative", () => {
+    const r1 = applyStateChange(base, change({ staminaDelta: -20 }), ids);
+    expect(r1.ok && r1.state.stamina).toBe(80);
+    const tired = { ...base, stamina: 5 };
+    const r2 = applyStateChange(tired, change({ staminaDelta: -20 }), ids);
+    expect(r2.ok && r2.state.stamina).toBe(0);
+  });
+
+  it("lets an exhausted player do nothing but sleep", () => {
+    const exhausted = { ...base, stamina: 0 };
+    expect(applyStateChange(exhausted, change({ moneyCentsDelta: -15 }), ids).ok).toBe(false);
+    expect(applyStateChange(exhausted, NO_CHANGE, ids).ok).toBe(true);
+    const r = applyStateChange(exhausted, change({ slept: true }), ids);
+    expect(r.ok && r.state.stamina).toBe(100);
+  });
+
+  it("sleeping restores full stamina and moves to the next day, once", () => {
+    const r = applyStateChange({ ...base, stamina: 30 }, change({ slept: true, daysPassed: 1 }), ids);
+    expect(r.ok && r.state.stamina).toBe(100);
+    expect(r.ok && r.state.day).toBe(2); // not 3
   });
 });
 

@@ -4,6 +4,7 @@ import { getWorld } from "@/lib/worlds";
 import { buildInstructions } from "@/lib/game/prompt";
 import { getTurnModel, costUsd } from "@/lib/ai/models";
 import { WorldStateSchema } from "@/lib/game/state";
+import { resolveTurn } from "@/lib/game/resolve";
 
 // Vercel stops the function after this many seconds.
 export const maxDuration = 30;
@@ -61,6 +62,24 @@ export async function POST(req: Request) {
   }));
 
   const turnModel = getTurnModel();
+
+  // Referee: propose a state change, validate it, retry once if needed.
+  // Not yet used by the narration (step 2.5) or sent to the browser (2.6).
+  const resolution = await resolveTurn({ world, state, history, model: turnModel });
+  log("resolve", {
+    model: turnModel.id,
+    status: resolution.status,
+    attempts: resolution.attempts,
+    errors: resolution.errors,
+    outcome: resolution.outcome,
+    change: resolution.change,
+    stamina: resolution.state.stamina,
+    ms: resolution.ms,
+    inputTokens: resolution.inputTokens,
+    outputTokens: resolution.outputTokens,
+    costUsd: costUsd(turnModel.id, resolution.inputTokens, resolution.outputTokens),
+  });
+
   const startedAt = Date.now();
   let firstChunkMs: number | null = null;
 

@@ -13,6 +13,8 @@ export const LIMITS = {
   maxNewEventsPerTurn: 3,
   maxDaysPerTurn: 7,
   maxItemCount: 999,
+  maxStamina: 100,
+  maxStaminaCostPerTurn: 20
 } as const;
 
 export const WorldStateSchema = z.object({
@@ -29,6 +31,7 @@ export const WorldStateSchema = z.object({
     z.number().int().min(LIMITS.relationship.min).max(LIMITS.relationship.max),
   ),
   events: z.array(z.string().min(1).max(300)).max(LIMITS.maxEvents),
+  stamina: z.number().int().min(0).max(LIMITS.maxStamina)
 });
 
 export type WorldState = z.infer<typeof WorldStateSchema>;
@@ -77,6 +80,21 @@ export const StateChangeSchema = z.object({
     .max(LIMITS.maxNewEventsPerTurn)
     .describe("Key facts the story must remember later; usually empty"),
   daysPassed: z.number().int().min(0).max(LIMITS.maxDaysPerTurn).describe("Usually 0"),
+  staminaDelta: z
+    .number()
+    .int()
+    .min(-LIMITS.maxStaminaCostPerTurn)
+    .max(0)
+    .describe("Stamina spent this turn: 0 or negative, e.g. -1 for talking, -20 for a fight. Never positive; report sleep with `slept`."),
+  slept: z
+    .boolean().describe("True if the player sleeps through the night this turn"),
+  itemsUsed: z
+    .array(z.string().min(1).max(100))
+    .max(5)
+    .describe(
+      "Exact names of every inventory item the action needs, whether or not it is used up: " +
+        "shooting needs 'Colt revolver' and 'cartridges'. Empty if the action needs no item.",
+    ),
 });
 
 export type StateChange = z.infer<typeof StateChangeSchema>;
@@ -89,6 +107,9 @@ export const NO_CHANGE: StateChange = {
   relationshipChanges: [],
   newEvents: [],
   daysPassed: 0,
+  staminaDelta: 0,
+  slept: false,
+  itemsUsed: [],
 };
 
 // ---------------------------------------------------------------------------
@@ -119,6 +140,13 @@ export function applyStateChange(
   for (const { item, count } of change.itemsGained) {
     inventory[item] = Math.min((inventory[item] ?? 0) + count, LIMITS.maxItemCount);
   }
+  // Every item the action needs must be carried. This closes the hole where
+  // the model lets the player use something without listing it as lost.
+  for (const item of change.itemsUsed) {
+    if (!Object.hasOwn(inventory, item)) {
+      errors.push(`Action needs "${item}", which the player does not carry`);
+    }
+  }
   for (const { item, count } of change.itemsLost) {
     const have = Object.hasOwn(inventory, item) ? inventory[item] : 0;
     if (have < count) {
@@ -141,15 +169,27 @@ export function applyStateChange(
     relationships[characterId] = Math.max(LIMITS.relationship.min, Math.min(LIMITS.relationship.max, next));
   }
 
+  // Stamina: at 0 the player can only sleep. A turn that costs more than is
+  // left still happens and leaves the player at 0 (they push through).
+  if (state.stamina === 0 && !change.slept && !isNoChange(change)) {
+    errors.push("The player is exhausted (stamina 0) and can only sleep");
+  }
+  const stamina = change.slept
+    ? LIMITS.maxStamina
+    : Math.max(0, state.stamina + change.staminaDelta);
+
   if (errors.length > 0) return { ok: false, errors };
 
   const next: WorldState = {
-    day: state.day + change.daysPassed,
+    // A night's sleep moves to the next day. Max, not sum: a model that sets
+    // both slept and daysPassed=1 must not skip two days.
+    day: state.day + Math.max(change.daysPassed, change.slept ? 1 : 0),
     location: change.location ?? state.location,
     moneyCents,
     inventory,
     relationships,
     events: [...state.events, ...change.newEvents].slice(-LIMITS.maxEvents),
+    stamina,
   };
 
   // Final safety net: whatever happened above, never hand back a state that
@@ -159,6 +199,11 @@ export function applyStateChange(
     return { ok: false, errors: checked.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`) };
   }
   return { ok: true, state: checked.data };
+}
+
+// True when a change does nothing at all (what an exhausted player may do).
+function isNoChange(change: StateChange): boolean {
+  return JSON.stringify(change) === JSON.stringify(NO_CHANGE);
 }
 
 export function formatMoney(cents: number): string {

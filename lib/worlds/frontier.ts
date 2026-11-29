@@ -11,7 +11,9 @@ export const frontier: World = {
     "The biggest rancher needs that water for his herd, a railroad surveyor is quietly buying land along the creek, and a gang of rustlers has been hitting outlying ranches at night.",
   ].join(" "),
   rules: [
-    "Technology and prices fit 1876: revolvers, rifles, horses, telegraph, no telephones. A meal costs about 25 cents, a horse about $40.",
+    "Technology fits 1876: revolvers, rifles, horses, telegraph, no telephones.",
+    "Prices (cents): beer 5, whiskey 15, meal 25, bath 25, hotel room per night 75, box of 50 cartridges 100, telegram 50, canteen 50, rope 30.",
+    "Big purchases (dollars): revolver $12, rifle $18, saddle $25, horse $45 to $80, stage ticket $10 per 100 miles.",
     "Gunfights are dangerous for everyone, including the player. Wounds take days to heal.",
     "The deed is the player's legal claim. Losing it, signing it away, or failing to live on the land puts the claim at risk.",
     "News travels fast: what the player does in public, the whole town hears about by the next day.",
@@ -70,5 +72,6 @@ export const frontier: World = {
     },
     relationships: { harlan: 0, vance: 0, rosa: 0, whitaker: 0, crowe: 0 },
     events: ["Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"],
+    stamina: 100,
   },
 };
