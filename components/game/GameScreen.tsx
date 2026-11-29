@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { decodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
-import { useEffect } from "react" 
-import { loadOrStartSession, startNewSession } from "@/lib/game/session-client"
+import { goToUnlock, loadOrStartSession, startNewSession } from "@/lib/game/session-client";
+import { useLanguage } from "@/lib/game/use-language";
+import { uiText } from "@/lib/i18n";
 import type { Message, PublicWorld } from "@/lib/game/types";
 import type { WorldState } from "@/lib/worlds/types";
 import MessageList from "./MessageList";
 import ActionInput from "./ActionInput";
 import StatePanel from "./StatePanel";
+import LanguageSwitch from "./LanguageSwitch";
 
 // The one stateful component on the page. Children only receive props.
 export default function GameScreen({ world }: { world: PublicWorld }) {
@@ -16,6 +18,8 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
   const [state, setState] = useState<WorldState>(world.initialState);
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const language = useLanguage();
+  const ui = uiText(language);
 
 
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -54,8 +58,10 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
         body: JSON.stringify({
           sessionId,
           action: text,
+          language,
         }),
       });
+      if (res.status === 401) goToUnlock(); // access cookie expired or missing
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => null);
         throw new Error(data?.error ?? `Request failed (${res.status}).`);
@@ -93,7 +99,7 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
   }
 
   async function handleNewGame() {
-    if (!window.confirm("Start a new game? Your current progress in this world will be lost.")) return;
+    if (!window.confirm(ui.confirmNewGame)) return;
     setError(null);
     try {
       const s = await startNewSession(world.id);
@@ -101,7 +107,7 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
       setState(s.state);
       setMessages(s.messages);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not start a new game.");
+      setError(e instanceof Error ? e.message : ui.couldNotStart);
     }
   }
 
@@ -110,32 +116,41 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
       <section className="flex min-h-[70vh] flex-col">
         <div className="flex items-start justify-between gap-4">
           <h1 className="text-2xl font-semibold">{world.title}</h1>
-          <button
-            type="button"
-            onClick={handleNewGame}
-            disabled={isStreaming || sessionId === null}
-            className="shrink-0 rounded-md border border-zinc-300 px-3 py-1 text-sm hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-700 dark:hover:bg-zinc-900"
-          >
-            New game
-          </button>
+          <div className="flex shrink-0 flex-wrap justify-end gap-2">
+            <LanguageSwitch />
+            <button
+              type="button"
+              onClick={handleNewGame}
+              disabled={isStreaming || sessionId === null}
+              className="shrink-0 rounded-md border border-zinc-300 px-3 py-1 text-sm hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-700 dark:hover:bg-zinc-900"
+            >
+            {ui.newGame}
+            </button>
+          </div>
         </div>
-        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{world.premise}</p>
+        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+          {language === "zh" && world.zh ? world.zh.premise : world.premise}
+        </p>
         {/* Until the saved game has loaded, show nothing from it: otherwise the
             starting state flashes for a moment before the saved one arrives. */}
         {sessionId === null ? (
-          <p className="mt-8 flex-1 text-zinc-500">Loading your game…</p>
+          <p className="mt-8 flex-1 text-zinc-500">{ui.loadingGame}</p>
         ) : (
-          <MessageList messages={messages} trivia={world.trivia} />
+          <MessageList messages={messages} trivia={world.trivia} ui={ui} language={language} />
         )}
-        {error && <p className="mt-4 text-sm text-red-600">{error} Try again.</p>}
-        <ActionInput onSubmit={handleAction} disabled={isStreaming || sessionId === null} />
+        {error && (
+          <p className="mt-4 text-sm text-red-600">
+            {error} {ui.tryAgain}
+          </p>
+        )}
+        <ActionInput onSubmit={handleAction} disabled={isStreaming || sessionId === null} ui={ui} />
       </section>
       {sessionId === null ? (
         <aside className="h-fit rounded-lg border border-zinc-200 p-4 text-sm text-zinc-500 dark:border-zinc-800">
-          Loading…
+          {ui.loading}
         </aside>
       ) : (
-        <StatePanel state={state} characters={world.characters} />
+        <StatePanel state={state} characters={world.characters} ui={ui} />
       )}
     </main>
   );

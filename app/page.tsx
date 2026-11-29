@@ -9,6 +9,8 @@ export default function Home() {
       <h1 className="text-3xl font-semibold">Text World Simulator</h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
         Pick a world. Type anything you want to do; an AI game master plays out what happens.
+        <br />
+        选一个世界，输入你想做的任何事，AI 主持人会把结果讲给你听。可以切换成中文。
       </p>
 
       <ul className="mt-10 grid gap-4">
@@ -20,6 +22,7 @@ export default function Home() {
             >
               <h2 className="text-xl font-medium">{world.title}</h2>
               <p className="mt-1 text-zinc-600 dark:text-zinc-400">{world.tagline}</p>
+              {world.zh && <p className="mt-1 text-sm text-zinc-500">{world.zh.tagline}</p>}
               <p className="mt-3 text-sm text-zinc-500">
                 {world.characters.length} characters · Start →
               </p>

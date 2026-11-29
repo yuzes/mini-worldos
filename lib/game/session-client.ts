@@ -25,7 +25,15 @@ function writeSavedId(worldId: string, sessionId: string) {
   }
 }
 
+// Access cookie missing or expired: back to the access-code page. A full page
+// load on purpose (not router.push): the next request must carry the new cookie.
+export function goToUnlock() {
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load is the point here
+  window.location.href = `/unlock?next=${encodeURIComponent(window.location.pathname)}`;
+}
+
 async function readSession(res: Response): Promise<LoadedSession> {
+  if (res.status === 401) goToUnlock();
   const data = await res.json().catch(() => null);
   if (!res.ok || !data) throw new Error(data?.error ?? `Request failed (${res.status}).`);
   return {

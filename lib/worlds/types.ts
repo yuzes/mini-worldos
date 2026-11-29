@@ -14,7 +14,7 @@ export type Character = {
 };
 
 // A question shown while the player waits for the referee (step 2.8).
-export type Trivia = { question: string; answer: string };
+export type Trivia = { question: string; answer: string; zh?: { question: string; answer: string } };
 
 export type World = {
   id: string; // used in the URL: /world/[id]
@@ -24,5 +24,6 @@ export type World = {
   rules: string[]; // world-specific rules for the game master
   characters: Character[];
   trivia: Trivia[]; // static, so waiting costs no extra model call
+  zh?: { tagline: string; premise: string }; // Chinese text for the interface
   initialState: WorldState;
 };

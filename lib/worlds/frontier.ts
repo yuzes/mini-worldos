@@ -59,48 +59,63 @@ export const frontier: World = {
       secret: "He rides with the rustlers",
     },
   ],
+  zh: {
+    tagline: "你手里的小溪是山谷里唯一不会干的水源。所有人都想要它。",
+    premise:
+      "1876 年夏天，怀俄明领地，大旱的第三年。Dry Creek 是一个大约 300 人的养牛小镇：一条尘土飞扬的大街，一家酒馆、一家杂货店、一座监狱，还有一座没有牧师的教堂。你刚坐下午的驿站马车到镇上，手里有一张 Willow Creek 旁 160 英亩宅地的地契。那条小溪是山谷里唯一还没干的水源。最大的牧场主需要这里的水救他的牛群，一个铁路测量员在悄悄收购沿河的土地，还有一伙偷牛贼夜里接连袭击偏远的牧场。",
+  },
   // Half real history around 1876, half in-game tips. Drafted by a model,
   // reviewed by hand, then fixed here like the price list.
   trivia: [
     {
       question: "Which territory was the first in the US to give women the vote?",
       answer: "Wyoming Territory, in 1869. You are standing in it.",
+      zh: { question: "美国哪个领地最早给了女性投票权？", answer: "怀俄明领地，1869 年。你现在就站在这里。" },
     },
     {
       question: "What new invention, patented in 1874, began fencing off the open range?",
       answer: "Barbed wire, patented by Joseph Glidden.",
+      zh: { question: "1874 年获得专利的哪项发明，开始把开放的牧场围了起来？", answer: "铁丝网，专利属于 Joseph Glidden。" },
     },
     {
       question: "Your Colt revolver's model came out in what year?",
       answer: "1873: the Colt Single Action Army, soon called the Peacemaker.",
+      zh: { question: "你那把柯尔特左轮的型号是哪一年推出的？", answer: "1873 年：柯尔特单动式陆军左轮，很快被叫作“和平缔造者”。" },
     },
     {
       question: "Where was the golden spike driven to finish the first transcontinental railroad?",
       answer: "Promontory Summit, Utah Territory, on May 10, 1869.",
+      zh: { question: "第一条横贯美洲大陆的铁路，最后一颗金道钉是在哪里钉下的？", answer: "犹他领地的 Promontory Summit，1869 年 5 月 10 日。" },
     },
     {
       question: "What put the Pony Express out of business after only 18 months?",
       answer: "The transcontinental telegraph, finished in October 1861.",
+      zh: { question: "驿马快递（Pony Express）为什么只撑了 18 个月？", answer: "因为横贯大陆的电报线在 1861 年 10 月建成了。" },
     },
     {
       question: "In 1873, Levi Strauss and Jacob Davis patented what?",
       answer: "Work pants reinforced with copper rivets: the first blue jeans.",
+      zh: { question: "1873 年，Levi Strauss 和 Jacob Davis 拿到了什么专利？", answer: "用铜铆钉加固的工装裤，也就是最早的牛仔裤。" },
     },
     {
       question: "How much does a night at the Dry Creek hotel cost?",
       answer: "75 cents. A whiskey at the Silver Spur is 15.",
+      zh: { question: "Dry Creek 的旅馆住一晚多少钱？", answer: "75 美分。Silver Spur 酒馆的一杯威士忌是 15 美分。" },
     },
     {
       question: "What is the only way to restore your stamina?",
       answer: "A full night's sleep. It also moves the story to the next day.",
+      zh: { question: "恢复体力的唯一办法是什么？", answer: "好好睡一整晚。睡醒后故事也会进入第二天。" },
     },
     {
       question: "Why does everyone in town care about your deed?",
       answer: "Willow Creek is the only water in the valley that has not run dry.",
+      zh: { question: "为什么镇上的人都盯着你的地契？", answer: "Willow Creek 是山谷里唯一一条还没干的水源。" },
     },
     {
       question: "Can you buy a horse on your first day?",
       answer: "Not yet: the cheapest horse is $45, and you arrived with $40.",
+      zh: { question: "第一天能买得起马吗？", answer: "还不行：最便宜的马要 45 美元，你到镇上时只有 40 美元。" },
     },
   ],
   initialState: {

@@ -1,5 +1,6 @@
 import type { World, WorldState } from "@/lib/worlds/types";
 import { formatMoney } from "@/lib/game/state";
+import { narrationStyle, type Language } from "@/lib/game/language";
 
 // Builds the instructions (system prompt) for one turn. Runs only on the
 // server, so it may include character goals and secrets.
@@ -8,7 +9,13 @@ function storySoFar(summary: string): string {
   return summary.trim() ? `\n## Story so far (summary of earlier turns)\n${summary.trim()}\n` : "";
 }
 
-export function buildInstructions(world: World, state: WorldState, outcome: string, summary = ""): string {
+export function buildInstructions(
+  world: World,
+  state: WorldState,
+  outcome: string,
+  summary = "",
+  language: Language = "en",
+): string {
   const characters = world.characters
     .map((c) => {
       const lines = [
@@ -43,8 +50,7 @@ ${JSON.stringify({ ...state, moneyCents: undefined, money: formatMoney(state.mon
 ${outcome}
 
 ## How to write each turn
-- English, second person, present tense.
-- 120 to 200 words.
+${narrationStyle(language).map((line) => `- ${line}`).join("\n")}
 - Narrate the result of the player's action and how the world reacts.
   Never decide the player's words, feelings, or next move.
 - Respect outcome: do not change state, do not add new result
@@ -82,6 +88,8 @@ ${JSON.stringify(state, null, 2)}
 
 ## How to decide
 - Judge only the player's latest message, in the context of the conversation.
+- The player may write in any language. Always write outcome and stateChange
+  in English, with item names exactly as they appear in the inventory.
 - stateChange lists only what changed this turn. Everything else stays as is.
 - Money is in cents. Use the prices in the world rules.
 - If the action is impossible (not enough money, a needed item not carried,

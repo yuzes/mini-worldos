@@ -17,6 +17,9 @@ import {
   type Session,
 } from "@/lib/db/sessions";
 import { MAX_UNSUMMARIZED_TURNS, planSummary, summarize } from "@/lib/game/memory";
+import { LANGUAGES } from "@/lib/game/language";
+import { ACCESS_DENIED, requestHasAccess } from "@/lib/access";
+import { checkLimits } from "@/lib/db/limits";
 
 // Vercel stops the function after this many seconds.
 export const maxDuration = 30;
@@ -29,6 +32,7 @@ const MAX_ACTION_CHARS = 500; // longest player action we accept
 const BodySchema = z.object({
   sessionId: z.uuid(),
   action: z.string().trim().min(1).max(MAX_ACTION_CHARS),
+  language: z.enum(LANGUAGES).default("en"), // only the narration's language
 });
 
 function log(event: string, data: Record<string, unknown>) {
@@ -39,11 +43,22 @@ const errorMessage = (error: unknown) => (error instanceof Error ? error.message
 const unavailable = () => Response.json({ error: "The game master is unavailable right now." }, { status: 502 });
 
 export async function POST(req: Request) {
+  if (!(await requestHasAccess(req))) return Response.json(ACCESS_DENIED, { status: 401 });
+
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
-  const { sessionId, action } = parsed.data;
+  const { sessionId, action, language } = parsed.data;
+
+  // Spending guard: refuse the turn before any model call costs money.
+  try {
+    const blocked = await checkLimits("turn");
+    if (blocked) return Response.json({ error: blocked }, { status: 429 });
+  } catch (error) {
+    log("turn_error", { stage: "limits", message: errorMessage(error) });
+    return Response.json({ error: "The game is unavailable right now. / 游戏暂时不可用。" }, { status: 503 });
+  }
 
   // Load the game: its state and the latest turns.
   let session: Session | null;
@@ -94,7 +109,7 @@ export async function POST(req: Request) {
   const result = streamText({
     model: turnModel.model,
     providerOptions: turnModel.providerOptions,
-    instructions: buildInstructions(world, resolution.state, resolution.outcome, session.summary),
+    instructions: buildInstructions(world, resolution.state, resolution.outcome, session.summary, language),
     messages: history,
     maxOutputTokens: 600,
     temperature: turnModel.temperature,
@@ -174,6 +189,7 @@ export async function POST(req: Request) {
       log("turn", {
         model: turnModel.id,
         sessionId,
+        language,
         turn: savedSession.turnCount + 1,
         firstChunkMs: resolution.ms + firstChunkMs, // what the player waits for the first word
         refereeMs: resolution.ms,

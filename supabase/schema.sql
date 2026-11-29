@@ -76,3 +76,23 @@ alter table public.eval_runs enable row level security;
 -- server's role.
 grant select, insert, update, delete on public.sessions, public.turns, public.eval_runs to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- ---------------------------------------------------------------------------
+-- Usage totals for the spending guard (lib/db/limits.ts). Days are UTC.
+-- Functions in the public schema are callable by everyone by default:
+-- revoke that, and allow only the server's role.
+-- ---------------------------------------------------------------------------
+create or replace function public.usage_totals()
+returns table (total_cost numeric, turns_today bigint, sessions_today bigint)
+language sql
+stable
+set search_path = ''
+as $$
+  select
+    coalesce((select sum(t.cost_usd) from public.turns t), 0),
+    (select count(*) from public.turns t where t.created_at >= date_trunc('day', now())),
+    (select count(*) from public.sessions s where s.created_at >= date_trunc('day', now()));
+$$;
+
+revoke execute on function public.usage_totals() from public, anon, authenticated;
+grant execute on function public.usage_totals() to service_role;
