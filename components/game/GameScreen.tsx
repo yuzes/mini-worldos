@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { decodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
+import { useEffect } from "react" 
+import { loadOrStartSession, startNewSession } from "@/lib/game/session-client"
 import type { Message, PublicWorld } from "@/lib/game/types";
 import type { WorldState } from "@/lib/worlds/types";
 import MessageList from "./MessageList";
@@ -15,8 +17,27 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  useEffect(() => {
+    let ignore = false;
+    loadOrStartSession(world.id).then(
+      result => {
+        if (ignore) return;
+        setSessionId(result.sessionId);
+        setState(result.state);
+        setMessages(result.messages);
+      })
+      .catch((e) => {
+        if (ignore) return;
+        setError(e instanceof Error ? e.message : "Could not load the game.");
+      });
+    return () => { ignore = true; };
+  }, [world.id]);
+
   // Returns false if the turn failed, so the input box can give the text back.
   async function handleAction(text: string): Promise<boolean> {
+    if (!sessionId) return false;
     const playerMessage: Message = { id: crypto.randomUUID(), role: "player", text };
     const gmId = crypto.randomUUID();
     const history = [...messages, playerMessage];
@@ -31,9 +52,8 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          worldId: world.id,
-          state,
-          messages: history.map(({ role, text }) => ({ role, text })),
+          sessionId,
+          action: text,
         }),
       });
       if (!res.ok || !res.body) {
@@ -72,16 +92,51 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
     }
   }
 
+  async function handleNewGame() {
+    if (!window.confirm("Start a new game? Your current progress in this world will be lost.")) return;
+    setError(null);
+    try {
+      const s = await startNewSession(world.id);
+      setSessionId(s.sessionId);
+      setState(s.state);
+      setMessages(s.messages);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not start a new game.");
+    }
+  }
+
   return (
     <main className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 md:grid-cols-[1fr_300px]">
       <section className="flex min-h-[70vh] flex-col">
-        <h1 className="text-2xl font-semibold">{world.title}</h1>
+        <div className="flex items-start justify-between gap-4">
+          <h1 className="text-2xl font-semibold">{world.title}</h1>
+          <button
+            type="button"
+            onClick={handleNewGame}
+            disabled={isStreaming || sessionId === null}
+            className="shrink-0 rounded-md border border-zinc-300 px-3 py-1 text-sm hover:bg-zinc-100 disabled:opacity-40 dark:border-zinc-700 dark:hover:bg-zinc-900"
+          >
+            New game
+          </button>
+        </div>
         <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{world.premise}</p>
-        <MessageList messages={messages} trivia={world.trivia} />
+        {/* Until the saved game has loaded, show nothing from it: otherwise the
+            starting state flashes for a moment before the saved one arrives. */}
+        {sessionId === null ? (
+          <p className="mt-8 flex-1 text-zinc-500">Loading your game…</p>
+        ) : (
+          <MessageList messages={messages} trivia={world.trivia} />
+        )}
         {error && <p className="mt-4 text-sm text-red-600">{error} Try again.</p>}
-        <ActionInput onSubmit={handleAction} disabled={isStreaming} />
+        <ActionInput onSubmit={handleAction} disabled={isStreaming || sessionId === null} />
       </section>
-      <StatePanel state={state} characters={world.characters} />
+      {sessionId === null ? (
+        <aside className="h-fit rounded-lg border border-zinc-200 p-4 text-sm text-zinc-500 dark:border-zinc-800">
+          Loading…
+        </aside>
+      ) : (
+        <StatePanel state={state} characters={world.characters} />
+      )}
     </main>
   );
 }

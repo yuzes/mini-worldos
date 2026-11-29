@@ -1,100 +1,85 @@
-import { streamText, type ModelMessage } from "ai";
+import { streamText } from "ai";
 import { z } from "zod";
 import { getWorld } from "@/lib/worlds";
 import { buildInstructions } from "@/lib/game/prompt";
 import { getTurnModel, costUsd } from "@/lib/ai/models";
-import { WorldStateSchema } from "@/lib/game/state";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
 import { encodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
+import { turnsToModelHistory } from "@/lib/game/history";
+import { getRecentTurns, getSession, saveTurn, TurnConflictError, type Session } from "@/lib/db/sessions";
 
 // Vercel stops the function after this many seconds.
 export const maxDuration = 30;
 
-const MAX_HISTORY = 20; // messages sent to the model (~10 turns); caps cost
+const MAX_HISTORY_TURNS = 10; // past turns sent to the model; caps cost
 const MAX_ACTION_CHARS = 500; // longest player action we accept
 
-// Runtime validation: TypeScript types vanish at runtime, so anything that
-// arrives over the network is checked here before we use it.
-const MessageSchema = z.object({
-  role: z.enum(["player", "gm"]),
-  text: z.string().max(4000),
-});
-
-// For now the browser sends the state; the schema is shared with the rest of
-// the app. Later in stage 2 the server (Supabase) becomes the source of truth.
-
+// The browser sends only which game and what the player does. State and
+// history come from the database: the server is the source of truth, so
+// editing the request in devtools cannot add money or rewrite the past.
 const BodySchema = z.object({
-  worldId: z.string().max(100),
-  messages: z.array(MessageSchema).min(1).max(200),
-  state: WorldStateSchema,
+  sessionId: z.uuid(),
+  action: z.string().trim().min(1).max(MAX_ACTION_CHARS),
 });
 
 function log(event: string, data: Record<string, unknown>) {
   console.log(JSON.stringify({ event, ...data }));
 }
 
+const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error));
+const unavailable = () => Response.json({ error: "The game master is unavailable right now." }, { status: 502 });
+
 export async function POST(req: Request) {
   const parsed = BodySchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
-  const { worldId, messages, state } = parsed.data;
+  const { sessionId, action } = parsed.data;
 
-  const last = messages[messages.length - 1];
-  if (last.role !== "player" || last.text.trim().length === 0 || last.text.length > MAX_ACTION_CHARS) {
-    return Response.json({ error: "Invalid action" }, { status: 400 });
+  // Load the game: its state and the latest turns.
+  let session: Session | null;
+  let pastTurns;
+  try {
+    session = await getSession(sessionId);
+    pastTurns = session ? await getRecentTurns(session.id, MAX_HISTORY_TURNS) : [];
+  } catch (error) {
+    log("turn_error", { stage: "load", sessionId, message: errorMessage(error) });
+    return Response.json({ error: "Saved games are unavailable right now." }, { status: 503 });
   }
-
-  const world = getWorld(worldId);
+  if (!session) {
+    return Response.json({ error: "Saved game not found" }, { status: 404 });
+  }
+  const world = getWorld(session.worldId);
   if (!world) {
     return Response.json({ error: "Unknown world" }, { status: 404 });
   }
 
-  // Keep only the most recent messages, and make sure the window starts with
-  // a player message: some models reject a conversation that opens with the
-  // assistant. The last message is a player's, so findIndex never returns -1.
-  const recent = messages.slice(-MAX_HISTORY);
-  const window = recent.slice(recent.findIndex((m) => m.role === "player"));
-
-  // Our roles -> the model's roles.
-  const history: ModelMessage[] = window.map((m) => ({
-    role: m.role === "player" ? "user" : "assistant",
-    content: m.text,
-  }));
-
+  const history = turnsToModelHistory(pastTurns, action);
   const turnModel = getTurnModel();
 
-  // Referee: propose a state change, validate it, retry once if needed.
+  // 1. Referee: propose a state change, validate it, retry once if needed.
   let resolution: TurnResolution;
   try {
-    resolution = await resolveTurn({ world, state, history, model: turnModel });
+    resolution = await resolveTurn({ world, state: session.state, history, model: turnModel });
   } catch (error) {
-    // Network, auth or outage on the referee call: a clean 502, not a crash.
-    log("turn_error", {
-      model: turnModel.id,
-      worldId,
-      stage: "resolve",
-      message: error instanceof Error ? error.message : String(error),
-    });
-    return Response.json({ error: "The game master is unavailable right now." }, { status: 502 });
+    log("turn_error", { stage: "resolve", model: turnModel.id, sessionId, message: errorMessage(error) });
+    return unavailable();
   }
   log("resolve", {
     model: turnModel.id,
+    sessionId,
     status: resolution.status,
     attempts: resolution.attempts,
     errors: resolution.errors,
     outcome: resolution.outcome,
     change: resolution.change,
-    stamina: resolution.state.stamina,
     ms: resolution.ms,
     inputTokens: resolution.inputTokens,
     outputTokens: resolution.outputTokens,
-    costUsd: costUsd(turnModel.id, resolution.inputTokens, resolution.outputTokens),
   });
 
+  // 2. Narrator: tell the decided outcome, from the state after the turn.
   const startedAt = Date.now();
-  let firstChunkMs: number | null = null;
-
   const result = streamText({
     model: turnModel.model,
     providerOptions: turnModel.providerOptions,
@@ -102,33 +87,14 @@ export async function POST(req: Request) {
     messages: history,
     maxOutputTokens: 600,
     temperature: turnModel.temperature,
-    // One short line instead of the default multi-screen stack trace.
     onError: ({ error }) => {
-      log("turn_error", {
-        model: turnModel.id,
-        worldId,
-        message: error instanceof Error ? error.message : String(error),
-      });
-    },
-    // One structured log line per turn: the raw data for cost and latency.
-    onEnd: ({ totalUsage, finishReason }) => {
-      log("turn", {
-        model: turnModel.id,
-        worldId,
-        firstChunkMs,
-        ms: Date.now() - startedAt,
-        inputTokens: totalUsage.inputTokens,
-        outputTokens: totalUsage.outputTokens,
-        reasoningTokens: totalUsage.outputTokenDetails.reasoningTokens,
-        costUsd: costUsd(turnModel.id, totalUsage.inputTokens, totalUsage.outputTokens),
-        finishReason,
-      });
+      log("turn_error", { stage: "narrate", model: turnModel.id, sessionId, message: errorMessage(error) });
     },
   });
 
-  // Wait for the first piece of text before answering. Once a response has
-  // started, its status code is fixed at 200; waiting lets a failed model
-  // call (bad key, outage) become a real error status instead of an empty 200.
+  // Wait for the first piece of text before answering: once a response has
+  // started its status is fixed at 200, so a failed model call must show up
+  // here as a real error status.
   const iterator = result.textStream[Symbol.asyncIterator]();
   let first: IteratorResult<string>;
   try {
@@ -136,30 +102,85 @@ export async function POST(req: Request) {
   } catch {
     first = { done: true, value: undefined };
   }
-  if (first.done) {
-    return Response.json({ error: "The game master is unavailable right now." }, { status: 502 });
-  }
-  firstChunkMs = Date.now() - startedAt;
+  if (first.done) return unavailable();
+  const firstChunkMs = Date.now() - startedAt;
+  let narration = first.value;
 
-  // Hand the rest to the browser as plain UTF-8 text, chunk by chunk.
+  // 3. Stream the story. When it is complete, save the turn, and only then
+  //    end the response: the browser applies the new state only after a
+  //    complete stream, so screen and database always agree.
   const encoder = new TextEncoder();
+  const savedSession = session; // narrowed to Session for the closure below
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
       controller.enqueue(encoder.encode(first.value));
     },
     async pull(controller) {
       const next = await iterator.next();
-      if (next.done) controller.close();
-      else controller.enqueue(encoder.encode(next.value));
+      if (!next.done) {
+        narration += next.value;
+        controller.enqueue(encoder.encode(next.value));
+        return;
+      }
+
+      const usage = await result.totalUsage;
+      const narrationMs = Date.now() - startedAt;
+      const refereeCost = costUsd(turnModel.id, resolution.inputTokens, resolution.outputTokens);
+      const narrationCost = costUsd(turnModel.id, usage.inputTokens, usage.outputTokens);
+      const totalCost = refereeCost === null || narrationCost === null ? null : refereeCost + narrationCost;
+      try {
+        await saveTurn(savedSession, {
+          playerText: action,
+          narration,
+          outcome: resolution.outcome,
+          status: resolution.status,
+          change: resolution.change,
+          stateAfter: resolution.state,
+          attempts: resolution.attempts,
+          model: turnModel.id,
+          refereeMs: resolution.ms,
+          refereeInputTokens: resolution.inputTokens,
+          refereeOutputTokens: resolution.outputTokens,
+          narrationFirstChunkMs: firstChunkMs,
+          narrationMs,
+          narrationInputTokens: usage.inputTokens ?? null,
+          narrationOutputTokens: usage.outputTokens ?? null,
+          costUsd: totalCost,
+        });
+      } catch (error) {
+        log("turn_error", {
+          stage: "save",
+          sessionId,
+          conflict: error instanceof TurnConflictError,
+          message: errorMessage(error),
+        });
+        controller.error(error); // the browser sees a failed stream and rolls the turn back
+        return;
+      }
+
+      // One line per turn: the raw data for cost and latency.
+      log("turn", {
+        model: turnModel.id,
+        sessionId,
+        turn: savedSession.turnCount + 1,
+        firstChunkMs: resolution.ms + firstChunkMs, // what the player waits for the first word
+        refereeMs: resolution.ms,
+        narrationMs,
+        inputTokens: resolution.inputTokens + (usage.inputTokens ?? 0),
+        outputTokens: resolution.outputTokens + (usage.outputTokens ?? 0),
+        costUsd: totalCost,
+      });
+      controller.close();
     },
     async cancel() {
-      await iterator.return?.(); // the player left: stop generating (and paying)
+      await iterator.return?.(); // the player left: stop generating (and paying); nothing is saved
     },
   });
+
   return new Response(body, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      // The state after this turn; the browser updates its panel from it.
+      // The state after this turn; the browser applies it once the stream completes.
       [STATE_HEADER]: encodeStateHeader(resolution.state),
     },
   });

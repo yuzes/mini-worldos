@@ -1,0 +1,44 @@
+# Dev notes
+
+Problems found while building, how they showed up, and what fixed them.
+Source material for the README's "pitfalls" section and for interviews.
+
+## Model behaviour
+
+- **The referee let the player use items they did not have.** "I throw dynamite
+  at the jail" succeeded once even though the inventory had no dynamite: the
+  model simply did not list it in `itemsLost`, so the server never checked it.
+  Fix: a required `itemsUsed` field; the server rejects any action that needs an
+  item the player does not carry. A prompt rule alone was not enough.
+- **Same input, different verdict.** The dynamite action failed in one run and
+  succeeded in the next. One run of a test case proves little: evals must run
+  each case several times and report rates.
+- **The model ignores some instructions; the server has to back them up.** Told
+  not to set `daysPassed` when the player sleeps, the model set it anyway.
+  `applyStateChange` takes the max of the two instead of the sum, so a night
+  never skips two days.
+- **Rule errors fed back to the model fix most bad answers.** When the server
+  rejects a state change, the errors go back to the model for one retry. In
+  testing, buying an $80 horse with $40 and working at 0 stamina were both
+  rejected on the first try and corrected on the second.
+
+## Front end
+
+- **React Strict Mode exposed a race when starting a game.** In development
+  React runs effects twice. Both runs found no saved game and each created one;
+  localStorage kept whichever response came back last, which was not always the
+  game on screen. After a refresh the player was back in an empty game. Seen in
+  the database as two sessions created in the same millisecond. Fix: while a
+  load is in flight, a second call reuses the same promise.
+- **Flash of the default state on refresh.** For about 0.1 s after a refresh,
+  the state panel showed the world's starting state, then jumped to the saved
+  one when the session loaded. Cause: `state` starts as `world.initialState`
+  and the saved game arrives later, from an effect. Fix: until the session id
+  is known, the chat and the panel show a loading line instead.
+- **Tailwind cannot build class names from runtime values.** A width computed
+  at runtime (the stamina bar) has to go in `style`, not in `className`.
+
+## Setup
+
+- **An empty API key looked filled.** A check that printed `KEY=<redacted>`
+  printed it for empty values too. Check the value's length instead.
