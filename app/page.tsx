@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { worlds } from "@/lib/worlds";
 
@@ -14,18 +15,31 @@ export default function Home() {
       </p>
 
       <ul className="mt-10 grid gap-4">
-        {worlds.map((world) => (
+        {worlds.map((world, index) => (
           <li key={world.id}>
             <Link
               href={`/world/${world.id}`}
-              className="block rounded-lg border border-zinc-200 p-5 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+              className="group block overflow-hidden rounded-lg border border-zinc-200 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
             >
-              <h2 className="text-xl font-medium">{world.title}</h2>
-              <p className="mt-1 text-zinc-600 dark:text-zinc-400">{world.tagline}</p>
-              {world.zh && <p className="mt-1 text-sm text-zinc-500">{world.zh.tagline}</p>}
-              <p className="mt-3 text-sm text-zinc-500">
-                {world.characters.length} characters · Start →
-              </p>
+              {world.cover && (
+                <div className="relative aspect-video overflow-hidden">
+                  {/* next/image serves a resized copy for each screen size */}
+                  <Image
+                    src={world.cover.src}
+                    alt={world.cover.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    priority={index === 0}
+                  />
+                </div>
+              )}
+              <div className="p-5">
+                <h2 className="text-xl font-medium">{world.title}</h2>
+                <p className="mt-1 text-zinc-600 dark:text-zinc-400">{world.tagline}</p>
+                {world.zh && <p className="mt-1 text-sm text-zinc-500">{world.zh.tagline}</p>}
+                <p className="mt-3 text-sm text-zinc-500">{world.characters.length} characters · Start →</p>
+              </div>
             </Link>
           </li>
         ))}

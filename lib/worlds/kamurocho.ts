@@ -10,6 +10,10 @@ export const kamurocho: World = {
   id: "kamurocho",
   title: "Kamurocho, 1988",
   tagline: "Your building stands in the way of a billion-yen redevelopment. Everyone wants your signature.",
+  cover: {
+    src: "/worlds/kamurocho.webp",
+    alt: "A rain-soaked neon street in 1988 Tokyo: a figure in a coat looks up at the Aurora club sign, a fenced empty lot at the end of the street",
+  },
   premise: [
     "Tokyo, December 1988, the height of the bubble economy. Land prices are insane, banks lend to anyone, and yakuza muscle clears out anyone who will not sell.",
     "Kamurocho is the city's red-light district: neon, cabaret clubs, discos, pachinko, tiny bars, and the Tojo Clan's Dojima Family running the streets.",

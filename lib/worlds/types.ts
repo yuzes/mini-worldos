@@ -78,6 +78,9 @@ export type World = {
   id: string; // used in the URL: /world/[id]
   title: string;
   tagline: string; // one line for the home page card
+  // Home page card image, 16:9, in public/worlds/. Generated, so it shows
+  // the setting and an original scene, never the source's characters.
+  cover?: { src: string; alt: string };
   premise: string; // setting and the player's situation
   rules: string[]; // world-specific rules for the game master (prices, technology...)
   player: PlayerDef;

@@ -4,6 +4,10 @@ export const frontier: World = {
   id: "frontier",
   title: "Dry Creek, 1876",
   tagline: "You own the only creek that never runs dry. Everyone wants it.",
+  cover: {
+    src: "/worlds/frontier.webp",
+    alt: "A dusty frontier main street at golden hour: a newcomer holding a deed faces the Silver Spur saloon as a stagecoach raises dust",
+  },
   premise: [
     "Wyoming Territory, summer of 1876, the third year of drought.",
     "Dry Creek is a cattle town of about 300 people: one dusty main street, a saloon, a general store, a jail, and a church with no preacher.",

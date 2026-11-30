@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { WorldStateSchema } from "@/lib/game/state";
 import { worlds } from "./index";
@@ -37,6 +38,10 @@ describe.each(worlds.map((w) => [w.id, w] as const))("world %s", (_id, world) =>
       if (m.display === "money") expect(world.currency, m.id).toBeDefined();
       if (m.atMin === "knockout") expect(m.knockout, m.id).toBeDefined();
     }
+  });
+
+  it("has its cover image in public/, if it names one", () => {
+    if (world.cover) expect(existsSync(`public${world.cover.src}`), world.cover.src).toBe(true);
   });
 
   it("has Chinese text for the interface", () => {
