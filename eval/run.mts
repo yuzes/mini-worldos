@@ -9,6 +9,7 @@
 //
 // Results go to eval/results/<time>-<label>-<model>.json.
 
+import { execSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { streamText } from "ai";
@@ -121,6 +122,12 @@ async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
         outcome: r.outcome,
         narration,
         stateAfter: r.state,
+        earlier: [
+          c.summary ? `Summary: ${c.summary}` : "",
+          ...(c.history ?? []).map((h) => `Player: ${h.player}\nNarration: ${h.narration}`),
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
         language,
         focus: c.judgeFocus,
         model: judgeModel,
@@ -152,10 +159,18 @@ async function pool<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>
   return results;
 }
 
+// The prompt version is the git commit: results name the commit they ran on,
+// and list uncommitted files so a run on unsaved prompt edits is visible.
+// Porcelain lines are "XY path": no trim, or the first line loses a letter.
+const git = (cmd: string) => execSync(`git ${cmd}`, { encoding: "utf8" });
+const commit = git("rev-parse --short HEAD").trim();
+const uncommitted = git("status --porcelain").split("\n").filter(Boolean).map((line) => line.slice(3).trim());
+
 const jobs = selected.flatMap((c) => Array.from({ length: runsPerCase }, (_, i) => ({ c, run: i + 1 })));
 console.log(
   `${selected.length} cases x ${runsPerCase} runs = ${jobs.length} runs | game ${gameModel.id} | ` +
-    `judge ${judgeModel?.id ?? "off"} | label ${args.label}`,
+    `judge ${judgeModel?.id ?? "off"} | label ${args.label} | commit ${commit}` +
+    (uncommitted.length ? ` + uncommitted: ${uncommitted.join(", ")}` : ""),
 );
 const startedAt = new Date();
 const runs = await pool(jobs, concurrency, ({ c, run }) => runOnce(c, run));
@@ -224,6 +239,8 @@ writeFileSync(
   JSON.stringify(
     {
       label: args.label,
+      commit,
+      uncommitted,
       gameModel: gameModel.id,
       judgeModel: judgeModel?.id ?? null,
       runsPerCase,

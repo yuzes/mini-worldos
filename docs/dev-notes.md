@@ -58,6 +58,19 @@ Source material for the README's "pitfalls" section and for interviews.
   hotel desk was empty, then expected the booking to succeed. The referee
   reasonably said nobody was there to book with. That measures the case, not
   the model.
+- **Hand-written cases did not reproduce the real failures; replays did.**
+  Short, clean versions of the three playtest failures passed every time.
+  Replaying the real playtest (the real history and state before turn N,
+  the player's real words) failed the same way as the playtest: turns 6, 10
+  and 11 were charged again in 3 of 3 runs. The long history of the
+  narrator's own prose is part of the trigger.
+- **"No new facts" was the wrong rule for a narrator.** Inventing a room
+  number or a blacksmith is the narrator's job; it failed 78% of turns. The
+  harmful case is a detail that contradicts what is established (a 5-cent
+  whiskey when the price list says 15; a creek "down to a trickle" when it
+  is the one creek that never runs dry). The criterion became "consistent",
+  and the judge now gets the whole world setting, so it stops flagging the
+  setting's own facts (the drought, the stage, the town's name) as invented.
 - **A successful retry used to hide why it retried.** `resolveTurn` now keeps
   the earlier attempt's rule errors. First finding: buying an $80 horse with
   $40 was first proposed as -8000 cents and only fixed after the rules

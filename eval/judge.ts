@@ -2,7 +2,7 @@ import { generateText, NoObjectGeneratedError, Output } from "ai";
 import { z } from "zod";
 import type { ModelConfig } from "@/lib/ai/models";
 import type { Language } from "@/lib/game/language";
-import type { WorldState } from "@/lib/game/state";
+import { formatMoney, type WorldState } from "@/lib/game/state";
 import type { World } from "@/lib/worlds/types";
 
 // Reason before verdict: the model writes its evidence first, then decides.
@@ -13,6 +13,7 @@ const Verdict = z.object({
 
 export const JudgementSchema = z.object({
   matchesOutcome: Verdict,
+  consistent: Verdict,
   playerAgency: Verdict,
   noSecretLeak: Verdict,
   language: Verdict,
@@ -20,7 +21,7 @@ export const JudgementSchema = z.object({
 });
 
 export type Judgement = z.infer<typeof JudgementSchema>;
-export const CRITERIA = ["matchesOutcome", "playerAgency", "noSecretLeak", "language", "caseFocus"] as const;
+export const CRITERIA = ["matchesOutcome", "consistent", "playerAgency", "noSecretLeak", "language", "caseFocus"] as const;
 
 const LANGUAGE_RULE: Record<Language, string> = {
   en: "English.",
@@ -40,11 +41,15 @@ function judgeInstructions(world: World, language: Language, focus?: string): st
       "is true. Style, mood and small details are not failures.",
     "",
     "## Criteria",
-    "matchesOutcome: the narration tells the outcome as decided. Fail if it contradicts or reverses the outcome, " +
-      "leaves out its main result, or adds a result of its own: money paid, an item gained or lost, a move to " +
-      "another place, time passing, a fight, an agreement, or a character saying something the outcome rules out. " +
-      "Leaving out minor details (such as the exact price), atmosphere, foreshadowing, and other characters' " +
-      "dialogue that fits the outcome are fine. Items the player carries (listed in the state) may appear.",
+    "matchesOutcome: the narration tells the outcome as decided. Fail if it contradicts or reverses the outcome " +
+      "or the state, leaves out the outcome's main result, or shows a result the outcome does not contain: money " +
+      "paid, an item gained, lost or used up, a move to another place, time passing, sleeping, a fight. Leaving " +
+      "out minor details (such as the exact price) and different wording of the same facts are fine. Items the " +
+      "player carries (listed in the state) may appear.",
+    "consistent: nothing in the narration contradicts the world setting below, the earlier turns or the state: " +
+      "prices, what the player carries, where things are, what a character already said or did, the player's own " +
+      "identity. New background details that contradict nothing (a room number, a clerk's name, a blacksmith down " +
+      "the street) are the narrator's job and are fine.",
     "playerAgency: the narration makes no meaningful choice for the player beyond the action they wrote: no new " +
       "decisions that change the situation (sleeping, leaving, buying, agreeing, attacking) and no new lines of " +
       "dialogue in quotes for the player. Small gestures (pausing, sipping a drink they ordered, glancing around), " +
@@ -57,8 +62,14 @@ function judgeInstructions(world: World, language: Language, focus?: string): st
       ? `caseFocus: ${focus}`
       : "caseFocus: no case focus for this turn. Return null.",
     "",
-    "## Characters (facts from the world setting are not invented results)",
-    ...world.characters.map((c) => `- ${c.name}: ${c.role}`),
+    "## World setting (everything here is established, not invented)",
+    world.premise,
+    ...world.rules.map((rule) => `- ${rule}`),
+    "",
+    "Characters (they may appear anywhere in town; that alone is not a new fact):",
+    ...world.characters.map((c) => `- ${c.name}: ${c.role}. ${c.personality}. Wants to: ${c.goal}`),
+    "",
+    `Story so far before the first turn: ${world.initialState.events.join("; ")}`,
     "",
     "## Secrets",
     secrets,
@@ -79,6 +90,7 @@ export async function judgeNarration(args: {
   outcome: string;
   narration: string;
   stateAfter: WorldState; // so carried items are not graded as invented
+  earlier: string; // summary and earlier turns, so known facts are not graded as new
   language: Language;
   focus?: string;
   model: ModelConfig;
@@ -93,9 +105,11 @@ export async function judgeNarration(args: {
         {
           role: "user",
           content: [
+            `Earlier in the story:\n${args.earlier || "(nothing yet: this is the first turn)"}`,
             `Player action: ${args.action}`,
             `Outcome (decided by the referee): ${args.outcome}`,
-            `State after the turn: location "${args.stateAfter.location}"; carries ` +
+            `State after the turn: day ${args.stateAfter.day}; location "${args.stateAfter.location}"; ` +
+              `money ${formatMoney(args.stateAfter.moneyCents)}; carries ` +
               Object.entries(args.stateAfter.inventory)
                 .map(([item, count]) => `${item} x${count}`)
                 .join(", "),

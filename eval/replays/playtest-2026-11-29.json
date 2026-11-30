@@ -1,0 +1,328 @@
+[
+  {
+    "turn": 1,
+    "player": "Walk into the Silver Spur and order a whiskey.",
+    "narration": "The Silver Spur is a dim, wood-paneled relief from the oppressive Wyoming heat. The air inside smells of floor wax, stale tobacco, and the faint, metallic tang of unwashed bodies. You step up to the scarred mahogany bar, the floorboards groaning under your boots. Rosa Delgado looks up from polishing a glass, her eyes—sharp and evaluating—flicking briefly to the satchel containing your deed before settling on your face.\n\n\"New in town,\" she states, not a question. She slides a shot of amber whiskey across the wood. You drop fifteen cents on the counter, and she sweeps them into the till with a practiced motion. \n\nAt a corner table, a man with a low-slung hat and a watchful posture—Silas Crowe—stops his shuffling of a deck of cards to look your way. He offers a thin, mirthless smile, then goes back to his game. Near the window, Thomas Whitaker looks up from a stack of topographical maps, his gaze lingering on you just a second too long before he hides his work behind a folded newspaper.\n\nWhat do you do?",
+    "outcome": "The player walks into the Silver Spur and buys a whiskey from Rosa for 15 cents.",
+    "stateAfter": {
+      "day": 1,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 98,
+      "location": "Silver Spur saloon",
+      "inventory": {
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3985,
+      "relationships": {
+        "rosa": 0,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 2,
+    "player": "Tell her that I travelled from the future 200 years later.",
+    "narration": "Rosa stops mid-motion, her rag still clamped around a glass. She stares at you, the warmth in her expression evaporating into a cold, professional mask of wariness. For a long moment, the only sound is the rhythmic ticking of the wall clock and the distant, mournful lowing of thirsty cattle outside.\n\nShe lets out a short, sharp huff of air—half-laugh, half-sigh—and sets the glass down with a definitive *clack*. She leans in, her voice dropping to a low, measured tone. \"That’s a tall tale for a stranger in a town that doesn't take kindly to lunatics or troublemakers, friend. People out here don't care about tomorrow, let alone two centuries from now. They care about rain, water rights, and keeping their skin intact.\"\n\nShe wipes her hands on her apron and steps back, her eyes scanning you with a mixture of pity and deep suspicion. She glances toward the door, ensuring no one else caught the remark, before pointedly turning her back to attend to a row of dusty bottles.\n\nWhat is your next move?",
+    "outcome": "The player tells Rosa they are from the future, causing her to pause and look at them with a mixture of pity and suspicion.",
+    "stateAfter": {
+      "day": 1,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 97,
+      "location": "Silver Spur saloon",
+      "inventory": {
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3985,
+      "relationships": {
+        "rosa": -1,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 3,
+    "player": "step out and head to jail",
+    "narration": "You push through the swinging doors of the Silver Spur, the harsh, white glare of the afternoon sun hitting your eyes like a physical blow. The main street of Dry Creek is a desolate stretch of cracked earth and swirling grit. You walk past the general store, where a group of ranchers lean against the hitching post, their faces tight and sun-baked, watching your progress with wary, narrowed eyes.\n\nAs you reach the jailhouse, the door creaks open. Marshal Eli Harlan is perched on a wooden chair on the porch, nursing a tin cup of lukewarm coffee. He’s a man carved from leather and bad memories, his badge tarnished by years of grit. He watches you approach, his hand resting idly near the holster on his hip. He doesn't stand up, but his gaze sharpens, taking in your dusty boots and the way you hold yourself.\n\n\"You’re the one off the stage,\" Harlan says, his voice raspy. \"Word travels fast in a town that’s got nothing better to do. You looking for trouble, or just a place to sleep?\"\n\nWhat do you say to the Marshal?",
+    "outcome": "The player leaves the Silver Spur and walks down the dusty street toward the jailhouse. Rosa watches the player go with a look of lingering concern.",
+    "stateAfter": {
+      "day": 1,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 95,
+      "location": "jail",
+      "inventory": {
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3985,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 4,
+    "player": "Ask Harlan is there any hotel around",
+    "narration": "Harlan lets out a dry, wheezing chuckle, shifting his weight in the chair as he looks toward the far end of the street. \"You’ve got a funny way of asking, stranger. The hotel is that two-story building near the livery, just past the general store. It’s the only place in town with a roof that doesn't leak, though the mattress’ll likely leave you with more aches than the trail did.\"\n\nHe takes a slow sip of his coffee, his eyes never leaving yours. \"Rooms are seventy-five cents a night, and they don't serve breakfast unless you're willing to pay extra for burnt bacon and hardtack. Assuming you’re planning to head out to your claim on Willow Creek tomorrow, I’d suggest you get a good night's rest. It’s a harsh ride, and there's folks in this valley who don't care much for newcomers settling on the water.\"\n\nHe gestures vaguely toward the horizon with his cup, his expression unreadable.\n\nHow do you respond?",
+    "outcome": "The player asks Marshal Harlan about local lodging. Harlan points toward the hotel down the street.",
+    "stateAfter": {
+      "day": 1,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 94,
+      "location": "jail",
+      "inventory": {
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3985,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 5,
+    "player": "goto hotel",
+    "narration": "You walk down the sun-bleached main street, the heat radiating off the hard-packed dirt. You reach the hotel, a weary-looking two-story structure with a sagging porch and a sign that creaks rhythmically in the hot, dry breeze. \n\nInside, the lobby is stiflingly warm. A clerk, slumping behind a high desk, takes your seventy-five cents without much comment, sliding a heavy iron key across the counter. He offers no pleasantries, his attention focused on a ledger that looks like it hasn't seen a new entry in days. \n\nYou climb the narrow, creaking staircase to your room. It is cramped and smells faintly of dust and lye soap, but it provides a reprieve from the watchful eyes of the town. You set your satchel down, feeling the weight of the deed inside. Outside the window, the town of Dry Creek settles into the long, purple shadows of evening. The silence is heavy, broken only by the distant, restless movement of cattle and the occasional sharp bark of a dog.\n\nWhat do you do now that you are in your room?",
+    "outcome": "The player walks to the hotel and checks in for the night.",
+    "stateAfter": {
+      "day": 2,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 100,
+      "location": "hotel",
+      "inventory": {
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3910,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 6,
+    "player": "check if there's anyone at front desk book a room in hotel and ask for blanket.",
+    "narration": "You glance back toward the stairs. The lobby below is deserted, the clerk having vanished into the back room, likely seeking a bottle or a place to escape the heat. The hotel is quiet, save for the settling of timber and the distant, lonely wind whistling through the dry brush outside.\n\nSince you have already secured the room and paid your seventy-five cents, you find the wool blanket waiting for you, folded stiffly at the foot of the iron-framed bed. It is coarse, gray, and smells of mothballs, but it is a luxury in this climate. \n\nYou lock the door, the heavy bolt sliding into place with a definitive metallic thud. The room is small, and the air is stifling, but the privacy is absolute. You are finally alone with your deed and your thoughts, the silence of the room providing a stark contrast to the watchful eyes you encountered at the saloon and the jail. You settle in for the night, the weight of the day’s events pressing down on you as the sun dips below the horizon.\n\nWhat is your next move?",
+    "outcome": "The player pays 75 cents to the hotel clerk for a room and receives a blanket. The player settles in for the night.",
+    "stateAfter": {
+      "day": 3,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 100,
+      "location": "hotel",
+      "inventory": {
+        "blanket": 1,
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3835,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 7,
+    "player": "talk with the person at front desk",
+    "narration": "You turn back toward the stairs and descend, your boots thudding softly on the wooden treads. The lobby remains dim and silent, the air heavy with the scent of stagnant dust. When you reach the front desk, you find it entirely unattended; the ledger lies open, its pages fluttering in a draft, but the clerk is nowhere to be seen. \n\nA bell sits on the counter, its brass surface tarnished and dull. Behind it, a narrow hallway leads toward what looks like a small back office, but there is no sound of movement or life coming from that direction. The hotel feels strangely hollow, as if the entire building is holding its breath. The silence is profound, interrupted only by the distant, rhythmic ticking of a clock that seems to be running slow. You stand before the empty desk, the only soul in the lobby.\n\nWhat do you do?",
+    "outcome": "The player attempts to talk to the hotel clerk, but finds the desk empty and the lobby silent.",
+    "stateAfter": {
+      "day": 3,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 99,
+      "location": "hotel",
+      "inventory": {
+        "blanket": 1,
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3835,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 8,
+    "player": "search front desk and check if there's any cash in it.",
+    "narration": "You lean over the counter and pull at the heavy wooden drawer. It slides open with a sharp, protesting scrape that echoes through the empty lobby. You quickly rifle through the contents, your fingers brushing against dry inkwells, a stack of blank reservation slips, and a few scattered, dust-covered ledgers filled with names of travelers long gone.\n\nYou push aside the stationery, hoping to find a hidden lockbox or a stash of coins, but the drawer is barren. There isn't a cent to be found—no petty cash, no forgotten tips, nothing but the stale remnants of the hotel’s failing business. The drawer reveals only the emptiness of a town struggling to survive the drought. As you straighten up, the sudden silence of the lobby feels heavier, and you catch the faint, unsettling impression that the building is listening to your every move.\n\nWhat do you do next?",
+    "outcome": "The player searches the unattended hotel desk but finds only a few scattered ledgers and no cash. The clerk remains absent.",
+    "stateAfter": {
+      "day": 3,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 98,
+      "location": "hotel",
+      "inventory": {
+        "blanket": 1,
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3835,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 9,
+    "player": "go back to Silver Spur and order a drink, pick a spot close to rosa",
+    "narration": "You step back out into the night. The street is darker now, lit only by the sliver of a waning moon and the golden spill of light from the Silver Spur’s windows. The evening air is cooler, but still carries that dry, dusty bite of the drought.\n\nInside the saloon, the atmosphere has shifted. The crowd is thin, mostly tired men nursing cheap whiskey. You walk straight to the bar and pull up a stool directly in front of Rosa. She is busy wiping down a glass with a rag that has seen better days, her movements mechanical and precise. She doesn't look up immediately, her jaw set in a line that suggests she remembers your earlier talk of the \"future.\"\n\n\"Whiskey,\" you say, placing your coin on the scarred wood.\n\nRosa stops her work. She doesn't slide the drink over right away. Instead, she leans in, her voice low enough to avoid the ears of the men playing cards behind you. \"You're a persistent one, stranger. Most folks in your shoes would be halfway to their claim by now, not haunting my bar with more questions.\"\n\nWhat do you say to her?",
+    "outcome": "The player returns to the Silver Spur and sits at the bar near Rosa to order a whiskey. Rosa serves the drink with a cold, tight-lipped expression.",
+    "stateAfter": {
+      "day": 3,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 96,
+      "location": "Silver Spur",
+      "inventory": {
+        "blanket": 1,
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3820,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 10,
+    "player": "ask her about claim and why the hotel has no body in it,no front desk",
+    "narration": "Rosa stops wiping the glass, her gaze sharpening as she leans over the counter, closing the distance between you. She glances toward the card table where Silas Crowe sits, his back to you, before turning her eyes back to your face.\n\n\"The hotel is empty because nobody is coming to Dry Creek to stay,\" she says, her voice a sharp, hushed whisper. \"Business dried up right along with the creek. The clerk, Old Man Miller, spends more time in the bottle than at the desk because he knows the place is a ghost ship. Don't go looking for service where there's no money to be made.\"\n\nShe pauses, her expression hardening as she mentions your business. \"As for your claim—Willow Creek is the only water left for twenty miles. Vance has wanted that land since the drought started. If he can't buy you out, he’ll find a way to make the land worthless to you. You're holding a death warrant, not a piece of paper. Why are you really here?\"\n\nWhat do you say to her?",
+    "outcome": "The player asks Rosa about the Willow Creek claim and the empty hotel. Rosa shrugs and tells the player that the hotel clerk is likely just out drinking, and warns that the claim is a death trap.",
+    "stateAfter": {
+      "day": 3,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"
+      ],
+      "stamina": 95,
+      "location": "Silver Spur",
+      "inventory": {
+        "blanket": 1,
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3805,
+      "relationships": {
+        "rosa": -2,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  },
+  {
+    "turn": 11,
+    "player": "tell her I came here to inspect the land,and trying to sell it",
+    "narration": "Rosa lets out a dry, humorless laugh and shakes her head, returning to the glass she was polishing. The sound of a chair scraping against the floorboards behind you makes her pause, but she doesn't look away from you.\n\n\"Inspect it and sell it,\" she repeats, her tone dripping with skepticism. \"That’s a fine story for the stagecoach driver, but you’re talking to me now. If you really meant to sell, you’d have been at the Bar V by noon today currying favor with Vance. Instead, you're lurking in empty hotels and pestering a tired barmaid.\"\n\nShe leans in, her voice dropping so low you have to strain to hear it over the low hum of the room. \"Vance isn't the only one watching. There’s a surveyor in town—Whitaker—who’s been asking questions that have nothing to do with cattle. And if the rustlers get wind that you're just a drifter with a deed and no intention of staying, they might just decide to save everyone the trouble of negotiating.\" \n\nShe slides the whiskey toward you. \"Drink up. You look like you've got a long, hard week ahead of you.\"\n\nWhat do you do?",
+    "outcome": "The player tells Rosa they are in town to inspect the Willow Creek claim with the intent to sell it. Rosa listens with a skeptical expression, clearly doubting the ease of such a transaction given the local pressures.",
+    "stateAfter": {
+      "day": 3,
+      "events": [
+        "Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim",
+        "Claimed to be in Dry Creek to sell the Willow Creek homestead"
+      ],
+      "stamina": 94,
+      "location": "Silver Spur",
+      "inventory": {
+        "blanket": 1,
+        "canteen": 1,
+        "cartridges": 12,
+        "Colt revolver": 1,
+        "letter of introduction": 1,
+        "deed to Willow Creek claim": 1
+      },
+      "moneyCents": 3790,
+      "relationships": {
+        "rosa": -1,
+        "crowe": 0,
+        "vance": 0,
+        "harlan": 0,
+        "whitaker": 0
+      }
+    }
+  }
+]
