@@ -17,6 +17,7 @@ export function narrationStyle(language: Language): string[] {
     case "plain":
       return [
         "Plain English for language learners: everyday words, short sentences (most under 15 words), no idioms, slang or rare words. Second person, present tense.",
+        "If a simpler word exists, use it: hot, not oppressive; drinking slowly, not nursing a drink.",
         "100 to 160 words.",
       ];
     case "zh":

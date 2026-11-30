@@ -14,7 +14,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { streamText } from "ai";
 import { costUsd, MODELS, type ModelConfig, type ModelKey } from "@/lib/ai/models";
-import { turnsToModelHistory } from "@/lib/game/history";
+import { turnsToModelHistory, turnsToRefereeHistory } from "@/lib/game/history";
 import { buildInstructions } from "@/lib/game/prompt";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
 import { WorldStateSchema } from "@/lib/game/state";
@@ -73,12 +73,23 @@ async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
   try {
     // Typos in a case's state fail loudly here instead of making odd results.
     const before = WorldStateSchema.parse({ ...world.initialState, ...c.state });
-    const pastTurns = (c.history ?? []).map((h, i) => ({ turnNumber: i + 1, playerText: h.player, narration: h.narration }));
-    const history = turnsToModelHistory(pastTurns, c.action);
+    const pastTurns = (c.history ?? []).map((h, i) => ({
+      turnNumber: i + 1,
+      playerText: h.player,
+      narration: h.narration,
+      outcome: h.outcome,
+    }));
+    const history = turnsToModelHistory(pastTurns, c.action); // the narrator's view
     const language = c.language ?? "en";
 
-    // 1. Referee
-    const r = await resolveTurn({ world, state: before, summary: c.summary, history, model: gameModel });
+    // 1. Referee, with its own past decisions as history (as in the app)
+    const r = await resolveTurn({
+      world,
+      state: before,
+      summary: c.summary,
+      history: turnsToRefereeHistory(pastTurns, c.action),
+      model: gameModel,
+    });
     Object.assign(record, { status: r.status, attempts: r.attempts, ruleErrors: r.errors, outcome: r.outcome, change: r.change });
     for (const check of c.checks) {
       const message = check.run(r, before);

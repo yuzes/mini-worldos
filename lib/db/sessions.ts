@@ -56,14 +56,17 @@ export async function getSession(id: string): Promise<Session | null> {
 export async function getRecentTurns(sessionId: string, limit: number): Promise<TurnText[]> {
   const { data, error } = await db()
     .from("turns")
-    .select("turn_number, player_text, narration")
+    .select("turn_number, player_text, narration, outcome")
     .eq("session_id", sessionId)
     .order("turn_number", { ascending: false })
     .limit(limit);
   if (error) throw new Error(`getRecentTurns: ${error.message}`);
-  return (data ?? [])
-    .reverse()
-    .map((r) => ({ turnNumber: r.turn_number, playerText: r.player_text, narration: r.narration }));
+  return (data ?? []).reverse().map((r) => ({
+    turnNumber: r.turn_number,
+    playerText: r.player_text,
+    narration: r.narration,
+    outcome: r.outcome, // the referee reads its own decisions
+  }));
 }
 
 // Turns from `fromTurn` to `toTurn` (inclusive), oldest first.

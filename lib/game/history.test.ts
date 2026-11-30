@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { turnsToMessages, turnsToModelHistory } from "./history";
+import { turnsToMessages, turnsToModelHistory, turnsToRefereeHistory } from "./history";
 
 const turns = [
   { turnNumber: 1, playerText: "I buy a whiskey.", narration: "Rosa pours you a glass." },
@@ -21,5 +21,14 @@ describe("history", () => {
 
   it("works for the first turn of a new game", () => {
     expect(turnsToModelHistory([], "I look around.")).toEqual([{ role: "user", content: "I look around." }]);
+  });
+
+  it("gives the referee its own outcomes, falling back to the narration", () => {
+    const h = turnsToRefereeHistory(
+      [{ ...turns[0], outcome: "The player buys a whiskey for 15 cents." }, turns[1]],
+      "I go to the hotel.",
+    );
+    expect(h[1]).toEqual({ role: "assistant", content: "The player buys a whiskey for 15 cents." });
+    expect(h[3]).toEqual({ role: "assistant", content: "She points at the hotel." });
   });
 });

@@ -60,10 +60,24 @@ export const StateChangeSchema = z.object({
     .max(200)
     .nullable()
     .describe("The player's new location if they moved this turn, otherwise null"),
+  // Before moneyCentsDelta on purpose: the model names what it charges for
+  // before it writes the amount. See the payment rule in applyStateChange.
+  payment: z
+    .string()
+    .min(1)
+    .max(100)
+    .nullable()
+    .describe(
+      "What the player pays for or loses money to in the latest message (e.g. 'whiskey', 'a fine'), " +
+        "or null if they pay nothing this turn",
+    ),
   moneyCentsDelta: z
     .number()
     .int()
-    .describe("Change in the player's money in cents: -25 after paying 25 cents, 0 if unchanged"),
+    .describe(
+      "Change in the player's money in cents: -25 after paying 25 cents this turn. 0 unless the latest message " +
+        "pays for something; earlier purchases are already paid.",
+    ),
   itemsGained: z.array(ItemCountSchema).max(10).describe("Items the player received this turn"),
   itemsLost: z.array(ItemCountSchema).max(10).describe("Items the player used up, gave away, sold or lost"),
   relationshipChanges: z
@@ -87,7 +101,10 @@ export const StateChangeSchema = z.object({
     .max(0)
     .describe("Stamina spent this turn: 0 or negative, e.g. -1 for talking, -20 for a fight. Never positive; report sleep with `slept`."),
   slept: z
-    .boolean().describe("True if the player sleeps through the night this turn"),
+    .boolean()
+    .describe(
+      "True only if the latest message says the player goes to sleep for the night. Renting a room or going to it is not sleeping.",
+    ),
   itemsUsed: z
     .array(z.string().min(1).max(100))
     .max(5)
@@ -101,6 +118,7 @@ export type StateChange = z.infer<typeof StateChangeSchema>;
 
 export const NO_CHANGE: StateChange = {
   location: null,
+  payment: null,
   moneyCentsDelta: 0,
   itemsGained: [],
   itemsLost: [],
@@ -133,6 +151,14 @@ export function applyStateChange(
   const moneyCents = state.moneyCents + change.moneyCentsDelta;
   if (moneyCents < 0) {
     errors.push(`Cannot spend ${-change.moneyCentsDelta} cents with only ${state.moneyCents}`);
+  }
+  // Found by the eval: the outcome said the player only talked, yet the
+  // number still charged a drink. A charge must name what it is for.
+  if (change.moneyCentsDelta < 0 && change.payment === null) {
+    errors.push(
+      `moneyCentsDelta is ${change.moneyCentsDelta} but payment is null: ` +
+        "name what the player pays for this turn, or set moneyCentsDelta to 0",
+    );
   }
 
   // Items: gains first, so "buy a rope and use it" in one turn works.

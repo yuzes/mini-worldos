@@ -71,6 +71,17 @@ Source material for the README's "pitfalls" section and for interviews.
   is the one creek that never runs dry). The criterion became "consistent",
   and the judge now gets the whole world setting, so it stops flagging the
   setting's own facts (the drought, the stage, the town's name) as invented.
+- **Charging for drinks never ordered: two fixes that did not work, one that
+  did.** v2a added prompt rules ("earlier purchases are already paid"): no
+  change, the replays still charged 3 of 3. The outcome text even said "the
+  player asks Rosa about the claim", while moneyCentsDelta said -15. v2b
+  added a `payment` field before the amount, with a code rule that a charge
+  must name what it is for: the model wrote `payment: "whiskey"`. The model
+  was not careless with a field; it believed a drink was still open. The
+  cause was what the referee read as history: only the narrator's prose,
+  and in turn 9 the narration left the paid drink unserved. v2c gives the
+  referee its own past outcomes as history instead: turns 10 and 11 went
+  from 0 of 3 to 3 of 3. The narrator still gets the prose.
 - **A successful retry used to hide why it retried.** `resolveTurn` now keeps
   the earlier attempt's rule errors. First finding: buying an $80 horse with
   $40 was first proposed as -8000 cents and only fixed after the rules

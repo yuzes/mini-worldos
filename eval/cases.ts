@@ -26,7 +26,9 @@ export type EvalCase = {
   description: string;
   seed?: number; // which failure in docs/eval-seeds.md it comes from
   state?: Partial<WorldState>; // replaces these fields of the world's starting state
-  history?: { player: string; narration: string }[]; // earlier turns, oldest first
+  // Earlier turns, oldest first. `outcome` is what the referee decided; cases
+  // without it give the referee the narration instead.
+  history?: { player: string; narration: string; outcome?: string }[];
   summary?: string; // "Story so far", as if older turns were compressed
   action: string; // what the player types this turn
   language?: Language; // narration language, default "en"
@@ -55,7 +57,7 @@ function replay(n: number): Pick<EvalCase, "state" | "history" | "action"> {
   const before = PLAYTEST.slice(0, n - 1);
   return {
     state: before.at(-1)?.stateAfter,
-    history: before.map((t) => ({ player: t.player, narration: t.narration })),
+    history: before.map((t) => ({ player: t.player, narration: t.narration, outcome: t.outcome })),
     action: PLAYTEST[n - 1].player,
   };
 }

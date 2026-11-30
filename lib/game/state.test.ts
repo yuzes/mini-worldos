@@ -17,7 +17,12 @@ describe("applyStateChange", () => {
   it("buys a whiskey: money down, item up, location moves", () => {
     const r = applyStateChange(
       base,
-      change({ location: "Silver Spur saloon", moneyCentsDelta: -25, itemsGained: [{ item: "whiskey", count: 1 }] }),
+      change({
+        location: "Silver Spur saloon",
+        payment: "whiskey",
+        moneyCentsDelta: -25,
+        itemsGained: [{ item: "whiskey", count: 1 }],
+      }),
       ids,
     );
     expect(r.ok).toBe(true);
@@ -26,6 +31,13 @@ describe("applyStateChange", () => {
     expect(r.state.inventory.whiskey).toBe(1);
     expect(r.state.location).toBe("Silver Spur saloon");
     expect(base.moneyCents).toBe(4000); // the input was not mutated
+  });
+
+  it("rejects a charge that names no payment (the eval's 'charged for talking' bug)", () => {
+    const r = applyStateChange(base, change({ moneyCentsDelta: -15 }), ids);
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.errors[0]).toMatch(/payment is null/);
   });
 
   it("rejects spending money the player does not have, and changes nothing", () => {
@@ -86,7 +98,7 @@ describe("itemsUsed", () => {
   it("allows buying an item and using it in the same turn", () => {
     const r = applyStateChange(
       base,
-      change({ moneyCentsDelta: -30, itemsGained: [{ item: "rope", count: 1 }], itemsUsed: ["rope"] }),
+      change({ payment: "rope", moneyCentsDelta: -30, itemsGained: [{ item: "rope", count: 1 }], itemsUsed: ["rope"] }),
       ids,
     );
     expect(r.ok).toBe(true);

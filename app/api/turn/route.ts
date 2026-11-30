@@ -6,7 +6,7 @@ import { buildInstructions } from "@/lib/game/prompt";
 import { getTurnModel, costUsd, MODELS } from "@/lib/ai/models";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
 import { encodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
-import { turnsToModelHistory } from "@/lib/game/history";
+import { turnsToModelHistory, turnsToRefereeHistory } from "@/lib/game/history";
 import {
   getRecentTurns,
   getSession,
@@ -86,7 +86,13 @@ export async function POST(req: Request) {
   // 1. Referee: propose a state change, validate it, retry once if needed.
   let resolution: TurnResolution;
   try {
-    resolution = await resolveTurn({ world, state: session.state, summary: session.summary, history, model: turnModel });
+    resolution = await resolveTurn({
+      world,
+      state: session.state,
+      summary: session.summary,
+      history: turnsToRefereeHistory(pastTurns, action), // its own past decisions, not the prose
+      model: turnModel,
+    });
   } catch (error) {
     log("turn_error", { stage: "resolve", model: turnModel.id, sessionId, message: errorMessage(error) });
     return unavailable();

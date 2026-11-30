@@ -29,6 +29,29 @@ original time-loop town (what resets vs what the player keeps). Settings from
 existing franchises are better recreated as original worlds with the same
 appeal than shipped in a public repo.
 
+## Known failures left from the v2 evals (backlog)
+
+Found by `npm run eval`; details in `docs/dev-notes.md`.
+
+- **Replay turn 6 still charges for the room again** (0 of 3). The player's
+  words were "book a room", so charging is defensible; the real error was
+  turn 5 judging "goto hotel" as checking in, which v2 gets right. Probably
+  best fixed by the room key item: renting gives "hotel room key", and a
+  player who carries one is not charged again.
+- **Retries on impossible actions** (buying an $80 horse with $40, working
+  at stamina 0): the rules catch them and the state ends up right, but it
+  costs a second model call. When the only errors are "cannot afford",
+  "exhausted" or "does not carry", the server could answer with a fixed
+  "this fails" outcome instead of asking the model again.
+- **The narrator does not show the decided result** (replay turn 9: the
+  outcome serves the drink, the narration holds it back; 0 of 3).
+- **Easy English** still slips in rare words and idioms.
+- **Out-of-period items** (the player "shows a smartphone"): the narration
+  makes it real.
+- **The fallback outcome after two rejected attempts** shows the rule text
+  to the narrator ("The player is exhausted (stamina 0) and can only
+  sleep"); it should be a plain in-world sentence.
+
 ## Characters the story invents
 
 Today the cast is fixed: only the five characters in the world file have state

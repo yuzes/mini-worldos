@@ -1,8 +1,9 @@
 import type { ModelMessage } from "ai";
 import type { Message } from "./types";
 
-// The text of one stored turn: what the player did and what the story said.
-export type TurnText = { turnNumber: number; playerText: string; narration: string };
+// The text of one stored turn: what the player did, what the referee decided
+// (outcome) and what the story said (narration).
+export type TurnText = { turnNumber: number; playerText: string; narration: string; outcome?: string };
 
 // For the browser: rebuild the chat after a refresh. Ids are stable per turn.
 export function turnsToMessages(turns: TurnText[]): Message[] {
@@ -22,4 +23,15 @@ export function turnsToModelHistory(turns: TurnText[], action: string): ModelMes
     ]),
     { role: "user", content: action },
   ];
+}
+
+// For the referee: past turns as the referee's own decisions, not the
+// narrator's prose. Found by the eval: when a narration left a paid drink
+// unserved, the referee read it as still open and charged it again. Its own
+// outcomes are a reliable ledger, and much shorter.
+export function turnsToRefereeHistory(turns: TurnText[], action: string): ModelMessage[] {
+  return turnsToModelHistory(
+    turns.map((t) => ({ ...t, narration: t.outcome ?? t.narration })),
+    action,
+  );
 }

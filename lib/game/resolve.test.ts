@@ -25,7 +25,7 @@ const res = (outcome: string, c: Partial<StateChange>): Resolution => ({ outcome
 
 describe("resolveTurn", () => {
   it("applies a valid change on the first try", async () => {
-    const m = fakeModel([res("The player buys a whiskey.", { moneyCentsDelta: -15 })]);
+    const m = fakeModel([res("The player buys a whiskey.", { payment: "whiskey", moneyCentsDelta: -15 })]);
     const r = await resolveTurn(args, m.propose);
     expect(r.status).toBe("applied");
     expect(r.attempts).toBe(1);
@@ -33,7 +33,7 @@ describe("resolveTurn", () => {
   });
 
   it("retries once after a format error", async () => {
-    const m = fakeModel([null, res("ok", { moneyCentsDelta: -15 })]);
+    const m = fakeModel([null, res("ok", { payment: "whiskey", moneyCentsDelta: -15 })]);
     const r = await resolveTurn(args, m.propose);
     expect(r.status).toBe("applied");
     expect(r.attempts).toBe(2);
