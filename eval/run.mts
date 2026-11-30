@@ -117,6 +117,7 @@ async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
       playerText: h.player,
       narration: h.narration,
       outcome: h.outcome,
+      ledger: h.ledger,
     }));
     const history = turnsToModelHistory(pastTurns, c.action); // the narrator's view
     const language = c.language ?? "en";

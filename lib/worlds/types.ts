@@ -19,6 +19,14 @@ export type Character = {
   // A group (a clan, a house, the Senate) has a relationship value like a
   // person. Default: person.
   kind?: "person" | "group";
+  zh?: { name: string; role?: string }; // how Chinese players know them
+};
+
+// Who the player is: what they own and why the story turns around them.
+export type PlayerDef = {
+  background: string;
+  name?: string; // what people call the player; none = only "you"
+  zh?: { background: string; name?: string };
 };
 
 // A number the world tracks: money, stamina, oxygen, reputation, rice...
@@ -35,9 +43,18 @@ export type MeterDef = {
   // never go below min (the purchase fails instead).
   spendable?: boolean;
   refillOnSleep?: boolean; // a night's sleep sets it to max
+  // Changes by itself every day that passes: rent and wages (-250000), a
+  // salary (+), hunger. Applied by the rules, never by the model.
+  perDay?: number;
   // At min: "onlySleep" = the player can do nothing but sleep (exhaustion);
+  // "knockout" = the player wakes up somewhere else, poorer (a lost fight);
   // "gameOver" = the game ends (out of oxygen, dead).
-  atMin?: "onlySleep" | "gameOver";
+  atMin?: "onlySleep" | "knockout" | "gameOver";
+  knockout?: {
+    wakeAt: string; // the location they wake up in
+    restoreTo: number; // this meter's value on waking
+    loseShare: number; // share of every spendable meter lost, 0.5 = half
+  };
   ending?: Localized; // shown when atMin is "gameOver"
   guide: string[]; // for the referee: what it means, typical changes
 };
@@ -63,6 +80,7 @@ export type World = {
   tagline: string; // one line for the home page card
   premise: string; // setting and the player's situation
   rules: string[]; // world-specific rules for the game master (prices, technology...)
+  player: PlayerDef;
   characters: Character[];
   meters: MeterDef[];
   currency?: Currency; // required if a meter has display "money"
@@ -70,7 +88,11 @@ export type World = {
   examples: WorldExamples;
   narration: {
     guidelines?: string[]; // tone and content rules for this world
-    zhKeepNames: string; // names to keep untranslated in Chinese narration
+    // Chinese narration: names with an official Chinese form (characters'
+    // zh names are added to this automatically)...
+    zhNames?: Record<string, string>; // e.g. { Kamurocho: "神室町" }
+    // ...and names to keep as they are, e.g. "Rosa, Dry Creek, Silver Spur"
+    zhKeepNames?: string;
     zhMoneyExample?: string; // how Chinese narration writes money, e.g. "15 美分"
   };
   ui: {
@@ -81,6 +103,10 @@ export type World = {
   zh?: { tagline: string; premise: string }; // Chinese text for the interface
   initialState: WorldState;
 };
+
+export function characterName(c: Pick<Character, "name" | "zh">, language: string): string {
+  return language === "zh" && c.zh ? c.zh.name : c.name;
+}
 
 export function localized(text: Localized, language: string): string {
   return language === "zh" ? text.zh : text.en;
@@ -96,7 +122,8 @@ export function formatMeter(
   currency: Currency | undefined,
 ): string {
   if (def.display === "money" && currency) {
-    const amount = currency.perMajor === 1 ? String(value) : (value / currency.perMajor).toFixed(2);
+    // Whole units get thousands separators (¥1,250,000); cents stay as $39.90.
+    const amount = currency.perMajor === 1 ? value.toLocaleString("en-US") : (value / currency.perMajor).toFixed(2);
     return `${currency.prefix}${amount}${currency.suffix}`;
   }
   return def.display === "bar" ? `${value}/${def.max}` : String(value);

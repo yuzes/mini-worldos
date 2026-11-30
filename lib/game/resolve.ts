@@ -121,8 +121,12 @@ export async function resolveTurn(
 
     const applied = applyStateChange(args.state, p.resolution.stateChange, rules);
     if (applied.ok) {
+      // What the rules did on their own (daily costs, a knockout) is added to
+      // the outcome: the narrator tells it, and the referee's own history
+      // (its past outcomes) remembers it.
+      const outcome = [p.resolution.outcome, ...applied.notes].join(" ");
       // `errors` keeps why an earlier attempt failed, so logs show why it retried.
-      return { status: "applied", outcome: p.resolution.outcome, change: p.resolution.stateChange, state: applied.state, errors, ...totals };
+      return { status: "applied", outcome, change: p.resolution.stateChange, state: applied.state, errors, ...totals };
     }
 
     // Rules refused it: show the model its answer and why it was refused.

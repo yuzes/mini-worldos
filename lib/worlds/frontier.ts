@@ -19,6 +19,14 @@ export const frontier: World = {
     "News travels fast: what the player does in public, the whole town hears about by the next day.",
     "Characters act on their own goals even when the player is not around.",
   ],
+  player: {
+    background:
+      "A newcomer who has just stepped off the afternoon stage with $40, a Colt revolver and the deed to the Willow Creek claim: the only water in the valley that has not failed. Everyone who matters in town will want that deed.",
+    zh: {
+      background:
+        "刚坐下午的驿站马车到镇上的外乡人，身上有 40 美元、一把柯尔特左轮，还有 Willow Creek 那块地的地契。那里是山谷里唯一没干的水源，镇上有头有脸的人都会盯上这张地契。",
+    },
+  },
   characters: [
     {
       id: "harlan",
@@ -181,6 +189,8 @@ export const frontier: World = {
     },
     relationships: { harlan: 0, vance: 0, rosa: 0, whitaker: 0, crowe: 0 },
     events: ["Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"],
+    // A small town: the player knows everyone by name from the start.
+    met: ["harlan", "vance", "rosa", "whitaker", "crowe"],
     ended: null,
   },
 };

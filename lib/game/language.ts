@@ -12,12 +12,13 @@ export function isLanguage(value: unknown): value is Language {
 }
 
 // Lines for the "How to write each turn" section of the narrator's prompt.
-// The second argument comes from the world: which names stay untranslated in
-// Chinese narration, and how it writes money.
+// The second argument comes from the world: names with an official Chinese
+// form, names to keep as they are, and how Chinese narration writes money.
 export function narrationStyle(
   language: Language,
-  world: { zhKeepNames: string; zhMoneyExample?: string },
+  world: { zhNames?: Record<string, string>; zhKeepNames?: string; zhMoneyExample?: string },
 ): string[] {
+  const table = Object.entries(world.zhNames ?? {}).map(([en, zh]) => `${en} = ${zh}`);
   switch (language) {
     case "plain":
       return [
@@ -28,7 +29,10 @@ export function narrationStyle(
     case "zh":
       return [
         "Write in Simplified Chinese (简体中文), second person (你), present tense. Use the natural, modern Chinese people actually speak: no classical or literary phrasing, no stiff translation from English.",
-        `Keep names of people and places exactly as given (${world.zhKeepNames}) so they match the state panel.` +
+        (table.length ? `Use these Chinese names, as Chinese players know them: ${table.join("; ")}. ` : "") +
+          (world.zhKeepNames
+            ? `Keep these names exactly as given: ${world.zhKeepNames}.`
+            : "Keep any other name exactly as given.") +
           (world.zhMoneyExample ? ` Write money like this: ${world.zhMoneyExample}.` : ""),
         "180 to 300 Chinese characters.",
       ];

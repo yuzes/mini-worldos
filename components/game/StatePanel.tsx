@@ -1,6 +1,6 @@
 import type { PublicWorld } from "@/lib/game/types";
 import type { Language } from "@/lib/game/language";
-import { formatDay, formatMeter, localized, type WorldState } from "@/lib/worlds/types";
+import { characterName, formatDay, formatMeter, localized, type WorldState } from "@/lib/worlds/types";
 import type { UiText } from "@/lib/i18n";
 
 type Props = { world: PublicWorld; state: WorldState; ui: UiText; language: Language };
@@ -60,11 +60,14 @@ export default function StatePanel({ world, state, ui, language }: Props) {
 
       <h3 className="mt-4 font-medium">{ui.people}</h3>
       <ul className="mt-1 space-y-1">
-        {world.characters.map((c) => (
+        {/* Only the people the player has met: no spoilers on day 1 */}
+        {world.characters.filter((c) => state.met.includes(c.id)).map((c) => (
           <li key={c.id} className="flex justify-between gap-2">
-            <span title={c.role}>
-              {c.name}
-              {c.kind === "group" && <span className="ml-1 text-xs text-zinc-500">(group)</span>}
+            <span title={language === "zh" && c.zh?.role ? c.zh.role : c.role}>
+              {characterName(c, language)}
+              {c.kind === "group" && (
+                <span className="ml-1 text-xs text-zinc-500">{language === "zh" ? "（组织）" : "(group)"}</span>
+              )}
             </span>
             <span className="text-zinc-500">{state.relationships[c.id] ?? 0}</span>
           </li>

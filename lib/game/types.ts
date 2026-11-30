@@ -10,7 +10,7 @@ export type Message = {
 // What the browser is allowed to see. Character goals and secrets stay on
 // the server: anything passed to a Client Component is visible in devtools.
 // The referee's guide lines for meters stay there too.
-export type PublicCharacter = Pick<Character, "id" | "name" | "role" | "kind">;
+export type PublicCharacter = Pick<Character, "id" | "name" | "role" | "kind" | "zh">;
 export type PublicMeter = Pick<MeterDef, "id" | "label" | "min" | "max" | "display" | "ending">;
 
 export type PublicWorld = Pick<World, "id" | "title" | "premise" | "trivia" | "zh" | "currency" | "dayLabel" | "ui"> & {
@@ -29,7 +29,7 @@ export function toPublicWorld(world: World): PublicWorld {
     currency: world.currency,
     dayLabel: world.dayLabel,
     ui: world.ui,
-    characters: world.characters.map(({ id, name, role, kind }) => ({ id, name, role, kind })),
+    characters: world.characters.map(({ id, name, role, kind, zh }) => ({ id, name, role, kind, zh })),
     meters: world.meters.map(({ id, label, min, max, display, ending }) => ({ id, label, min, max, display, ending })),
     initialState: world.initialState,
   };

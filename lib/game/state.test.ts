@@ -36,6 +36,7 @@ const base: WorldState = {
   inventory: { "Colt revolver": 1, cartridges: 12 },
   relationships: { rosa: 0, vance: 0 },
   events: ["Arrived in Dry Creek"],
+  met: ["rosa"],
   ended: null,
 };
 const change = (c: Partial<StateChange>): StateChange => ({ ...NO_CHANGE, ...c });
@@ -183,6 +184,72 @@ describe("game over", () => {
   });
 });
 
+describe("people the player has met", () => {
+  it("adds characters met this turn, and anyone whose attitude changes", () => {
+    const r = applyStateChange(
+      base,
+      change({ metCharacters: ["vance"], relationshipChanges: [{ characterId: "rosa", delta: 1 }] }),
+      rules,
+    );
+    expect(r.ok && [...r.state.met].sort()).toEqual(["rosa", "vance"]);
+  });
+
+  it("rejects meeting a character who does not exist", () => {
+    expect(applyStateChange(base, change({ metCharacters: ["ghost"] }), rules).ok).toBe(false);
+  });
+});
+
+// A club owner in 1988 Kamurocho: yen, daily costs, fights.
+describe("daily costs and knockouts", () => {
+  const yen: MeterDef = { ...money, max: 999_999_999, perDay: -250_000 };
+  const health: MeterDef = {
+    id: "health",
+    label: { en: "Health", zh: "生命" },
+    min: 0,
+    max: 100,
+    display: "bar",
+    atMin: "knockout",
+    knockout: { wakeAt: "Kamurocho clinic", restoreTo: 30, loseShare: 0.5 },
+    guide: [],
+  };
+  const clubRules: WorldRules = {
+    characterIds: [],
+    meters: [yen, health],
+    currency: { prefix: "¥", suffix: "", perMajor: 1 },
+  };
+  const club: WorldState = { ...base, meters: { money: 1_000_001, health: 40 } };
+  const hit = (n: number) => change({ meterChanges: { health: { reason: "a fight", delta: -n } } });
+
+  it("takes the daily cost when a day passes, and says so", () => {
+    const r = applyStateChange(club, change({ slept: true }), clubRules);
+    expect(r.ok && r.state.meters.money).toBe(750_001);
+    expect(r.ok && r.notes[0]).toBe("Overnight, money fell by ¥250,000.");
+  });
+
+  it("takes nothing on a turn where no day passes", () => {
+    const r = applyStateChange(club, NO_CHANGE, clubRules);
+    expect(r.ok && r.state.meters.money).toBe(1_000_001);
+  });
+
+  it("stops at zero when the money runs out, and records it as a key event", () => {
+    const broke = { ...club, meters: { money: 100_000, health: 40 } };
+    const r = applyStateChange(broke, change({ daysPassed: 1 }), clubRules);
+    expect(r.ok && r.state.meters.money).toBe(0);
+    expect(r.ok && r.state.events.at(-1)).toMatch(/short by ¥150,000/);
+  });
+
+  it("a knockout wakes the player at the clinic with half their money, rounded down", () => {
+    const r = applyStateChange(club, hit(50), clubRules);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.state.meters.health).toBe(30);
+    expect(r.state.meters.money).toBe(500_001); // lost 500,000 of 1,000,001
+    expect(r.state.location).toBe("Kamurocho clinic");
+    expect(r.state.ended).toBe(null); // the game goes on
+    expect(r.notes.at(-1)).toMatch(/knocked out/);
+  });
+});
+
 describe("old saves", () => {
   it("converts { moneyCents, stamina } into meters, with no ending", () => {
     const old = {
@@ -191,12 +258,13 @@ describe("old saves", () => {
       moneyCents: 3790,
       stamina: 94,
       inventory: {},
-      relationships: {},
+      relationships: { rosa: -1, vance: 0 },
       events: [],
     };
     const s = WorldStateSchema.parse(old);
     expect(s.meters).toEqual({ money: 3790, stamina: 94 });
     expect(s.ended).toBe(null);
+    expect(s.met).toEqual(["rosa", "vance"]); // everyone it showed before
     expect("moneyCents" in s).toBe(false);
   });
 });

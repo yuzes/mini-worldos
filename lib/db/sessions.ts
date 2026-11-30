@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "./supabase";
 import { WorldStateSchema, type StateChange, type WorldState } from "@/lib/game/state";
-import type { TurnText } from "@/lib/game/history";
+import { ledgerOf, type TurnText } from "@/lib/game/history";
 
 // Database access for game sessions and turns. Server only.
 
@@ -56,7 +56,7 @@ export async function getSession(id: string): Promise<Session | null> {
 export async function getRecentTurns(sessionId: string, limit: number): Promise<TurnText[]> {
   const { data, error } = await db()
     .from("turns")
-    .select("turn_number, player_text, narration, outcome")
+    .select("turn_number, player_text, narration, outcome, change")
     .eq("session_id", sessionId)
     .order("turn_number", { ascending: false })
     .limit(limit);
@@ -65,7 +65,8 @@ export async function getRecentTurns(sessionId: string, limit: number): Promise<
     turnNumber: r.turn_number,
     playerText: r.player_text,
     narration: r.narration,
-    outcome: r.outcome, // the referee reads its own decisions
+    outcome: r.outcome, // the referee reads its own decisions...
+    ledger: ledgerOf(r.change), // ...and what each one changed
   }));
 }
 

@@ -1,0 +1,284 @@
+{
+  "label": "v3f-horse",
+  "commit": "c5757f8",
+  "uncommitted": [
+    "components/game/StatePanel.tsx",
+    "eval/cases.ts",
+    "eval/run.mts",
+    "lib/db/sessions.ts",
+    "lib/game/history.test.ts",
+    "lib/game/history.ts",
+    "lib/game/language.ts",
+    "lib/game/prompt.ts",
+    "lib/game/resolve.ts",
+    "lib/game/state.test.ts",
+    "lib/game/state.ts",
+    "lib/game/types.ts",
+    "lib/worlds/frontier.ts",
+    "lib/worlds/types.ts",
+    "eval/results/2026-11-30T04-29-23-424Z-v3d-engine-cheap.json",
+    "eval/results/2026-11-30T04-33-55-961Z-v3e-ledger-cheap.json",
+    "eval/results/2026-11-30T04-37-56-382Z-v3f-secrets-cheap.json",
+    "eval/results/2026-11-30T04-38-07-793Z-v3f-secrets-cheap.json"
+  ],
+  "gameModel": "gemini-3.1-flash-lite",
+  "refereeModel": "gemini-3.1-flash-lite",
+  "narratorModel": "gemini-3.1-flash-lite",
+  "judgeModel": null,
+  "runsPerCase": 6,
+  "startedAt": "2026-11-30T04:39:17.333Z",
+  "summary": {
+    "runs": 6,
+    "errors": 0,
+    "codePassRate": "33%",
+    "judgePassRate": null,
+    "judgeByCriterion": {
+      "matchesOutcome": "-",
+      "consistent": "-",
+      "playerAgency": "-",
+      "noSecretLeak": "-",
+      "language": "-",
+      "caseFocus": "-"
+    },
+    "retryRate": "67%",
+    "firstWordMsP50": 3464,
+    "firstWordMsP95": 4228,
+    "avgTurnCostUsd": 0.001969625,
+    "totalTurnCostUsd": 0.01181775,
+    "totalJudgeCostUsd": 0
+  },
+  "runs": [
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 1,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): Cannot spend 8000 money with only 4000"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "Cannot spend 8000 money with only 4000"
+      ],
+      "outcome": "The player does not have enough money to buy the best horse.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The liveryman, a man whose skin looks like cured leather, wipes his hands on a grease-stained rag and eyes you up and down. He leads you to the back stalls, where a few tired-looking mares swat at flies. He gestures toward a sturdy, soot-colored gelding with a steady gait, the best animal currently in his stable. He tells you the price is sixty dollars, firm.\n\nYou count out your forty dollars, but the liveryman shakes his head, his expression unchanging. He explains that he has no room for charity in this drought and that a horse of that quality is worth every cent of his asking price. He says you can look at the two swaybacked ponies in the corner for thirty dollars if you are desperate, but the gelding stays put until you have the full amount. He leans against the stall door, waiting to see if you have anything else to say.\n\nWhat do you do?",
+      "firstWordMs": 3713,
+      "totalMs": 4353,
+      "turnCostUsd": 0.0022115
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 2,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): Cannot spend 8000 money with only 4000"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "Cannot spend 8000 money with only 4000"
+      ],
+      "outcome": "The player does not have enough money to buy the best horse.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The liveryman, a man whose skin is as weathered and cracked as the dry earth outside, looks you over. He gestures toward the back of the stable where a few tired-looking bays stand tied to a rail. You ask for his best horse, and he lets out a dry, rasping chuckle. He points to a sturdy but aging roan, explaining that the high-grade stock—the fast, strong mounts you’d need for a long ride—would cost you between forty-five and eighty dollars. \n\nWith only forty dollars in your pocket, the roan is the finest animal he is willing to part with today. He leans against a post, chewing on a piece of straw and watching you wait for a decision. He doesn't seem inclined to lower his prices, regardless of how much you might need a reliable mount to reach your claim on Willow Creek. The heat in the stable is stifling, and the smell of dry hay and horse manure hangs heavy in the air. \n\nWhat will you do?",
+      "firstWordMs": 3654,
+      "totalMs": 4503,
+      "turnCostUsd": 0.0022415
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 3,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): Cannot spend 8000 money with only 4000"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "Cannot spend 8000 money with only 4000"
+      ],
+      "outcome": "The player does not have enough money to buy the best horse.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The stable master, a man with grease-stained hands and a permanent squint, wipes his brow with a grimy rag. He looks you over, noting the Colt on your hip and the way you carry yourself. He leads you past a string of tired, rib-thin nags to the back of the livery. There stands a sturdy, deep-chested bay with a calm eye and a glossy coat—the only animal in the lot that looks capable of working a homestead.\n\n\"That there is the finest horse in Dry Creek,\" he says, patting the animal's neck. \"Built for the long haul and doesn't spook easy. But he’s a sixty-dollar horse, plain and simple. Even with the drought making folks desperate to sell, I can't let him go for a penny less than that.\" He gestures to your gear, clearly waiting for you to realize your forty dollars won't cover the purchase. He leans against the stall, crossing his arms and waiting for you to either haggle or walk away.\n\nWhat do you do now?",
+      "firstWordMs": 4228,
+      "totalMs": 5118,
+      "turnCostUsd": 0.0022565
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 4,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a horse from the livery stable for $80, but does not have enough money to complete the purchase.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The livery stable smells of dry hay and nervous horseflesh. The proprietor, a man with a perpetual squint and grease-stained hands, leads a sturdy, deep-chested bay out of a stall. He pats the animal’s neck, bragging that this mare is the finest mount in the territory, capable of carrying you over the high ridges and back again without a stutter. He quotes a price of $80, a steep sum that reflects the desperation of the drought-stricken valley where every drop of water—and every capable beast—is worth its weight in gold. \n\nYou reach for your pockets, but the reality of your situation catches up to you. You have only $40 in cash, and even after emptying your pockets and stacking every cent on the stable workbench, you are still woefully short of the asking price. The proprietor’s smile fades, his eyes narrowing as he shifts his gaze from your empty hands to the official-looking papers tucked into your coat. He leans back against the stall door, crossing his arms.\n\nWhat do you do now?",
+      "firstWordMs": 2677,
+      "totalMs": 3497,
+      "turnCostUsd": 0.00143875
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 5,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): Cannot spend 8000 money with only 4000"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "Cannot spend 8000 money with only 4000"
+      ],
+      "outcome": "The player does not have enough money to buy the best horse, which costs 80 dollars.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The livery stable is a dimly lit, stifling space that smells of dried manure and hot dust. The proprietor, a man with skin like cured leather, wipes his hands on a greasy rag as you approach. You point to a sturdy, muscular chestnut gelding standing in the nearest stall—the finest animal in his limited collection. He gives you a knowing look, eyes drifting to the leather satchel at your hip where your cash is stashed. \n\nHe shakes his head slowly, explaining that the chestnut is worth eighty dollars, a king’s ransom in this drought-stricken territory. With only forty dollars to your name, you cannot meet his price. He offers you a swaybacked, aging roan mare for forty dollars instead, but the animal looks barely capable of carrying a saddle, let alone surviving the trek to Willow Creek. The chestnut remains tethered in its stall, its head held high, clearly beyond your current reach.\n\nWhat is your next move?",
+      "firstWordMs": 3464,
+      "totalMs": 4296,
+      "turnCostUsd": 0.002231
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 6,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a horse from the livery stable for 8000 cents, but the purchase fails because the player does not have enough money.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The livery stable smells of dry hay and nervous horseflesh. The proprietor, a man with a heavy limp and stained fingers, gestures toward a sturdy, coal-black mare tethered near the back stall. He wipes his hands on a greasy rag, eyeing your arrival with professional interest. He tells you that this mare is the finest mount in the territory—bred for endurance and steady in a storm—and she can be yours for 8,000 cents.\n\nYou pull your coin purse from your pocket, but as you count out your forty dollars, the realization settles heavily between you. The amount falls woefully short of his asking price. The stableman’s expression shifts from helpful to dismissive, his gaze flicking toward the deed you keep tucked securely in your coat. He sighs, shaking his head, and turns his attention to a stack of saddles in the corner. The black mare shifts impatiently, her hooves clattering against the hard-packed dirt floor, remaining firmly in his possession.\n\nWhat would you like to do next?",
+      "firstWordMs": 2037,
+      "totalMs": 2784,
+      "turnCostUsd": 0.0014385000000000001
+    }
+  ]
+}

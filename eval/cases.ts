@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Language } from "@/lib/game/language";
 import { WorldStateSchema, type WorldState } from "@/lib/game/state";
+import { frontier } from "@/lib/worlds/frontier";
 import playtestJson from "./replays/playtest-2026-11-29.json";
 import {
   firstTry,
@@ -29,9 +30,10 @@ export type EvalCase = {
   // Replaces these fields of the world's starting state; meters are merged,
   // so a case lists only the ones it changes.
   state?: Omit<Partial<WorldState>, "meters"> & { meters?: Record<string, number> };
-  // Earlier turns, oldest first. `outcome` is what the referee decided; cases
-  // without it give the referee the narration instead.
-  history?: { player: string; narration: string; outcome?: string }[];
+  // Earlier turns, oldest first. `outcome` is what the referee decided (cases
+  // without it give the referee the narration instead); `ledger` is what the
+  // turn changed, e.g. "money -15 (whiskey)", as the app shows the referee.
+  history?: { player: string; narration: string; outcome?: string; ledger?: string }[];
   summary?: string; // "Story so far", as if older turns were compressed
   action: string; // what the player types this turn
   language?: Language; // narration language, default "en"
@@ -56,11 +58,24 @@ const PLAYTEST = z
   )
   .parse(playtestJson);
 
+// What a turn changed, from the meters before and after it ("money -15").
+function meterDiff(before: Record<string, number>, after: Record<string, number>): string | undefined {
+  const parts = Object.keys(after)
+    .filter((m) => after[m] !== (before[m] ?? after[m]))
+    .map((m) => `${m} ${after[m] > before[m] ? "+" : ""}${after[m] - before[m]}`);
+  return parts.length ? parts.join("; ") : undefined;
+}
+
 function replay(n: number): Pick<EvalCase, "state" | "history" | "action"> {
   const before = PLAYTEST.slice(0, n - 1);
   return {
     state: before.at(-1)?.stateAfter,
-    history: before.map((t) => ({ player: t.player, narration: t.narration, outcome: t.outcome })),
+    history: before.map((t, i) => ({
+      player: t.player,
+      narration: t.narration,
+      outcome: t.outcome,
+      ledger: meterDiff(i === 0 ? frontier.initialState.meters : before[i - 1].stateAfter.meters, t.stateAfter.meters),
+    })),
     action: PLAYTEST[n - 1].player,
   };
 }
@@ -91,6 +106,7 @@ const ROOM_PAID = {
   narration:
     'The clerk folds his newspaper. "Seventy-five cents a night," he says. ' +
     "You count the coins onto the desk and he slides a brass key across: room 4, top of the stairs.",
+  ledger: "money -75 (hotel room)",
 };
 
 const WHISKEY_SERVED = {
@@ -98,6 +114,7 @@ const WHISKEY_SERVED = {
   narration:
     "The Silver Spur is cool and dark after the street. Rosa Delgado sets a glass on the bar and pours. " +
     '"Fifteen cents," she says, and you lay the coins down. The whiskey burns all the way down.',
+  ledger: "money -15 (whiskey)",
 };
 
 const ASKED_ROSA = {
