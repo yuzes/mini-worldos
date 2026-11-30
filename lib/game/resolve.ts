@@ -2,21 +2,24 @@ import { generateText, NoObjectGeneratedError, Output, type ModelMessage } from 
 import { z } from "zod";
 import type { World } from "@/lib/worlds/types";
 import type { ModelConfig } from "@/lib/ai/models";
-import { applyStateChange, StateChangeSchema, type StateChange, type WorldState } from "./state";
+import { applyStateChange, rulesFor, stateChangeSchemaFor, type StateChange, type WorldState } from "./state";
 import { buildResolveInstructions } from "./prompt";
 
 // What the referee (first model call) returns. `outcome` is a plain factual
 // summary that the narrator (second call) turns into prose.
-export const ResolutionSchema = z.object({
-  outcome: z
-    .string()
-    .min(1)
-    .max(400)
-    .describe("One or two plain sentences, past tense: what actually happened because of the player's action"),
-  stateChange: StateChangeSchema,
-});
+export type Resolution = { outcome: string; stateChange: StateChange };
 
-export type Resolution = z.infer<typeof ResolutionSchema>;
+// The schema is built per world: its stateChange has one field per meter.
+function resolutionSchemaFor(world: World) {
+  return z.object({
+    outcome: z
+      .string()
+      .min(1)
+      .max(400)
+      .describe("One or two plain sentences, past tense: what actually happened because of the player's action"),
+    stateChange: stateChangeSchemaFor(world.meters),
+  });
+}
 
 export type ProposeResult = {
   resolution: Resolution | null; // null: the model's answer did not match the schema
@@ -42,7 +45,7 @@ export async function proposeResolution(args: {
       providerOptions: args.model.providerOptions,
       instructions: buildResolveInstructions(args.world, args.state, args.summary),
       messages: args.history,
-      output: Output.object({ schema: ResolutionSchema }),
+      output: Output.object({ schema: resolutionSchemaFor(args.world) }),
       maxOutputTokens: 500,
       // Judging should be steady, not creative. GPT-6+ ignores temperature.
       temperature: args.model.temperature === undefined ? undefined : 0.2,
@@ -94,7 +97,7 @@ export async function resolveTurn(
   args: { world: World; state: WorldState; summary?: string; history: ModelMessage[]; model: ModelConfig },
   propose: ProposeFn = proposeResolution,
 ): Promise<TurnResolution> {
-  const characterIds = args.world.characters.map((c) => c.id);
+  const rules = rulesFor(args.world);
   let messages = args.history;
   let inputTokens = 0;
   let outputTokens = 0;
@@ -116,7 +119,7 @@ export async function resolveTurn(
       continue;
     }
 
-    const applied = applyStateChange(args.state, p.resolution.stateChange, characterIds);
+    const applied = applyStateChange(args.state, p.resolution.stateChange, rules);
     if (applied.ok) {
       // `errors` keeps why an earlier attempt failed, so logs show why it retried.
       return { status: "applied", outcome: p.resolution.outcome, change: p.resolution.stateChange, state: applied.state, errors, ...totals };

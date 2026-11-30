@@ -1,35 +1,52 @@
-import type { PublicCharacter } from "@/lib/game/types";
-import { formatMoney, LIMITS } from "@/lib/game/state";
-import type { WorldState } from "@/lib/worlds/types";
+import type { PublicWorld } from "@/lib/game/types";
+import type { Language } from "@/lib/game/language";
+import { formatDay, formatMeter, localized, type WorldState } from "@/lib/worlds/types";
 import type { UiText } from "@/lib/i18n";
 
-type Props = { state: WorldState; characters: PublicCharacter[]; ui: UiText };
+type Props = { world: PublicWorld; state: WorldState; ui: UiText; language: Language };
 
-export default function StatePanel({ state, characters, ui }: Props) {
+// Everything shown here comes from the world's data: which meters exist and
+// how each is drawn (money, bar, number), the day label, the cast.
+export default function StatePanel({ world, state, ui, language }: Props) {
+  const money = world.meters.filter((m) => m.display !== "bar");
+  const bars = world.meters.filter((m) => m.display === "bar");
+
   return (
     <aside className="h-fit rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800">
-      <h2 className="font-medium">{ui.day(state.day)}</h2>
+      <h2 className="font-medium">{formatDay(world, state.day, language)}</h2>
       <p className="mt-1 text-zinc-600 dark:text-zinc-400">{state.location}</p>
-      <p className="mt-3">{formatMoney(state.moneyCents)}</p>
 
-      {/* Stamina: label, then a bar whose fill width is the percentage left */}
-      <div className="mt-3">
-        <div className="flex justify-between text-xs text-zinc-600 dark:text-zinc-400">
-          <span>{ui.stamina}</span>
-          <span>
-            {state.stamina}/{LIMITS.maxStamina}
-          </span>
-        </div>
+      {/* Money and plain numbers: one line each */}
+      {money.map((m) => (
+        <p key={m.id} className="mt-3 flex justify-between gap-2">
+          {m.display === "number" && <span>{localized(m.label, language)}</span>}
+          <span>{formatMeter(m, state.meters[m.id] ?? m.min, world.currency)}</span>
+        </p>
+      ))}
 
-        <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
-          <div
-            className={`h-full rounded-full transition-[width] duration-500 ${
-              state.stamina <= 20 ? "bg-red-500" : "bg-emerald-500"
-            }`}
-            style={{ width: `${(state.stamina / LIMITS.maxStamina) * 100}%` }}
-          />
-        </div>
-      </div>
+      {/* Bars: label, then a fill whose width is the share of the range left */}
+      {bars.map((m) => {
+        const value = state.meters[m.id] ?? m.min;
+        const share = (value - m.min) / (m.max - m.min);
+        return (
+          <div key={m.id} className="mt-3">
+            <div className="flex justify-between text-xs text-zinc-600 dark:text-zinc-400">
+              <span>{localized(m.label, language)}</span>
+              <span>
+                {value}/{m.max}
+              </span>
+            </div>
+            <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+              <div
+                className={`h-full rounded-full transition-[width] duration-500 ${
+                  share <= 0.2 ? "bg-red-500" : "bg-emerald-500"
+                }`}
+                style={{ width: `${share * 100}%` }}
+              />
+            </div>
+          </div>
+        );
+      })}
 
       <h3 className="mt-4 font-medium">{ui.inventory}</h3>
       <ul className="mt-1 text-zinc-600 dark:text-zinc-400">
@@ -43,9 +60,12 @@ export default function StatePanel({ state, characters, ui }: Props) {
 
       <h3 className="mt-4 font-medium">{ui.people}</h3>
       <ul className="mt-1 space-y-1">
-        {characters.map((c) => (
+        {world.characters.map((c) => (
           <li key={c.id} className="flex justify-between gap-2">
-            <span title={c.role}>{c.name}</span>
+            <span title={c.role}>
+              {c.name}
+              {c.kind === "group" && <span className="ml-1 text-xs text-zinc-500">(group)</span>}
+            </span>
             <span className="text-zinc-500">{state.relationships[c.id] ?? 0}</span>
           </li>
         ))}

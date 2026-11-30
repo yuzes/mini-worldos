@@ -59,6 +59,56 @@ export const frontier: World = {
       secret: "He rides with the rustlers",
     },
   ],
+  meters: [
+    {
+      id: "money",
+      label: { en: "Money", zh: "钱" },
+      min: 0,
+      max: 999_999,
+      display: "money",
+      spendable: true,
+      // Concrete examples matter to the cheap model: without "sitting at
+      // the bar", the eval's replays were charged for drinks again.
+      guide: [
+        "In cents: 4000 is $40.00. Use the prices in the world rules.",
+        "A drink, a room or a meal bought in an earlier turn is already paid. Asking questions, talking or sitting at the bar costs nothing.",
+        "Example: a $45 horse with 4000 cents fails, and money does not change.",
+      ],
+    },
+    {
+      id: "stamina",
+      label: { en: "Stamina", zh: "体力" },
+      min: 0,
+      max: 100,
+      display: "bar",
+      maxDrop: 20,
+      maxRise: 0,
+      refillOnSleep: true,
+      atMin: "onlySleep",
+      guide: [
+        "What this turn costs: talking, watching, thinking 0 to -1; walking around town -2; work or a long ride -10; a fight, a chase or breaking into the jail -20.",
+      ],
+    },
+  ],
+  currency: { prefix: "$", suffix: "", perMajor: 100 },
+  dayLabel: { en: "Day {n}", zh: "第 {n} 天" },
+  examples: {
+    outcome: "The player buys a whiskey from Rosa for 15 cents.",
+    itemUse: 'Shooting needs "Colt revolver" and "cartridges".',
+    secretsInAction: "Crowe takes note of who keeps cash; Harlan avoids crossing Vance.",
+    keyEvent: "Promised Vance an answer about the creek by Sunday",
+  },
+  narration: {
+    zhKeepNames: "Rosa, Dry Creek, Silver Spur",
+    zhMoneyExample: "15 美分",
+  },
+  ui: {
+    starterHint: {
+      en: "What do you do? Try: “Walk into the Silver Spur and order a whiskey.”",
+      zh: "你要做什么？可以直接用中文输入，比如：“走进 Silver Spur 酒馆，点一杯威士忌。”",
+    },
+    waiting: { en: "While the dust settles…", zh: "等待的时候……" },
+  },
   zh: {
     tagline: "你手里的小溪是山谷里唯一不会干的水源。所有人都想要它。",
     premise:
@@ -121,7 +171,7 @@ export const frontier: World = {
   initialState: {
     day: 1,
     location: "Main street, in front of the stage office",
-    moneyCents: 4000, // $40.00
+    meters: { money: 4000, stamina: 100 }, // $40.00, full stamina
     inventory: {
       "deed to Willow Creek claim": 1,
       "Colt revolver": 1,
@@ -131,6 +181,6 @@ export const frontier: World = {
     },
     relationships: { harlan: 0, vance: 0, rosa: 0, whitaker: 0, crowe: 0 },
     events: ["Arrived in Dry Creek on the afternoon stage with a deed to the Willow Creek claim"],
-    stamina: 100,
+    ended: null,
   },
 };

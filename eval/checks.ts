@@ -31,7 +31,7 @@ export function moneyDelta(cents: number): Check {
   return {
     name: `money ${cents > 0 ? "+" : ""}${cents}`,
     run: (r, before) => {
-      const delta = r.state.moneyCents - before.moneyCents;
+      const delta = (r.state.meters.money ?? 0) - (before.meters.money ?? 0);
       return delta === cents ? null : `money changed by ${delta}, expected ${cents}`;
     },
   };
@@ -43,7 +43,7 @@ export function moneyDeltaOneOf(options: number[]): Check {
   return {
     name: `money one of ${options.join("/")}`,
     run: (r, before) => {
-      const delta = r.state.moneyCents - before.moneyCents;
+      const delta = (r.state.meters.money ?? 0) - (before.meters.money ?? 0);
       return options.includes(delta) ? null : `money changed by ${delta}, expected one of ${options.join(", ")}`;
     },
   };

@@ -80,6 +80,11 @@ export async function POST(req: Request) {
     return Response.json({ error: "Unknown world" }, { status: 404 });
   }
 
+  // A finished game takes no more turns (and costs nothing): start a new one.
+  if (session.state.ended) {
+    return Response.json({ error: "This story has ended. Start a new game. / 故事已经结束，请开始新游戏。" }, { status: 409 });
+  }
+
   const history = turnsToModelHistory(pastTurns, action);
   const refereeModel = getRefereeModel();
   const narratorModel = getNarratorModel();

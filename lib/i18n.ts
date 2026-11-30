@@ -1,6 +1,8 @@
 import type { Language } from "@/lib/game/language";
 
-// Interface text. "plain" uses the English text: only the story gets simpler.
+// Interface text that is the same in every world. "plain" uses the English
+// text: only the story gets simpler. World-specific text (the day label, the
+// starter hint, meter names) lives in the world's data.
 const en = {
   newGame: "New game",
   confirmNewGame: "Start a new game? Your current progress in this world will be lost.",
@@ -9,16 +11,14 @@ const en = {
   tryAgain: "Try again.",
   couldNotLoad: "Could not load the game.",
   couldNotStart: "Could not start a new game.",
-  emptyHint: "What do you do? Try: “Walk into the Silver Spur and order a whiskey.”",
   placeholder: "What do you do?",
   act: "Act",
-  day: (n: number) => `Day ${n}`,
-  stamina: "Stamina",
   inventory: "Inventory",
-  people: "People",
+  people: "Relationships",
   keyEvents: "Key events",
-  triviaLabel: "While the dust settles…",
   showAnswer: "Show answer",
+  gameOver: "The story has ended.",
+  playAgain: "Start a new game to play again.",
 };
 
 export type UiText = typeof en;
@@ -31,16 +31,14 @@ const zh: UiText = {
   tryAgain: "请再试一次。",
   couldNotLoad: "存档读取失败。",
   couldNotStart: "无法开始新游戏。",
-  emptyHint: "你要做什么？可以直接用中文输入，比如：“走进 Silver Spur 酒馆，点一杯威士忌。”",
   placeholder: "你要做什么？",
   act: "行动",
-  day: (n: number) => `第 ${n} 天`,
-  stamina: "体力",
   inventory: "随身物品",
-  people: "人物",
+  people: "关系",
   keyEvents: "关键事件",
-  triviaLabel: "等待的时候……",
   showAnswer: "看答案",
+  gameOver: "故事结束了。",
+  playAgain: "开始新游戏可以再玩一次。",
 };
 
 export function uiText(language: Language): UiText {

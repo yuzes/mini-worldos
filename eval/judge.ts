@@ -2,8 +2,8 @@ import { generateText, NoObjectGeneratedError, Output } from "ai";
 import { z } from "zod";
 import type { ModelConfig } from "@/lib/ai/models";
 import type { Language } from "@/lib/game/language";
-import { formatMoney, type WorldState } from "@/lib/game/state";
-import type { World } from "@/lib/worlds/types";
+import type { WorldState } from "@/lib/game/state";
+import { formatMeter, type World } from "@/lib/worlds/types";
 
 // Reason before verdict: the model writes its evidence first, then decides.
 const Verdict = z.object({
@@ -109,7 +109,8 @@ export async function judgeNarration(args: {
             `Player action: ${args.action}`,
             `Outcome (decided by the referee): ${args.outcome}`,
             `State after the turn: day ${args.stateAfter.day}; location "${args.stateAfter.location}"; ` +
-              `money ${formatMoney(args.stateAfter.moneyCents)}; carries ` +
+              args.world.meters.map((m) => `${m.label.en.toLowerCase()} ${formatMeter(m, args.stateAfter.meters[m.id] ?? m.min, args.world.currency)}; `).join("") +
+              "carries " +
               Object.entries(args.stateAfter.inventory)
                 .map(([item, count]) => `${item} x${count}`)
                 .join(", "),

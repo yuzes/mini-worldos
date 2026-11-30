@@ -10,13 +10,18 @@ import type { UiText } from "@/lib/i18n";
 // While the game master's reply is still empty (the referee is deciding), a
 // TriviaCard fills the bubble. Each turn adds a new <li> with a new key, so
 // React creates a new TriviaCard and a new random question every turn.
-type Props = { messages: Message[]; trivia: Trivia[]; ui: UiText; language: Language };
+type Props = {
+  messages: Message[];
+  trivia: Trivia[];
+  ui: UiText;
+  language: Language;
+  starterHint: string; // the world's sample first action
+  waitingLabel: string; // the world's label over the trivia card
+};
 
-export default function MessageList({ messages, trivia, ui, language }: Props) {
+export default function MessageList({ messages, trivia, ui, language, starterHint, waitingLabel }: Props) {
   if (messages.length === 0) {
-    return (
-      <p className="mt-8 flex-1 text-zinc-500">{ui.emptyHint}</p>
-    );
+    return <p className="mt-8 flex-1 text-zinc-500">{starterHint}</p>;
   }
 
   return (
@@ -30,7 +35,7 @@ export default function MessageList({ messages, trivia, ui, language }: Props) {
               : "max-w-[90%] whitespace-pre-wrap leading-7"
           }
         >
-          {m.text || <TriviaCard trivia={trivia} ui={ui} language={language} />}
+          {m.text || <TriviaCard trivia={trivia} ui={ui} language={language} label={waitingLabel} />}
         </li>
       ))}
     </ol>

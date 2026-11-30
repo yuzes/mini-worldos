@@ -62,6 +62,29 @@ Design choices, and why:
   before any model call: $20 in total, 300 turns and 100 new games per UTC
   day. If the usage cannot be read, the turn is refused.
 
+## Worlds are data
+
+The engine names no world. A world is one file (`lib/worlds/<id>.ts`) that
+declares:
+
+- **Setting and rules:** premise, world rules (prices, technology), and
+  characters with goals and secrets. A character can be a group (a clan, a
+  house, the Senate) with its own relationship value.
+- **Meters:** the numbers the world tracks, each with its rules as flags.
+  Dry Creek has money (spendable: a payment must name what it buys, and
+  cannot overdraw) and stamina (drops at most 20 a turn, refills with sleep,
+  at 0 the player can only sleep). A Mars colony could add oxygen with
+  `atMin: "gameOver"`: at 0 the game ends and the screen says so.
+- **How it reads:** currency format, day label ("Day {n}", "Sol {n}"),
+  examples for the referee's instructions, tone guidelines, the starter hint
+  and Chinese naming rules.
+
+The referee's rules, the JSON schema it fills in (one field per meter), the
+rules engine and the state panel are generated from these declarations. The
+refactor was checked with the eval: Dry Creek stayed at 88% on the code
+checks, with the same failing cases. Saves from before meters existed are
+converted when they are read.
+
 ## Evals
 
 `npm run eval` plays fixed single-turn cases through the same referee and
@@ -179,7 +202,7 @@ npm run dev                    # http://localhost:3000
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | 37 unit tests (rules, retries with a fake model, history, memory, access) |
+| `npm test` | 43 unit tests (rules for every meter flag, game over, old saves, retries with a fake model, history, memory, access) |
 | `npm run eval` | all eval cases, 3 runs each (about $0.65 with the cheap model) |
 | `npm run eval -- --case replay --n 1 --judge off` | a quick check of some cases |
 | `npm run eval -- --model strong` | the strong model as game master |
@@ -192,6 +215,7 @@ npm run dev                    # http://localhost:3000
 ```
 app/api/turn/route.ts   one turn: limits, referee, rules, narration stream, save
 app/api/session/        new game, load a saved game
+lib/worlds/types.ts     the world format: meters, currency, examples, labels
 lib/game/state.ts       state schema, state change schema, applyStateChange
 lib/game/resolve.ts     referee call and the retry with rule errors
 lib/game/prompt.ts      referee, narrator and summary instructions

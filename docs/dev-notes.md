@@ -112,6 +112,19 @@ Source material for the README's "pitfalls" section and for interviews.
   ~$0.10), and full judged runs for referee-only fixes the code checks
   already measure (~$1). The workflow at the top of `eval/run.mts` would
   have done the same work for about $3.6.
+- **Making the engine world-agnostic took two regressions to get right.**
+  Money and stamina became generic meters declared by each world, and the
+  eval (judge off, $0.12 a run) checked that Dry Creek did not get worse.
+  First try, a list of meter changes: 86%. The model listed every meter
+  with a made-up reason ("stamina: walking around town" for a question).
+  Second try, one fixed field per meter, built from the world's meters:
+  81%, and the phantom whiskey charges were back. The cause was in the
+  prompt, not the schema: the generic money rules had lost two concrete
+  examples, "(a drink, a room, a meal)" and "sitting at the bar". Putting
+  them back, in the world's own money guide where western examples belong,
+  brought it back to 88% with the same failing cases as before. The cheap
+  model leans on concrete examples; a generic engine still needs them, from
+  the world's data.
 - **A successful retry used to hide why it retried.** `resolveTurn` now keeps
   the earlier attempt's rule errors. First finding: buying an $80 horse with
   $40 was first proposed as -8000 cents and only fixed after the rules

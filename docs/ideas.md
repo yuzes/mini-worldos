@@ -5,23 +5,20 @@ so they can become a roadmap or an interview answer to "what would you add?".
 
 ## A second world (backlog)
 
-Adding a world is mostly one data file (`lib/worlds/<id>.ts`) plus one line in
-`lib/worlds/index.ts`: saves, referee, narrator, rule checks, memory and
-languages all read from the world's data. Before a second world, move the
-few frontier-specific pieces out of the code and into the world file:
+Done: the engine is world-agnostic (meters, currency, day label, examples,
+groups, endings; see "Worlds are data" in the README). Adding a world is one
+data file (`lib/worlds/<id>.ts`), one line in `lib/worlds/index.ts`, and a
+few eval cases for its own rules. Still to build when a world needs it:
 
-- Currency: `formatMoney`, both prompts and the `moneyCentsDelta` description
-  assume dollars and cents. Add `currency` to `World` (symbol, major and minor
-  unit names).
-- Examples: the referee prompt and the `itemsUsed` description use whiskey,
-  the Colt revolver, the jail, Crowe and Harlan. Add `examples` to `World`
-  (a sample action and outcome, an item use, stamina costs, a character acting
-  on a secret).
-- The Chinese narration rule names Rosa and the Silver Spur; the empty-chat
-  hint suggests ordering a whiskey. Both should come from the world.
+- **Time loops:** reset to the start at day N, keeping only events marked as
+  memories.
+- **Skills or spells** as their own list (for now they can be items).
+- **Companions** who travel with the player, and a map.
+- **Story endings** the referee declares (not only a meter at its minimum).
+- **Generic eval cases** written once and filled in per world (a cheap
+  purchase, something unaffordable, sleeping, a secret).
 
-About 30 minutes for the refactor, 30 to 45 for a new world drafted by a
-model and reviewed by hand. Candidate settings, compared on contrast with the
+Candidate settings, compared on contrast with the
 Old West, fit with the state system, eval-ability and IP or content risk:
 a Mars colony (resources as hard numbers), Sengoku Japan or ancient Rome
 (factions and loyalty), a modern office (social reputation and time), and an

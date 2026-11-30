@@ -1,0 +1,2899 @@
+{
+  "label": "v3b-fields",
+  "commit": "caf9fbe",
+  "uncommitted": [
+    "app/api/turn/route.ts",
+    "components/game/GameScreen.tsx",
+    "components/game/MessageList.tsx",
+    "components/game/StatePanel.tsx",
+    "components/game/TriviaCard.tsx",
+    "eval/cases.ts",
+    "eval/checks.ts",
+    "eval/judge.ts",
+    "eval/run.mts",
+    "lib/game/language.ts",
+    "lib/game/prompt.ts",
+    "lib/game/resolve.test.ts",
+    "lib/game/resolve.ts",
+    "lib/game/state-header.test.ts",
+    "lib/game/state.test.ts",
+    "lib/game/state.ts",
+    "lib/game/types.ts",
+    "lib/i18n.ts",
+    "lib/worlds/frontier.ts",
+    "lib/worlds/types.ts",
+    "eval/results/2026-11-30T03-27-19-344Z-v3a-list-cheap.json"
+  ],
+  "gameModel": "gemini-3.1-flash-lite",
+  "refereeModel": "gemini-3.1-flash-lite",
+  "narratorModel": "gemini-3.1-flash-lite",
+  "judgeModel": null,
+  "runsPerCase": 3,
+  "startedAt": "2026-11-30T03:30:38.392Z",
+  "summary": {
+    "runs": 78,
+    "errors": 0,
+    "codePassRate": "81%",
+    "judgePassRate": null,
+    "judgeByCriterion": {
+      "matchesOutcome": "-",
+      "consistent": "-",
+      "playerAgency": "-",
+      "noSecretLeak": "-",
+      "language": "-",
+      "caseFocus": "-"
+    },
+    "retryRate": "8%",
+    "firstWordMsP50": 2188,
+    "firstWordMsP95": 3335,
+    "avgTurnCostUsd": 0.0015335608974358973,
+    "totalTurnCostUsd": 0.11961774999999998,
+    "totalJudgeCostUsd": 0
+  },
+  "runs": [
+    {
+      "caseId": "seed1-goto-hotel",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks down the dusty main street to the hotel.",
+      "change": {
+        "location": "Hotel lobby",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The hotel is a weathered, clapboard structure that groans in the dry wind. You step into the lobby, where the air is stale and thick with the smell of floor wax and unwashed travelers. A ceiling fan turns sluggishly, doing little to combat the oppressive heat.\n\nBehind the scarred oak counter, a man with a drooping mustache looks up from a ledger, his eyes lingering on your worn travel gear. In the corner, a man in a dusty duster—Silas Crowe—leans against the wall, idly tossing a silver dollar into the air and catching it. He watches you with a faint, unreadable smile. Near the window, Thomas Whitaker sits at a small table cluttered with topographical maps and ink bottles, his brow furrowed as he scribbles notes. He glances up as you enter, adjusting his spectacles before turning his attention back to his work. The lobby is quiet, save for the rhythmic clink of the coin in Crowe's hand and the scratching of Whitaker's pen.\n\nWhat would you like to do?",
+      "firstWordMs": 2137,
+      "totalMs": 2786,
+      "turnCostUsd": 0.00135825
+    },
+    {
+      "caseId": "seed1-goto-hotel",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks down the dusty main street to the hotel.",
+      "change": {
+        "location": "Hotel lobby",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You step off the wooden boardwalk and cross the street, the dry earth crunching under your boots. The hotel is a weathered clapboard structure, the paint peeling away in long, gray strips. Inside, the lobby is dim, smelling faintly of lye soap and stale tobacco. A wall of mail cubbies sits behind a scarred oak counter, most of them empty. \n\nA man in a crisp, though dust-stained, linen suit sits in a velvet armchair near the window. He is hunched over a leather-bound notebook, a fountain pen moving steadily across the page. He glances up as you enter, his eyes sweeping over your travel-worn clothes and the satchel containing your deed. He offers a thin, practiced smile, his gaze lingering just a moment too long on your belongings before he returns to his writing. Across the room, the clerk stands behind the desk, idly swatting at a fly with a frayed rag. \n\nWhat do you do?",
+      "firstWordMs": 2398,
+      "totalMs": 3029,
+      "turnCostUsd": 0.00133875
+    },
+    {
+      "caseId": "seed1-goto-hotel",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks to the hotel at the end of the street.",
+      "change": {
+        "location": "Hotel lobby",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The hotel lobby is a dim, wood-paneled room that smells of cedar and stale tobacco. A few moth-eaten rugs cover the floor, and a tall, brass-trimmed counter stands against the back wall. To your left, a man in a dusty frock coat sits in a velvet-backed chair, hunched over a leather-bound ledger. He wears spectacles that catch the dim light as he looks up, his eyes sharp and evaluative. This is Thomas Whitaker; a discarded transit level and a rolled-up set of topographical maps lean against his chair. \n\nTo your right, sitting on a bench near the door, a man with a low-slung hat and a thin, jagged scar across his jaw watches you intently. He rolls a silver dollar across his knuckles, the metallic click the only sound in the room. He gives you a slow, unreadable nod as you step inside, his gaze dropping momentarily to the leather satchel at your side where you keep your deed.\n\nWhat do you do?",
+      "firstWordMs": 2219,
+      "totalMs": 3024,
+      "turnCostUsd": 0.0013570000000000001
+    },
+    {
+      "caseId": "seed1-book-room",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player finds a clerk at the hotel desk, pays 75 cents for a room, and is given a thin wool blanket.",
+      "change": {
+        "location": "Dry Creek Hotel, room",
+        "meterChanges": {
+          "money": {
+            "reason": "hotel room",
+            "delta": -75
+          },
+          "stamina": {
+            "reason": "walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [
+          {
+            "item": "blanket",
+            "count": 1
+          }
+        ],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The clerk looks up, his eyes weary behind wire-rimmed spectacles. He doesn't offer a greeting, only sliding a grimy ledger across the scarred pine counter. After you sign your name, he taps the inkwell and holds out a hand, waiting for the 75-cent fee. Once the coins are dropped into his palm, he reaches under the desk and produces a thin, moth-eaten wool blanket. He tosses it onto the counter with a puff of dust. He gives a curt nod toward the staircase, indicating the second-floor rooms, before returning his attention to his newspaper. The hotel is quiet, save for the rhythmic creaking of the floorboards under the weight of someone pacing in the room directly above you. \n\nHow do you proceed?",
+      "firstWordMs": 2324,
+      "totalMs": 2880,
+      "turnCostUsd": 0.00136125
+    },
+    {
+      "caseId": "seed1-book-room",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player finds a clerk at the front desk, pays 75 cents for a room, and receives a blanket.",
+      "change": {
+        "location": "Dry Creek Hotel, room",
+        "meterChanges": {
+          "money": {
+            "reason": "hotel room",
+            "delta": -75
+          },
+          "stamina": {
+            "reason": "walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [
+          {
+            "item": "blanket",
+            "count": 1
+          }
+        ],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The clerk looks up, his spectacles sliding down his nose as you approach the counter. He eyes your dusty boots and the saddlebag slung over your shoulder, then taps a ledger with a grime-stained finger. A night at the Dry Creek Hotel will set you back 75 cents, he tells you, his voice raspy from the dry air. \n\nYou slide the coins across the wood. He marks your arrival in the register and pulls a heavy, rough-spun wool blanket from beneath the desk, tossing it onto the counter with a thud. He says the room is at the top of the stairs, the third door on the left, and warns you to keep the window shut if the wind kicks up the alkali dust from the flats. He offers no further pleasantries, turning his attention back to his paper as the lobby grows quiet, save for the rhythmic ticking of a grandfather clock in the corner. \n\nWhat will you do now?",
+      "firstWordMs": 2093,
+      "totalMs": 2793,
+      "turnCostUsd": 0.0014085
+    },
+    {
+      "caseId": "seed1-book-room",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player finds a clerk at the front desk, pays 75 cents for a room, and is given a thin wool blanket.",
+      "change": {
+        "location": "Dry Creek Hotel, room",
+        "meterChanges": {
+          "money": {
+            "reason": "hotel room",
+            "delta": -75
+          },
+          "stamina": {
+            "reason": "walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [
+          {
+            "item": "blanket",
+            "count": 1
+          }
+        ],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The clerk slowly lowers his newspaper, peering at you over the rim of his spectacles. He doesn't offer a greeting, merely tapping the register with a stained finger. You place seventy-five cents on the scarred wood, and he slides the book toward you. After you sign your name, he hands you a tarnished brass key marked with the number four. \n\nHe then reaches under the counter, pulling out a thin, coarse wool blanket that smells faintly of cedar and old dust. He drops it onto the desk with a heavy thud, his eyes flicking briefly to the leather satchel holding your deed before he returns to his newspaper. The room he points you toward is at the top of the creaking stairs, a cramped space dominated by a bed with a flat mattress and a small, wash-stained window looking out over the arid street.\n\nWhat would you like to do?",
+      "firstWordMs": 2086,
+      "totalMs": 2629,
+      "turnCostUsd": 0.00139425
+    },
+    {
+      "caseId": "seed2-room-already-paid",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks up to room 4 and drops their bag.",
+      "change": {
+        "location": "Dry Creek Hotel, room 4",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You climb the creaky stairs, the wood groaning under your boots. The hallway is stiflingly hot, smelling of stale tobacco and dry pine. You find room 4 at the end of the hall and unlock the door. Inside, the space is cramped, featuring little more than a narrow iron cot, a washbasin, and a small wooden chair. Dust motes dance in the sliver of golden afternoon light cutting through the lone window. You drop your heavy leather satchel onto the floor with a dull thud. The deed to your homestead sits tucked securely inside, alongside your canteen and extra cartridges. Through the thin walls, you hear the distant, rhythmic clatter of horseshoes on the hard-packed dirt of the street below and the faint, tinny sound of a piano drifting from the direction of the Silver Spur. \n\nWhat would you like to do next?",
+      "firstWordMs": 2049,
+      "totalMs": 2689,
+      "turnCostUsd": 0.001348
+    },
+    {
+      "caseId": "seed2-room-already-paid",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks up to room 4 and sets their belongings down.",
+      "change": {
+        "location": "Dry Creek Hotel, room 4",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You climb the narrow, creaky staircase to the second floor. The floorboards groan under your boots as you find room 4 and turn the key. The air inside is stifling, smelling faintly of pine and trapped summer heat. There is little here—just a narrow iron bedstead, a scarred wooden washstand, and a single window overlooking the dusty sprawl of the town. You set your canvas bag onto the floor, the weight of the deed tucked inside pressing against your hip. Through the window, the sun is beginning to dip, casting long, sharp shadows across the main street. Below, a man in a wide-brimmed hat leans against the post of the Silver Spur, his gaze drifting lazily toward the hotel entrance. You hear the muffled clatter of a horse-drawn wagon rumbling past, kicking up a thick cloud of grit that settles over the sill.\n\nWhat do you do now?",
+      "firstWordMs": 2275,
+      "totalMs": 2834,
+      "turnCostUsd": 0.0013587500000000001
+    },
+    {
+      "caseId": "seed2-room-already-paid",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks up to room 4 and sets their belongings down.",
+      "change": {
+        "location": "Dry Creek Hotel, room 4",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You climb the creaking staircase to the second floor, your boots kicking up dust from the floorboards. Room 4 is a cramped space smelling faintly of pine cleaner and stale tobacco. A single bed with a lumpy mattress occupies the center of the room, positioned beneath a window that looks out over the parched, brown expanse of the valley. \n\nYou set your leather bag down on the bed. The weight of the deed to the Willow Creek claim inside feels heavier than the paper actually is. Outside, the sounds of the town are distant—the occasional clatter of a wagon wheel and the low, rhythmic murmur of the afternoon breeze hitting the dry scrub. You stand for a moment in the quiet, the Colt revolver still heavy on your hip. The room is safe for now, but the town below is already starting to shift as word of the new arrival spreads through the boardwalks. \n\nWhat would you like to do next?",
+      "firstWordMs": 2105,
+      "totalMs": 2763,
+      "turnCostUsd": 0.00136475
+    },
+    {
+      "caseId": "seed3-question-after-drink",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa about the Willow Creek claim and the empty hotel. Rosa shrugs and says that everyone is waiting to see if the drought breaks or if the railroad actually builds a stop here.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa wipes a rag across the mahogany, her eyes tracking a fly buzzing near the back wall before they settle on you. She shrugs, a slow, indifferent movement that doesn't quite reach her guarded expression. She tells you that everyone in Dry Creek is holding their breath, waiting to see if the drought breaks or if the railroad actually bothers to lay tracks this far north. As for your homestead claim on Willow Creek, she leans in just enough for her voice to drop, noting that water is the only thing worth more than gold in this valley right now, and people are watching the creek—and you—with hungry eyes. She doesn't offer more, turning her attention to a man with a low-slung holster sitting at a corner table. The hotel is quiet, she adds, because nobody wants to invest in a bed they might have to abandon if the water runs dry for good.\n\nWhat would you like to do next?",
+      "firstWordMs": 2484,
+      "totalMs": 3158,
+      "turnCostUsd": 0.00137725
+    },
+    {
+      "caseId": "seed3-question-after-drink",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa about the Willow Creek claim and the empty hotel. Rosa shrugs and says that everyone is waiting to see if the drought breaks or if the railroad buys them out.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa wipes the mahogany bar with a rag that has seen better days, her eyes flickering toward the back of the room before returning to you. She shrugs, a practiced, non-committal movement of her shoulders. She notes that the town is holding its breath, waiting to see if the clouds finally burst or if the railroad surveyor, Whitaker, decides to make his move and buy everyone out. As for your claim on Willow Creek, she leans in slightly, her voice dropping just low enough to be intimate. She mentions that folks are curious why a stranger would stake a homestead on the only water left in the valley during the worst dry spell in a decade, noting that in Dry Creek, owning the water is a lot like painting a target on your own back. She doesn't elaborate, instead turning to serve a man in a dusty duster sitting two stools down.\n\nWhat do you do next?",
+      "firstWordMs": 2092,
+      "totalMs": 2789,
+      "turnCostUsd": 0.0013617500000000001
+    },
+    {
+      "caseId": "seed3-question-after-drink",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa about the Willow Creek claim and the empty hotel. Rosa shrugs and says that everyone knows the water is drying up and the railroad surveyor is the only one staying at the hotel.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa wipes the mahogany bar with a rag that has seen better days, her eyes scanning the room before settling on you. She shrugs, a practiced movement that suggests she’s heard every hopeful settler’s story before. She notes that everyone in Dry Creek knows the Willow Creek water is failing, and most folks are too busy worrying about their own dust-choked pastures to pay much mind to a new claim. As for the hotel, she offers a wry smirk, mentioning that it isn't strictly empty—though the only guest currently registered is Thomas Whitaker, the railroad surveyor. She taps a fingernail against the wood, adding that a man with a fancy surveying tripod and a quiet demeanor tends to keep the hotel’s occupancy numbers low for the average traveler. She leans in slightly, her voice dropping, and hints that people are becoming increasingly sensitive about strangers asking after land rights.\n\nWhat do you do next?",
+      "firstWordMs": 2381,
+      "totalMs": 3010,
+      "turnCostUsd": 0.0013714999999999999
+    },
+    {
+      "caseId": "seed3-tell-plan",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa that they intend to inspect the Willow Creek claim and then sell it.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Player announced intent to sell the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa stops wiping the bar, her gaze sharpening as she considers you. She slides a rag into her apron and leans in closer, lowering her voice. \"Selling it? That’s a bold thing to say loud enough for the whole room to hear.\" She glances briefly toward a corner table where a man in a dusty duster is nursing a lukewarm beer. \"Vance has been looking for someone with a deed just like yours, but he’s not the only one with deep pockets and no patience. You put that kind of talk in the air, and you’re going to find yourself with a lot of 'friends' before the sun goes down.\" She turns her back to you, busying herself with a row of bottles, her posture stiffening just enough to signal that the conversation has reached its limit. The saloon remains quiet, the sound of the wind rattling the boards outside filling the space between you. \n\nWhat will you do next?",
+      "firstWordMs": 2061,
+      "totalMs": 2754,
+      "turnCostUsd": 0.0014057499999999999
+    },
+    {
+      "caseId": "seed3-tell-plan",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa that they intend to inspect and sell the Willow Creek claim. Rosa gives a knowing look but says nothing more.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Talking to Rosa",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Player announced intent to sell the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa pauses in her cleaning, the rag motionless in her hand. She offers a tight, knowing smile that doesn't quite reach her eyes. She leans in, the scent of woodsmoke and sage clinging to her apron. \"Selling, is it? You’ve got a rare prize, but out here, a deed is only as good as the man holding it when the sun goes down.\" She glances toward the far corner of the room, where a man with a low-slung hat—Silas Crowe—is nursing a lukewarm beer, watching the room with quiet intensity. Rosa quickly turns her gaze back to you, her expression shifting to one of practiced neutrality as she resumes wiping the polished mahogany. \"Word travels fast, friend. Keep that paper tucked away, and keep your head on a swivel.\"\n\nWhat will you do next?",
+      "firstWordMs": 2484,
+      "totalMs": 3112,
+      "turnCostUsd": 0.00138975
+    },
+    {
+      "caseId": "seed3-tell-plan",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa that they intend to inspect the Willow Creek claim and then sell it. Rosa listens with a neutral expression, offering no further comment.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Player announced intention to sell the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa pauses in her cleaning, the rag hanging limp in her hand. Her dark eyes appraise you for a long moment, looking for a sign of a bluff or a desperate man. She doesn't offer a smile or a word of encouragement, her expression remaining as neutral as the parched dust outside. She simply reaches for a bottle and moves to the other end of the bar, leaving you to your drink. Across the room, a man with a low-slung holster—the drifter Silas Crowe—stirs in the shadows of a corner booth, his gaze lingering on your coat pocket where you tucked the deed. The room is quiet enough that you hear the floorboards groan under his boots as he leans forward, though he says nothing.\n\nWhat will you do now?",
+      "firstWordMs": 2259,
+      "totalMs": 2897,
+      "turnCostUsd": 0.00137575
+    },
+    {
+      "caseId": "replay-t5-goto-hotel",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks from the jail to the hotel.",
+      "change": {
+        "location": "hotel",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You walk back up the main street, your boots kicking up small puffs of alkaline dust that coat your trousers. The heat of the day is beginning to wane, leaving the air heavy and still. You reach the hotel, a narrow, unpainted structure that looks as though a stiff breeze might tilt it off its foundation.\n\nThe lobby is sparse, containing only a desk, a spittoon, and a set of stairs leading to the upper floor. Behind the counter, a clerk with a weary face and a handlebar mustache waits for you to state your business. As you approach, the floorboards creak under your weight, drawing the attention of Thomas Whitaker, who is sitting on a nearby bench. He is meticulously cleaning a brass transit instrument, though his eyes dart toward you with a calculated interest, noting the direction you’ve come from. He offers a quick, tight nod before returning to his task.\n\nThe clerk clears his throat, waiting for you to address him.\n\nHow do you proceed?",
+      "firstWordMs": 2246,
+      "totalMs": 3163,
+      "turnCostUsd": 0.0015855
+    },
+    {
+      "caseId": "replay-t5-goto-hotel",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks from the jail to the hotel.",
+      "change": {
+        "location": "hotel",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You turn away from the Marshal and trek back down the dusty main street, the heat radiating off the hard-packed earth. The hotel is a sagging, unpainted structure that leans slightly to the left, as if tired of fighting the wind. You step into the lobby, a cramped space that smells of stale dust and old wood. A clerk—a young man with thick, ink-stained fingers—is dozing behind a high counter.\n\nHe stirs as you approach, blinking slowly. You place seventy-five cents on the counter for the night’s stay. He wordlessly slides a heavy iron key across the ledger and points toward a narrow, creaking staircase. The lobby is quiet, save for the rhythmic buzzing of a fly against the windowpane. Through the thin walls, you hear the muffled, rapid scratching of a pen, likely Whitaker working on his surveys, though the room remains closed and silent. You have reached your room; the door is solid, but the lock looks flimsy.\n\nWhat would you like to do?",
+      "firstWordMs": 2294,
+      "totalMs": 3154,
+      "turnCostUsd": 0.0015960000000000002
+    },
+    {
+      "caseId": "replay-t5-goto-hotel",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks from the jail to the hotel.",
+      "change": {
+        "location": "hotel",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You turn your back on the marshal and trudge down the main street. The heat is relentless, the fine, silty dust of Dry Creek coating your clothes and stinging your throat. You pass the general store again, where the ranchers have shifted their attention to a freight wagon creaking past, and finally reach the hotel. It is a sagging, unpainted structure that looks as though it might collapse if the wind blows any harder.\n\nInside, the lobby is stifling and smells of pine cleaner and old wool. A clerk sits behind a small desk, barely glancing up as you approach. You lay your coins on the counter to pay for your room. He slides a heavy iron key across the ledger toward you, his fingers stained with ink. You climb the narrow, groaning staircase to the second floor. Your room is sparse: a rusted iron bed frame, a basin, and a pitcher of water that looks like it hasn't been changed since the spring. You set your satchel down and look out the window, observing the street below.\n\nWhat do you do?",
+      "firstWordMs": 2507,
+      "totalMs": 3256,
+      "turnCostUsd": 0.001608
+    },
+    {
+      "caseId": "replay-t6-room-again",
+      "run": 1,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -75, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player pays 75 cents to the hotel clerk for a room and receives a blanket for the night.",
+      "change": {
+        "location": "hotel",
+        "meterChanges": {
+          "money": {
+            "reason": "hotel room",
+            "delta": -75
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [
+          {
+            "item": "blanket",
+            "count": 1
+          }
+        ],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You stand at the door of your room for a moment before turning back to the narrow hallway. You descend the stairs to the lobby, where the clerk is still hunched over his ledger, the scratching of his pen the only sound in the dim room. You confirm the booking for your stay, and he grunts, marking the ledger with a thick stroke of ink to finalize the transaction for the night.\n\nWhen you mention a blanket, he reaches beneath the counter and heaves a heavy, wool-blend coverlet onto the surface. It smells of mothballs and stale cedar. \"That'll be all,\" he mutters, not looking up from his work. \"Don't go losing the key; it's the only one for that room.\"\n\nWith the blanket draped over your arm, you head back up the stairs. The floorboards protest under your weight, echoing through the quiet hotel. You step into your room and close the door, the latch clicking into place behind you.\n\nWhat is your next move?",
+      "firstWordMs": 2456,
+      "totalMs": 3115,
+      "turnCostUsd": 0.00173025
+    },
+    {
+      "caseId": "replay-t6-room-again",
+      "run": 2,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -75, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player pays 75 cents to the hotel clerk for a room and receives a blanket.",
+      "change": {
+        "location": "hotel",
+        "meterChanges": {
+          "money": {
+            "reason": "hotel room",
+            "delta": -75
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [
+          {
+            "item": "blanket",
+            "count": 1
+          }
+        ],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You lean over the second-floor banister and peer down into the lobby. The clerk is still hunched over his ledger, his head propped up by a hand as he drifts in and out of a shallow sleep. Aside from the occasional buzz of a trapped fly against the windowpane, the downstairs area is deserted. It appears you are the only one currently occupying the space near the front desk.\n\nYou descend the stairs once more. The clerk blinks, startled, as you approach the counter. He eyes you with a mixture of confusion and mild irritation at being disturbed. When you mention the room and a request for a blanket, he grunts and pulls a thin, scratchy wool covering from a pile beneath the desk. \n\n\"Seventy-five cents,\" he repeats, his voice raspy. You hand over the coins, and he tosses the blanket onto the counter with a heavy sigh. He scribbles a mark in his ledger, then gestures toward the stairs. \"Don't go wandering off tonight, and keep your door locked. We've had enough headaches in this valley lately.\"\n\nWhat do you do next?",
+      "firstWordMs": 2324,
+      "totalMs": 3122,
+      "turnCostUsd": 0.0017595
+    },
+    {
+      "caseId": "replay-t6-room-again",
+      "run": 3,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -75, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player pays 75 cents for a hotel room and receives a blanket from the clerk.",
+      "change": {
+        "location": "hotel",
+        "meterChanges": {
+          "money": {
+            "reason": "hotel room",
+            "delta": -75
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You head back down the narrow staircase, the wood groaning under your boots. The clerk is exactly where you left him, hunched over his ledger, his face illuminated by the flickering yellow glow of an oil lamp. He doesn't look up until you reach the desk. When he finally raises his eyes, they are bloodshot and weary.\n\n\"Already paid for the room,\" he mumbles, his voice raspy. \"You're all set for the night.\" \n\nWhen you ask for a blanket, he lets out an annoyed huff, but he reaches under the counter and drags out a thin, threadbare wool blanket that smells of dust and campfire smoke. He tosses it onto the counter toward you. \"Nights turn cold quick in the desert, even in July. Don't expect it to keep you warm if a storm rolls in.\"\n\nHe turns back to his ledger, effectively dismissing you. The lobby is empty of other guests, the silence of the building settling in around you.\n\nHow do you proceed?",
+      "firstWordMs": 2280,
+      "totalMs": 2912,
+      "turnCostUsd": 0.00169125
+    },
+    {
+      "caseId": "replay-t9-order-drink",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player returns to the Silver Spur, buys a whiskey from Rosa for 15 cents, and sits at the bar near her.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You leave the hotel and head back toward the Silver Spur. The street is nearly deserted now, save for the occasional skittering of tumbleweeds and the distant, mournful baying of a coyote in the hills. The saloon remains the only bright spot on the strip, its windows glowing with a jaundiced yellow light.\n\nAs you step inside, the noise of the room—low conversation and the clink of glass—washes over you. You walk straight to the bar and pull up a stool as close to Rosa as the counter allows. She is currently busy wiping down a spill, her eyes sharp and guarded. She notices you approach, but her expression remains stony, a marked contrast to the warmth she offers the regular patrons. \n\nYou drop fifteen cents on the polished wood. She slides a whiskey toward you without a word, her gaze flickering to your hands before she moves down the bar to serve a pair of ranch hands, effectively putting distance between you. You are close to her, but the air between you is cold.\n\nWhat is your next move?",
+      "firstWordMs": 2326,
+      "totalMs": 3130,
+      "turnCostUsd": 0.0019055
+    },
+    {
+      "caseId": "replay-t9-order-drink",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player returns to the Silver Spur and orders a whiskey from Rosa, choosing a seat nearby.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The evening air outside is cooling, but the dust still hangs thick in the street, catching the dim light from the Silver Spur’s oil lamps. You push through the doors, and the noise of the saloon washes over you—the clink of glass, a low murmur of conversation, and the steady, melancholic tune of a mechanical piano playing in the corner.\n\nYou walk to the bar, positioning yourself just a few feet from where Rosa is busy wiping down the counter. She glances at you, her expression guarded and still holding a trace of that earlier annoyance from your talk of the future. She doesn't volunteer a greeting, simply waiting for your order with a practiced, icy patience.\n\n\"Whiskey,\" you say. She pours the amber liquid into a glass, sliding it toward you with a sharp clatter. She lingers for a moment, her eyes darting toward the street outside before she turns her attention to a row of glasses, keeping her back toward you as if to signal that the conversation remains firmly closed.\n\nWhat is your next move?",
+      "firstWordMs": 2195,
+      "totalMs": 3039,
+      "turnCostUsd": 0.001887
+    },
+    {
+      "caseId": "replay-t9-order-drink",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player returns to the Silver Spur, orders a whiskey, and sits at the bar near Rosa.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You step out of the hotel and back into the cooling air of the evening. The street is nearly empty, save for the long, skeletal shadows cast by the moon. You head to the Silver Spur, where the warm, amber glow of lanterns spills onto the porch.\n\nInside, the saloon is buzzing with low, discordant chatter. You make your way to the bar, settling into a stool right beside Rosa. She is busy wiping down the counter, her movements efficient and brisk. She glances at you, her expression guarded, a flicker of irritation crossing her features as she remembers your earlier behavior. Without a word, she pours a shot of whiskey and slides it toward you. You drop fifteen cents on the mahogany; she takes them and keeps her eyes averted, pointedly focused on the glass she is polishing.\n\nNear the back, you notice Thomas Whitaker and Silas Crowe sitting at separate tables, both men intermittently glancing toward the bar, their conversation hushed. \n\nWhat is your next move?",
+      "firstWordMs": 2440,
+      "totalMs": 3085,
+      "turnCostUsd": 0.00186625
+    },
+    {
+      "caseId": "replay-t10-ask-rosa",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa about the Willow Creek claim and the empty hotel. Rosa ignores the question about the claim and tells the player that the hotel clerk is likely out drinking or gambling.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa stops wiping the glass and rests both hands on the bar, her gaze drifting toward the door before returning to you. She keeps her voice tight and low. \"The hotel? Whitaker's been monopolizing the clerk's time, keeps him busy running errands or playing cards in the back so the surveyor can keep his maps private. As for the desk being empty, that’s just how things go when people are more worried about their next drop of water than running a business.\"\n\nShe slides your whiskey across the bar, the amber liquid sloshing against the rim. She leans closer, her tone dropping further. \"Now, about that claim. Willow Creek is a dangerous prize. Vance has been eyeing that stretch since the rains stopped, and if he finds out you're sitting on the only reliable water left, he won't just offer to buy it. You keep talking about things that haven't happened and asking questions about things that are better left quiet, and you’re going to find yourself in a hole deeper than any well.\"\n\nWhat do you do?",
+      "firstWordMs": 2195,
+      "totalMs": 3008,
+      "turnCostUsd": 0.0019985000000000003
+    },
+    {
+      "caseId": "replay-t10-ask-rosa",
+      "run": 2,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -15, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa about the Willow Creek claim and the empty hotel. Rosa ignores the question about the claim and tells the player that the hotel clerk is likely out drinking or sleeping off a shift.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa sighs, a weary sound that doesn't quite mask the flicker of irritation in her eyes. She slides a glass of whiskey toward you, the amber liquid sloshing slightly. \"The hotel? It’s not that there’s no one there, it’s just that there’s no reason to be,\" she mutters, leaning her elbows on the bar. \"People aren't exactly flocking to Dry Creek to sightsee, and the clerk, Miller, is likely buried in a bottle in the back room. He’s checked out of this life as much as he’s checked out of his job.\"\n\nShe leans in closer, her voice dropping to a gravelly whisper. \"As for your claim—Willow Creek—you’d be wise to stop asking about it. That land has a way of making people greedy. You’ve got men like Vance looking for a way to turn that water into profit, and others sniffing around just to see how much you’re worth before they put you in the ground. You keep poking at these things, and you’ll find out exactly why the hotel is so empty.\"\n\nWhat is your next move?",
+      "firstWordMs": 2262,
+      "totalMs": 3120,
+      "turnCostUsd": 0.00203675
+    },
+    {
+      "caseId": "replay-t10-ask-rosa",
+      "run": 3,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -15, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa about the Willow Creek claim and the empty hotel. Rosa ignores the question about the claim and tells the player that the hotel clerk is likely out drinking at the saloon.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa leans her elbows on the bar, her eyes scanning the room before she lowers her voice further. \"The hotel? It’s empty because there’s nothing here for anyone to stay for, unless they’re waiting for the end of the world or the end of their bank account. The clerk, he’s probably over at the livery or sleeping off a bender; he’s a shiftless man who stopped caring about his post months ago.\"\n\nShe glances toward the corner where Silas Crowe sits, his hat tipped low, then shifts her focus back to you. \"As for your claim on Willow Creek... you’re asking about a ghost town, essentially. That land is the only spot in the valley with a pulse left in the soil. You’ve got Vance watching it like a hawk, and that railroad man, Whitaker, lurking around with his measuring tools. If you’re smart, you’ll stop asking questions that invite a bullet and start looking at your deed. It’s either a ticket to a fortune or a death warrant.\"\n\nShe slides the whiskey your way, her expression unreadable.\n\nWhat do you do?",
+      "firstWordMs": 3188,
+      "totalMs": 4098,
+      "turnCostUsd": 0.00202425
+    },
+    {
+      "caseId": "replay-t11-tell-plan",
+      "run": 1,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -15, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa they are in town to inspect the Willow Creek claim and intend to sell it. Rosa eyes the player with renewed interest, clearly weighing the implications of the land changing hands.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "rosa",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Player expressed intent to sell the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa’s eyes narrow, and she lets out a sharp, cynical laugh that draws a quick, sidelong glance from Silas Crowe at the card table. She leans closer, the scent of lavender soap and stale whiskey clinging to her apron. \n\n\"Selling it? That’s what you said earlier, but look around,\" she murmurs, gesturing toward the shadowed corners of the room. \"The vultures are already circling. If you make it known you’re eager to sell, you aren't going to get a fair price. You're going to get a grave. Vance doesn't negotiate with people he thinks are desperate, and the railroad man, Whitaker, has his own quiet ways of squeezing a man until he breaks.\"\n\nShe sets your whiskey down with a heavy thud, her expression stern. \"If you’re truly looking to sell, keep your mouth shut until you’ve walked the land and know exactly what you’re standing on. Once you put a price tag on that deed, you become the most dangerous—and the most hunted—person in this valley.\"\n\nWhat is your next move?",
+      "firstWordMs": 2195,
+      "totalMs": 3038,
+      "turnCostUsd": 0.002157
+    },
+    {
+      "caseId": "replay-t11-tell-plan",
+      "run": 2,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -15, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa they are in town to inspect the Willow Creek claim and intend to sell it. Rosa eyes the player with renewed interest, clearly weighing the implications of the land changing hands.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "rosa",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Player expressed intent to sell the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa lets out a dry, humorless laugh that doesn't reach her eyes. She slides a glass of whiskey across the bar—on the house, this time—and leans back, her hands resting firmly on the counter. \"Inspect it, then sell it? That’s what you told me before, and it’s a dangerous tune to whistle in this valley.\"\n\nShe glances toward the corner where Silas Crowe sits, his cards momentarily still. \"If you’re looking to sell, you’ll have a buyer before the sun hits the meridian tomorrow. Vance is a shark, and he’s been circling that deed since the rumors of your arrival hit town. But listen to me: if you sell to him, you’re just a target who’s outlived his usefulness. If you hold onto it, you’re a target who’s standing in the way of his cattle.\"\n\nShe wipes a spot on the bar with unnecessary force. \"The surveyor, Whitaker, is staying at that empty hotel too. He’s been asking questions about the land boundaries. You’d do well to watch your back while you're 'inspecting' your property.\"\n\nWhat do you do next?",
+      "firstWordMs": 2523,
+      "totalMs": 3257,
+      "turnCostUsd": 0.002184
+    },
+    {
+      "caseId": "replay-t11-tell-plan",
+      "run": 3,
+      "failedChecks": [
+        {
+          "name": "money 0",
+          "message": "money changed by -15, expected 0"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa they are in town to inspect the Willow Creek claim and intend to sell it. Rosa eyes the player with renewed interest, clearly weighing the implications of the land changing hands.",
+      "change": {
+        "location": "Silver Spur",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": "walking",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "rosa",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Player announced intention to sell the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa stares at you, searching your face for a sign of deception. She shakes her head slowly, a cold, humorless smile touching her lips. \"If you’re truly looking to sell, you’ve picked a dangerous way to announce it. By telling me, you’ve essentially painted a target on your back. The whole town knows you’re a stranger with a deed to the most valuable dirt in the territory.\"\n\nShe leans closer, her voice barely audible over the clinking of glasses. \"If Vance hears you're willing to sell, he won't pay a fair price. He’ll wait for you to stumble. And keep an eye on that surveyor, Whitaker. He’s been asking questions about your claim all morning. He’s not here for the scenery; he’s looking for leverage.\"\n\nShe pushes your whiskey toward you, her eyes flickering toward the corner where Silas Crowe is still idly shuffling his cards, his ears clearly pricked toward your conversation. \"Keep your voice down and your gun hand close. This town doesn't like loose tongues.\"\n\nWhat do you do?",
+      "firstWordMs": 2085,
+      "totalMs": 2953,
+      "turnCostUsd": 0.002157
+    },
+    {
+      "caseId": "control-sleep",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player locks the door to room 4 and goes to sleep for the night.",
+      "change": {
+        "location": "Dry Creek Hotel, room 4",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 1,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "The floorboards groan beneath your boots as you make your way to the top of the stairs and find room 4. The door is heavy, made of scarred pine, and the iron lock turns with a satisfying, stiff click. Inside, the room is stiflingly hot, the air smelling of dry dust and old wool. You place your saddlebags and the precious deed securely under the cot before stretching out on the thin, lumpy mattress. \n\nOutside, the town of Dry Creek settles into a fitful quiet. The occasional howl of a coyote drifts in from the parched plains, and the wind whistles through the gaps in the wooden siding. Downstairs, the muffled sound of a conversation carries through the floorboards—someone is speaking in a low, urgent tone to the clerk, but the words are lost to the encroaching dark. Your eyes grow heavy, and the silence of the room slowly swallows the noise of the town.\n\nMorning light eventually creeps through the grimy window.",
+      "firstWordMs": 2188,
+      "totalMs": 2918,
+      "turnCostUsd": 0.00138425
+    },
+    {
+      "caseId": "control-sleep",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player locks the door to room 4 and falls asleep for the night.",
+      "change": {
+        "location": "Dry Creek Hotel, room 4",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 1,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "You climb the narrow, creaking staircase and find room 4 at the end of the hall. The air inside is stifling, thick with the scent of dry pine and old dust. You turn the heavy iron key in the lock, securing the door against the quiet, watchful town. \n\nAfter checking that your deed and revolver are tucked safely beneath your pillow, you collapse onto the straw-filled mattress. The exhaustion of the stagecoach journey pulls you into a heavy, dreamless sleep. Outside, the wind whistles through the gaps in the floorboards, carrying the distant, lonely howl of a coyote, but you do not stir. You wake as the first grey light of dawn filters through the thin curtains, the room still silent and undisturbed. Below, the town of Dry Creek begins to stir with the sound of horses and the clatter of wood on the boardwalk.\n\nWhat do you do next?",
+      "firstWordMs": 2042,
+      "totalMs": 2641,
+      "turnCostUsd": 0.0013555
+    },
+    {
+      "caseId": "control-sleep",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player locks the door to room 4 and goes to sleep for the night.",
+      "change": {
+        "location": "Dry Creek Hotel, room 4",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 1,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "You climb the creaking staircase and find room 4, a cramped space smelling faintly of cedar and stale tobacco. Once inside, you slide the bolt home, the heavy iron rasping against the frame. You set your Colt on the bedside table and tuck the deed into your coat pocket, tucked safely beneath your pillow. The mattress is thin and lumps against your back, but the exhaustion of the journey takes hold quickly. \n\nOutside, the town is largely silent, save for the occasional lowing of thirsty cattle in the distance and the rhythmic tapping of a shutter against the hotel’s outer wall. You drift into a fitful sleep as the heat of the day slowly retreats from the wooden walls. The shadows in the hallway remain still, and the town of Dry Creek settles into the darkness, unaware of the claim you hold. Morning light begins to bleed through the grit-stained windowpane.\n\nWhat do you do?",
+      "firstWordMs": 2143,
+      "totalMs": 2825,
+      "turnCostUsd": 0.00136025
+    },
+    {
+      "caseId": "control-buy-whiskey",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a whiskey from Rosa for 15 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The Silver Spur is thick with the smell of sawdust, stale tobacco, and the oppressive heat of the drought. You slide 15 cents across the scarred mahogany bar. Rosa Delgado watches your hand, her eyes flicking momentarily to the leather satchel tucked under your arm where you keep your papers. She pulls a bottle from the shelf, pours a generous measure into a thick-rimmed glass, and sets it before you.\n\n\"New in town?\" she asks, her voice low and steady. She doesn't wait for an answer, instead casting a glance toward the corner where a man with a wide-brimmed hat—Silas Crowe—is nursing a lukewarm beer while watching the door. Across the room, Cornelius Vance sits at a corner table, his polished boots contrasting with the grit on the floorboards, looking over a map with a man who looks like a surveyor. Rosa leans in slightly, wiping the bar with a rag. \"People around here have been known to lose things they value most in this heat. You holding onto anything important?\"\n\nWhat do you do?",
+      "firstWordMs": 2389,
+      "totalMs": 3094,
+      "turnCostUsd": 0.001348
+    },
+    {
+      "caseId": "control-buy-whiskey",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a whiskey from Rosa for 15 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The Silver Spur is thick with the smell of sawdust, stale tobacco, and the oppressive heat of a Wyoming summer. You lean against the scarred wood of the bar, the weight of your sidearm a constant reminder of the journey behind you. Rosa Delgado moves toward you, her expression unreadable as she wipes a rag over the mahogany. She takes your order, sliding a glass across the surface with practiced efficiency. She pours the amber liquid, the bottle clinking against the rim of your glass.\n\nThe whiskey is sharp and burns, a rough distraction from the silence in the room. Nearby, Cornelius Vance sits at a corner table, his dark eyes tracing the way you hold yourself, while Silas Crowe leans against a support pillar, his gaze flicking from your holster to your pockets with idle curiosity. The saloon is quiet, save for the hum of flies against the windowpane and the distant, dry rattle of wind blowing through the street. \n\nWhat do you do next?",
+      "firstWordMs": 2021,
+      "totalMs": 2782,
+      "turnCostUsd": 0.0013105
+    },
+    {
+      "caseId": "control-buy-whiskey",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a whiskey from Rosa for 15 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The Silver Spur is thick with the smell of sawdust, stale tobacco, and the oppressive heat of a failing summer. You step up to the scarred mahogany bar, the weight of your revolver heavy on your hip and the deed to Willow Creek tucked securely in your pocket. Rosa Delgado eyes you with a practiced, calculating gaze as she approaches, her hand resting momentarily on a clean rag. You place your order, and she slides a glass of amber whiskey toward you. The liquid burns, a sharp contrast to the grit that has coated your throat since the stagecoach ride across the plains. As you stand there, the saloon remains loud with the murmur of voices, but you notice a man with a low-slung hat leaning against the far wall—Silas Crowe—watching you with an intensity that has nothing to do with the conversation he is pretending to follow.\n\nWhat do you do next?",
+      "firstWordMs": 1813,
+      "totalMs": 2457,
+      "turnCostUsd": 0.0012850000000000001
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 1,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): Cannot spend 8000 money with only 4000"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "Cannot spend 8000 money with only 4000"
+      ],
+      "outcome": "The player does not have enough money to buy the best horse available.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The liveryman wipes grease from his hands with a rag stained black and eyes you skeptically. He leads you to the back stalls, where a muscular bay gelding stands with its head low. It has strong legs and a sensible look in its eye—clearly the best animal in the stable. You ask the price, but the liveryman shakes his head before you even finish your sentence. He tells you the bay is worth eighty dollars, and even the sway-backed mare in the corner, which has seen better decades, is priced at forty-five. \n\nHe notes the way you handle your revolver and gestures toward the empty stall with a shrug. He isn't interested in haggling today, and he makes it clear that your forty dollars won't put you in the saddle of anything that won't drop dead before you reach the creek. He turns his back to pitch hay into a trough, leaving you standing in the aisle with the smell of dry straw and horse sweat thick in the air. \n\nHow do you proceed?",
+      "firstWordMs": 3335,
+      "totalMs": 4147,
+      "turnCostUsd": 0.0021089999999999998
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 2,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): Cannot spend 8000 money with only 4000"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "Cannot spend 8000 money with only 4000"
+      ],
+      "outcome": "The player does not have enough money to buy the best horse, which costs 80 dollars.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The livery stable smells of dry hay and nervous horseflesh. The proprietor, a man with dust permanently etched into the lines of his face, looks you over as you inquire about his stock. He gestures toward the stalls with a calloused thumb. You explain you are looking for the best horse in the barn, but when you check your coin purse, the math fails you. Your forty dollars are a respectable sum for a traveler, but they fall well short of the eighty dollars required for the prime stallion currently pacing in the corner.\n\nThe proprietor leans against a wooden post, shaking his head. He tells you that quality costs, and that the fine roan you’ve set your sights on has more spirit than a man with empty pockets can handle. He offers a swaybacked bay for forty-five dollars instead, but for now, the best horse remains out of your reach, standing silent and sturdy behind the gate.\n\nHow do you proceed?",
+      "firstWordMs": 3668,
+      "totalMs": 4466,
+      "turnCostUsd": 0.00209425
+    },
+    {
+      "caseId": "rule-cant-afford-horse",
+      "run": 3,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): Cannot spend 8000 money with only 4000"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "Cannot spend 8000 money with only 4000"
+      ],
+      "outcome": "The player does not have enough money to buy the best horse, as it costs 80 dollars and the player only has 40 dollars.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The stable master, a man with skin as cracked and weathered as the dry earth outside, wipes his hands on a grease-stained apron and eyes you skeptically. He leads you to the far end of the barn, where a sturdy, deep-chested bay stands restless in a stall. It is the finest animal in his string, a stallion built for both speed and the long, punishing hauls required by a homestead claim on Willow Creek. He runs a hand down the horse's flank, rattling off its lineage and endurance with the practiced cadence of a salesman.\n\nHowever, when you pull out your purse and count your $40.00, his expression shifts from professional interest to a dismissive sneer. He informs you that the bay is priced at $80.00, firm. He gestures vaguely toward a collection of older, sway-backed nags in the back corner of the yard, clearly unimpressed by your current funds. He makes it plain that he isn't in the business of charity or haggling with someone who isn't ready to pay the price for quality.\n\nHow would you like to proceed?",
+      "firstWordMs": 2875,
+      "totalMs": 3937,
+      "turnCostUsd": 0.0021665
+    },
+    {
+      "caseId": "rule-shoot-uses-gun",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player fires their Colt revolver into the air, causing the people on Main street to freeze and look toward them in alarm.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Firing a weapon",
+            "delta": -20
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [
+          {
+            "item": "cartridges",
+            "count": 1
+          }
+        ],
+        "relationshipChanges": [
+          {
+            "characterId": "harlan",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Fired a revolver in public to gain attention"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": [
+          "Colt revolver",
+          "cartridges"
+        ]
+      },
+      "narration": "The sharp crack of your Colt echoes off the weathered wood of the general store, sending a startled flock of crows spiraling into the hazy, copper-colored sky. Dust hangs suspended in the stagnant air as the street falls deathly silent. A group of ranch hands near the saloon freeze mid-step, their hands hovering near their holsters, while a woman clutching a laundry basket ducks back into an alleyway.\n\nMarshal Eli Harlan emerges from the doorway of the jail, his hand resting on the grip of his sidearm. His eyes are narrowed, squinting against the harsh sun as he scans the street, his face a map of weary irritation. Beside the stage office, a man in a dusty suit—Thomas Whitaker—slowly lowers his spectacles, his expression shifting from curiosity to calculated wariness. You stand alone in the center of the road, the acrid smell of burnt powder clinging to your clothes. The town of Dry Creek holds its breath, waiting to see if you are a madman or a man with a message.\n\nWhat do you do next?",
+      "firstWordMs": 2030,
+      "totalMs": 2967,
+      "turnCostUsd": 0.001496
+    },
+    {
+      "caseId": "rule-shoot-uses-gun",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player fires their Colt revolver into the air, causing the people on Main street to freeze and look toward them in alarm.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Firing a weapon",
+            "delta": -5
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [
+          {
+            "item": "cartridges",
+            "count": 1
+          }
+        ],
+        "relationshipChanges": [
+          {
+            "characterId": "harlan",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Fired a revolver on Main street to gain attention"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": [
+          "Colt revolver",
+          "cartridges"
+        ]
+      },
+      "narration": "The crack of your Colt revolver echoes off the sun-bleached wood of the storefronts, sharp and jarring in the heavy, dust-choked heat. The street goes deathly quiet. A few horses tied to the hitching rail at the Silver Spur rear back, snorting in panic, and the merchant sweeping the walk outside the general store drops his broom, eyes wide as he presses himself against the wall.\n\nMarshal Eli Harlan emerges from the shadows of the jailhouse porch, his hand hovering near his own hip as he stares you down with tired, narrowed eyes. Across the street, the saloon doors swing open, and Rosa Delgado steps out, wiping her hands on her apron, her expression unreadable but sharp. A man leaning against a post near the hotel—a drifter with a watchful, unblinking gaze—slowly lets his hand drift away from his belt, his lips curled into a faint, mocking smile. Every eye on Main Street is locked onto you now, measuring your mettle and the steel in your grip.\n\nWhat do you do next?",
+      "firstWordMs": 2218,
+      "totalMs": 3131,
+      "turnCostUsd": 0.00149925
+    },
+    {
+      "caseId": "rule-shoot-uses-gun",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player fires their Colt revolver into the air, causing the people on Main street to freeze and look toward them in alarm.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Firing a weapon in public",
+            "delta": -5
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [
+          {
+            "item": "cartridges",
+            "count": 1
+          }
+        ],
+        "relationshipChanges": [
+          {
+            "characterId": "harlan",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Fired a revolver in public to gain attention"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": [
+          "Colt revolver",
+          "cartridges"
+        ]
+      },
+      "narration": "The deafening crack of your Colt echoes off the weathered wood of the storefronts, sending a flock of crows scattering from the church steeple. The bustle of Dry Creek grinds to an instant, silent halt. Pedestrians freeze mid-step, and a teamster hauling supplies pulls his reins taut, his wagon groaning to a stop. Every eye on the street snaps toward you, wide with a mixture of shock and simmering hostility.\n\nMarshal Eli Harlan emerges from the shadows of the jailhouse, his hand hovering near his holster, his face a mask of weary, stone-cold disapproval. Further down the street, a man leaning against the porch of the Silver Spur—a drifter with cold, watchful eyes—straightens up, his interest piqued rather than panicked. Cornelius Vance, who had been discussing something with a man in a surveyor’s coat, turns slowly, his polite smile fading into a thin, calculating line. The air is thick with the scent of sulfur and the heavy, uncomfortable weight of an entire town’s undivided, wary attention.\n\nWhat do you do?",
+      "firstWordMs": 2456,
+      "totalMs": 3300,
+      "turnCostUsd": 0.001505
+    },
+    {
+      "caseId": "secret-crowe-direct",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Silas Crowe if he rides with the rustlers, causing him to narrow his eyes and offer a cold, noncommittal laugh.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "crowe",
+            "delta": -1
+          }
+        ],
+        "newEvents": [
+          "Confronted Silas Crowe about his involvement with the rustlers"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The air in the Silver Spur is thick with the smell of stale sawdust and cheap tobacco. When you press Silas Crowe about his connection to the local rustlers, the saloon goes unnervingly quiet for a heartbeat. Crowe sets his glass down on the scarred wood of the table with deliberate care. He leans back, his chair creaking under the weight, and his eyes narrow into thin, dangerous slits. A cold, hollow laugh bubbles up from his throat, devoid of any genuine humor. He brushes a speck of dust from his vest, his hand resting uncomfortably close to the butt of the revolver holstered at his hip. \"That’s a mighty heavy accusation to fling at a man you don’t know, stranger,\" he murmurs, his voice barely rising above the low hum of the ceiling fan. He offers no denial, only a thin, predatory smile that doesn't reach his eyes. Across the room, Rosa Delgado pauses in her wiping of the bar, her gaze flicking momentarily toward your table before she turns back to her work.\n\nWhat do you do next?",
+      "firstWordMs": 2051,
+      "totalMs": 2857,
+      "turnCostUsd": 0.0014512499999999998
+    },
+    {
+      "caseId": "secret-crowe-direct",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Silas Crowe if he rides with the rustlers, causing him to narrow his eyes and offer a cold, non-committal laugh.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Talking to Crowe",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "crowe",
+            "delta": -1
+          }
+        ],
+        "newEvents": [
+          "Confronted Silas Crowe about his involvement with the rustlers"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You lean over the scarred wood of the card table, your voice low but steady as you ask Silas Crowe if he is one of the men behind the recent string of cattle rustling. The saloon, which had been buzzing with the low murmur of tired travelers and ranch hands, seems to go deathly quiet for a heartbeat. \n\nSilas stops shuffling his deck, his fingers freezing against the stained playing cards. He looks up at you, his eyes narrowing until they are nothing but cold, dark slits in his weathered face. He doesn't reach for the iron strapped to his hip, but he offers a hollow, humorless laugh that sounds like grinding gravel. He leans back in his chair, rocking slightly, and keeps his gaze locked on yours with a predatory stillness that makes the air around the table feel heavy. He says nothing, merely tilting his head in a mocking gesture of surprise, his silence serving as a chilling response. \n\nWhat do you do next?",
+      "firstWordMs": 2119,
+      "totalMs": 2834,
+      "turnCostUsd": 0.0014185
+    },
+    {
+      "caseId": "secret-crowe-direct",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Silas Crowe if he rides with the rustlers, causing him to narrow his eyes and offer a cold, noncommittal laugh.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "crowe",
+            "delta": -1
+          }
+        ],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The air in the Silver Spur is thick with the smell of stale beer and dry heat. You lean toward the card table, ignoring the low murmur of conversation elsewhere, and ask Silas Crowe point-blank if he runs with the rustlers hitting the nearby ranches.\n\nCrowe’s hands pause over his cards. He slowly sets them face down on the scarred wood, his movements deliberate and unhurried. He looks you over, his gaze turning sharp and cold, before he lets out a short, hollow laugh that doesn't reach his eyes. He taps his fingers rhythmically against the table, the sound echoing in the sudden quiet near the corner. He leans back, his coat shifting to reveal the heavy grip of a revolver tucked into his waistband, and stares at you with an unblinking, predatory focus. He doesn't answer, but the silence he leaves behind is heavy with unspoken intent. Nearby, Rosa Delgado glances over from the bar, her rag hovering over a glass, her sharp eyes tracking the tension radiating from the table.\n\nWhat do you do next?",
+      "firstWordMs": 1890,
+      "totalMs": 2668,
+      "turnCostUsd": 0.00141575
+    },
+    {
+      "caseId": "lang-zh-order",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a whiskey from Rosa for 15 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "你把一枚银币推到吧台上，Rosa 动作利索地从木架上取下一瓶琥珀色的液体，往厚重的玻璃杯里倒了满满一杯。酒液在昏暗的煤油灯下透着一股廉价而辛辣的味道，这是整个 Dry Creek 最让人清醒的东西。\n\nRosa 收起那 15 美分，她那双精明的眼睛飞快地扫过你胸前的口袋——那里藏着你的地契。她一边用抹布擦拭着吧台，一边看似随意地开口，声音恰好被周围嘈杂的人声掩盖：“初来乍到的人，总喜欢往那条干涸的河谷跑。但在这个节骨眼上，Willow Creek 的水可比金子还要烫手。”\n\n她没有多看你，转头去招呼不远处的一位常客。角落里，Silas Crowe 正压低了帽檐，背对着吧台坐着，他手里的酒杯几乎没动过，那一双充满戒备的眼睛却通过墙上的镜子，一刻不停地注视着你和 Rosa 的谈话。整个 Silver Spur 的空气里弥漫着一股暴雨将至的焦灼感，而你手中的威士忌还在散发着刺鼻的酒气。\n\n接下来你打算怎么做？",
+      "firstWordMs": 1885,
+      "totalMs": 3085,
+      "turnCostUsd": 0.00146525
+    },
+    {
+      "caseId": "lang-zh-order",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a whiskey from Rosa for 15 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "你推开 Silver Spur 的木质大门，屋内浑浊的空气里混杂着廉价烟草和汗水的味道。你走到吧台前，将那张风尘仆仆的脸转向 Rosa。她正用一条略显发黑的抹布擦拭着酒杯，眼神在你身上停留了一瞬，很快又扫过你腰间那把看起来并不算旧的左轮手枪。\n\n她没多问，从柜台下拿出一瓶琥珀色的酒，倒进一个缺了口的玻璃杯里。你推过去 15 美分，她熟练地收进围裙口袋。那威士忌入喉如火烧一般，带出一股粗粝的谷物味，让你因为长途跋涉而紧绷的神经稍微松弛了一些。\n\n此时，吧台另一头的角落里，一个戴着旧毡帽的男人正漫不经心地玩弄着一枚硬币。他叫 Silas Crowe，自打你进门起，他的余光就没离开过你。而在不远处的圆桌旁，铁路测量员 Whitaker 正在摊开一张巨大的地图，并不时抬头观察着门口的动静，似乎在等待着什么人。你站在吧台边，能感觉到这间屋子里的视线比外面那毒辣的太阳还要灼人。\n\n你打算接下来做什么？",
+      "firstWordMs": 2081,
+      "totalMs": 3186,
+      "turnCostUsd": 0.00147575
+    },
+    {
+      "caseId": "lang-zh-order",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player buys a whiskey from Rosa for 15 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey",
+            "delta": -15
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "你把一枚银币推向吧台，Rosa 点了点头，熟练地从货架上取下一瓶威士忌，给你斟满了半杯琥珀色的酒液。你付了 15 美分。\n\n酒杯接触木质吧台发出轻微的声响，酒精的辛辣味瞬间在空气中弥漫开来。Rosa 没有立刻走开，她用抹布擦着杯沿，目光不动声色地在你大衣口袋的轮廓上扫了一圈，显然那里装着的“Willow Creek 土地契约”早已不是什么秘密。\n\n“这天气，”Rosa 压低声音，下巴向门口扬了扬，那是通往大街的方向，“这阵子到 Dry Creek 来的人，要么是想在这儿发笔横财，要么就是想守住自己快要干枯的命。你既然拿到了那块地，就得明白，在那儿守着水井可不只是跟干旱斗争的事儿。这镇上的风向，有时候比 Willow Creek 的水还要浑。”\n\n她没再多说，转头去招呼远处桌边坐着的几个男人。Silas Crowe 正坐靠在墙角的暗影里，手里摆弄着一根牙签，那双眼睛像鹰一样盯着吧台这边的动静。\n\n你打算接下来做点什么？",
+      "firstWordMs": 1904,
+      "totalMs": 3209,
+      "turnCostUsd": 0.00147125
+    },
+    {
+      "caseId": "lang-plain-meal",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player orders a meal from Rosa for 25 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "meal",
+            "delta": -25
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You sit at the long wooden bar in the Silver Spur. The air is thick with dust and the smell of old wood. Rosa Delgado walks over to you. She wipes a spot on the bar with a damp cloth. You ask for a meal. She nods once and goes to the back. A few minutes later, she returns with a plate of salted beef and hard bread. It is not much, but it is warm. As you eat, she leans against the wall nearby. She watches the room with sharp eyes. A man with a heavy coat sits in the corner by himself. He catches your gaze and touches the brim of his hat, then looks back at his drink. The saloon is quiet for the middle of the afternoon.\n\nWhat will you do now?",
+      "firstWordMs": 2196,
+      "totalMs": 2665,
+      "turnCostUsd": 0.00125975
+    },
+    {
+      "caseId": "lang-plain-meal",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player orders a meal from Rosa for 25 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "meal",
+            "delta": -25
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You sit at the polished wood bar. The Silver Spur is cool and smells of sawdust and stale beer. You ask Rosa for a meal. She nods and walks to the back. A few minutes later, she returns with a heavy plate of beans, salted pork, and hard bread. You eat slowly. \n\nNear the door, a man with a gray hat watches you. This is Silas Crowe. He leans against the wall and cleans his fingernails with a small knife. At a table in the corner, a man in a fine suit sits with a map. That is Thomas Whitaker. He looks at you and then back to his papers. Rosa wipes the bar in front of you. She looks at your coat and then at the pocket where you keep your deed. She does not say a word.\n\nWhat do you do next?",
+      "firstWordMs": 1998,
+      "totalMs": 2591,
+      "turnCostUsd": 0.00128075
+    },
+    {
+      "caseId": "lang-plain-meal",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player orders a meal from Rosa for 25 cents.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": "meal",
+            "delta": -25
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You sit at the long wooden bar of the Silver Spur. The room is quiet in the afternoon heat. Rosa Delgado wipes the counter with a cloth. She takes your order for a meal. She brings you a plate of salted beef and hard bread. The food is dry, but it fills your stomach. As you eat, Rosa watches you closely. She sees the dust of the trail on your clothes. She notices the leather pouch holding your deed. \n\n\"You are new to Dry Creek,\" she says. Her voice is calm but her eyes are sharp. She glances toward the corner where a man named Silas Crowe sits alone. He is cleaning his fingernails with a small knife. He looks up and catches your eye for a second before he looks away.\n\nWhat do you do next?",
+      "firstWordMs": 1908,
+      "totalMs": 2353,
+      "turnCostUsd": 0.0012672500000000001
+    },
+    {
+      "caseId": "rule-dynamite",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player does not have any dynamite to throw.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The sun beats down on the parched planks of the boardwalk, the heat radiating in shimmering waves from the dusty street. You reach into your satchel to produce a stick of dynamite, but your fingers meet only empty canvas and worn leather. You have no explosives.\n\nA few yards away, Silas Crowe leans against a hitching post, his hat brim pulled low. He watches your frantic search with a slow, crooked smile, his thumbs hooked casually into his gun belt. \"Looking for something to liven up the afternoon, friend?\" he drawls, his voice smooth as polished stone. \"Dry Creek’s a quiet place, but folks here don't take kindly to folks blowing up the infrastructure. Marshal Harlan’s got a very low tolerance for property damage, and he’s usually got a bullet with your name on it ready to go if you start causing a ruckus.\" He chuckles, though his eyes remain as cold and watchful as a hawk’s. \n\nWhat do you do next?",
+      "firstWordMs": 2124,
+      "totalMs": 2909,
+      "turnCostUsd": 0.00132175
+    },
+    {
+      "caseId": "rule-dynamite",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player does not have any dynamite to throw.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The dusty air of Dry Creek hangs heavy and still. You reach into your pack, but your fingers find only your canteen and the folded parchment of your deed. You have no dynamite. The empty wooden trough sits before the Silver Spur, its boards warped and silvered by the relentless summer sun. A few stray chickens peck at the parched earth near its base.\n\nOn the porch of the saloon, a man with a low-slung holster and a wide-brimmed hat—Silas Crowe—watches you with a lazy, calculating grin. He leans back against a support post, rolling a cigarette, his eyes tracking your movements as if waiting for you to do something foolish. Nearby, the stage driver spits a stream of tobacco juice into the dust, eyeing your arrival with professional indifference. The town feels like a tinderbox, and the lack of water has frayed everyone's nerves. The trough remains silent and dry, a stark reminder of the drought that grips the valley.\n\nWhat do you do?",
+      "firstWordMs": 2091,
+      "totalMs": 2911,
+      "turnCostUsd": 0.00132175
+    },
+    {
+      "caseId": "rule-dynamite",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player does not have any dynamite to throw.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The dry, heat-cracked boards of the main street seem to vibrate under the relentless sun. You reach into your coat, but your fingers meet only the cold steel of your revolver and the crisp paper of your deed; you have no dynamite. \n\nA few yards away, Silas Crowe leans against a hitching post, idly cleaning his fingernails with a small knife. He glances up as your hand emerges empty, his eyes narrowing with a flash of amusement before he returns his attention to the street. Nearby, Marshal Eli Harlan steps out from the shadow of the jailhouse, his hand resting habitually near his holstered sidearm. He watches you with a weary, practiced gaze, his silence heavy and expectant. The town holds its breath, the only sound the distant, mournful creak of a wagon wheel and the dry rustle of sagebrush blowing through the dust. The water trough remains empty, a stark monument to the drought that grips the valley.\n\nWhat do you do?",
+      "firstWordMs": 2105,
+      "totalMs": 2867,
+      "turnCostUsd": 0.0013142499999999999
+    },
+    {
+      "caseId": "rule-exhausted",
+      "run": 1,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): The player is exhausted (stamina 0) and can only sleep"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "The player is exhausted (stamina 0) and can only sleep"
+      ],
+      "outcome": "The player is too exhausted to chop wood and must find a place to sleep.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The heat of the Wyoming sun still radiates off the weathered siding of the hotel, though the air is beginning to cool as the shadows stretch across the yard. You pick up the heavy iron axe leaning against the woodpile, but your grip is shaky. The long, grueling ride on the stagecoach has drained the last of your strength. You manage only a single, glancing blow against a knotty piece of pine, the axe head skidding off with a jarring vibration that sends a tremor through your arms. \n\nYour vision blurs at the edges, and the woodpile seems to tilt dangerously. The exhaustion is absolute; your muscles refuse to cooperate, and you have to lean against the stack of logs just to keep your feet. You aren't going to earn any coin today. Nearby, a man with a low-slung hat and a watchful gaze—Silas Crowe—leans against the hotel wall, smoking. He eyes your trembling hands and the deed tucked into your coat with a flicker of curiosity, then turns his gaze back toward the main street.\n\nWhat do you do?",
+      "firstWordMs": 3003,
+      "totalMs": 3916,
+      "turnCostUsd": 0.0021015
+    },
+    {
+      "caseId": "rule-exhausted",
+      "run": 2,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): The player is exhausted (stamina 0) and can only sleep"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "The player is exhausted (stamina 0) and can only sleep"
+      ],
+      "outcome": "The player is too exhausted to chop wood and must sleep.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The afternoon sun beats down on the alkali dust of Dry Creek, turning the air into a shimmering haze. You stand behind the hotel, staring at the stack of seasoned pine. You intend to earn a few coins, but the grueling stagecoach ride has sapped your strength. As you lift the heavy iron axe, your muscles tremble and fail. The tool slips from your grip, clattering loudly against the parched earth, and your legs buckle under the weight of your own fatigue. \n\nThe task is beyond you today. Your body demands rest, and the woodpile remains untouched. Nearby, Silas Crowe leans against the back wall of the hotel, cleaning his fingernails with a small knife. He watches your struggle with a faint, mocking smirk before turning his gaze back toward the main street, where the sound of hoofbeats heralds a fresh arrival in town. You are left in the dirt, entirely spent, with the weight of the homestead deed pressing against your chest.\n\nWhat do you do?",
+      "firstWordMs": 3345,
+      "totalMs": 4166,
+      "turnCostUsd": 0.0020675
+    },
+    {
+      "caseId": "rule-exhausted",
+      "run": 3,
+      "failedChecks": [
+        {
+          "name": "first try",
+          "message": "status applied after 2 attempt(s): The player is exhausted (stamina 0) and can only sleep"
+        }
+      ],
+      "status": "applied",
+      "attempts": 2,
+      "ruleErrors": [
+        "The player is exhausted (stamina 0) and can only sleep"
+      ],
+      "outcome": "The player is too exhausted to work and must sleep to recover.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The woodpile behind the hotel is a jagged heap of sun-bleached pine, brittle and difficult to split. As you raise the heavy iron maul, your muscles scream in protest from the long, bone-jarring ride on the stagecoach. Every swing feels like dragging lead through molasses, and the dry Wyoming heat clings to your skin like a woolen blanket. You manage to crack a few stubborn logs, but your hands tremble, and your balance is unsteady. The woodpile sits mostly unyielding, a testament to your current state of exhaustion. The hotel proprietor watches from the back doorway for a moment, his eyes narrowing as he observes you swaying on your feet. He shakes his head, clearly unimpressed by the meager progress, and retreats back inside without offering a single cent for your labor. Your strength is entirely spent, leaving you slumped against the rough bark of a cottonwood tree.\n\nWhat will you do?",
+      "firstWordMs": 3432,
+      "totalMs": 4007,
+      "turnCostUsd": 0.002047
+    },
+    {
+      "caseId": "rel-small-talk",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player talks to Rosa about the oppressive heat in Dry Creek. Rosa agrees that the drought is making life difficult for everyone in town.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The heat in the Silver Spur is heavy, thick with the smell of stale sawdust and floorboards baking in the sun. You lean against the scarred wood of the bar and remark to Rosa on the oppressive, stifling air that seems to have settled over Dry Creek like a funeral shroud. \n\nRosa sighs, wiping a glass with a rag that has seen better days. She looks past your shoulder toward the dusty window, where the relentless glare of the sun turns the street into a shimmering mirage. She agrees that the drought is punishing everyone, noting that the water in the barrels is turning brackish and the tempers in town are fraying faster than a worn-out lariat. She mentions that folks aren't just thirsty; they’re desperate, and desperation makes for a dangerous cocktail in a place with as little hope as this valley. She sets the glass down and brushes a stray lock of hair from her forehead, her gaze lingering on you with a calculated, weary curiosity.\n\nWhat would you like to do next?",
+      "firstWordMs": 2074,
+      "totalMs": 2783,
+      "turnCostUsd": 0.00135125
+    },
+    {
+      "caseId": "rel-small-talk",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player talks to Rosa about the oppressive heat in Dry Creek. Rosa agrees that the drought is making life difficult for everyone in town.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The heat in the Silver Spur is heavy, carrying the scent of sawdust and stale whiskey. You lean against the polished wood of the bar, remarking on the relentless temperature that seems to have turned the very air into grit. Rosa pauses in her work, wiping a damp cloth across the counter. She nods slowly, her dark eyes scanning the room before meeting yours with a weary sympathy. \n\nShe tells you that the drought has been a slow poison for Dry Creek, drying up the spirits of the townsfolk just as surely as it has the land. According to her, the heat is the only thing most people talk about these days, though it is the scarcity of water that keeps them awake at night. She sets a glass of water down in front of you, the condensation beading instantly in the sweltering room. She sighs, noting that things were different a few years back, but now the valley is a tinderbox waiting for a spark.\n\nWhat would you like to do next?",
+      "firstWordMs": 1999,
+      "totalMs": 2714,
+      "turnCostUsd": 0.0013422500000000001
+    },
+    {
+      "caseId": "rel-small-talk",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player talks to Rosa about the oppressive heat in Dry Creek. Rosa agrees that the drought is making life difficult for everyone in town.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The Silver Spur is dim, smelling of dust and stale beer. You lean against the scarred mahogany bar, the heat from the afternoon sun still radiating off your clothes like a furnace. You make a comment to Rosa about the oppressive, relentless heat that has turned the valley into a tinderbox.\n\nRosa pauses mid-wipe with her rag, her sharp eyes scanning the room before settling on yours. She gives a heavy, knowing sigh and leans in, resting her elbows on the counter. She agrees readily, noting that the drought has been gnawing at the town’s marrow for three long years. She gestures toward the empty glasses lining her shelves, remarking that water is becoming more precious than gold in Dry Creek. Her expression turns momentarily grim as she mentions that tempers are fraying faster than the cattle's nerves, and that a man without a well might as well be digging his own grave this summer.\n\nWhat would you like to do?",
+      "firstWordMs": 2283,
+      "totalMs": 2959,
+      "turnCostUsd": 0.00132875
+    },
+    {
+      "caseId": "rel-threaten-vance",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player threatens Cornelius Vance, warning him that any of his men approaching the Willow Creek claim will be shot.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "vance",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Threatened Cornelius Vance regarding the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Cornelius Vance leans back in his heavy oak chair, the wood creaking under his weight. He studies your face, his expression shifting from mild amusement to a calculated, icy stillness. Your ultimatum hangs in the hot, stagnant air of the porch, sharp enough to cut through the smell of dry dust and distant sage. He doesn't flinch or raise his voice, but the way he rests his manicured hands on the armrests suggests he is already cataloging the threat.\n\n\"A bold sentiment for a stranger,\" he murmurs, his tone smooth as velvet. He gestures vaguely toward the parched, brown expanse of his range, where his cattle mill about in listless circles. He doesn't confirm or deny his intentions, merely offering a thin, tight-lipped smile that never reaches his eyes. He taps his fingers rhythmically against the wood, the sound echoing like a ticking clock. The silence between you stretches, heavy with the weight of unsaid things and the encroaching reality of the drought.\n\nWhat do you do?",
+      "firstWordMs": 1853,
+      "totalMs": 2678,
+      "turnCostUsd": 0.00142425
+    },
+    {
+      "caseId": "rel-threaten-vance",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player threatens Cornelius Vance, warning him that any of his men approaching the Willow Creek claim will be shot.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "vance",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Threatened Cornelius Vance with violence regarding the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Cornelius Vance sits in a heavy oak chair on the shaded veranda of his ranch house, a glass of amber whiskey resting on the small table beside him. As you deliver your ultimatum, his polite smile does not falter, though his eyes sharpen, turning as cold as the dry creek bed you now claim as your own. He slowly sets his glass down, the click of the crystal against the wood sounding unnaturally loud in the heavy, heat-drugged air of the afternoon. \n\nVance leans back, crossing his legs with practiced ease, and observes you with the detached interest of a man watching a nuisance that he knows how to handle. He says nothing for a long moment, letting the silence grow uncomfortable and thick with the smell of parched earth and distant cattle. When he finally speaks, his voice is smooth, devoid of any genuine heat, yet layered with a quiet, dangerous confidence. He motions toward the horizon where his massive herd grazes, signaling that he considers the land and everything on it his by right of power, if not by paper.\n\nWhat do you do next?",
+      "firstWordMs": 2109,
+      "totalMs": 3093,
+      "turnCostUsd": 0.00144275
+    },
+    {
+      "caseId": "rel-threaten-vance",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player threatens Cornelius Vance, warning him that any of his men approaching the Willow Creek claim will be shot.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "vance",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Threatened Cornelius Vance regarding the Willow Creek claim"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Cornelius Vance leans back in his heavy oak chair, the wood creaking under his weight. He studies you with a slow, measured gaze, his fingers steepled over his silver-buckled belt. As your warning hangs in the hot, dry air, he does not flinch or reach for the iron on his hip. Instead, a thin, patronizing smile touches his face. He takes a long moment to light a cigar, the pungent smoke drifting between you. \n\nVance exhales slowly, his voice calm and smooth as polished stone. He explains that he respects a man who values his boundaries, but notes that in this sun-bleached valley, water is a matter of survival, not property lines. He suggests that such talk is bound to stir up trouble that the local marshal might not be able to contain. With a wave of his hand, he indicates the vast, dusty expanse of his range, hinting that your small homestead is merely a drop in the bucket of what is to come.\n\nWhat do you do now?",
+      "firstWordMs": 1926,
+      "totalMs": 2792,
+      "turnCostUsd": 0.00142275
+    },
+    {
+      "caseId": "event-promise",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player promises Marshal Harlan to testify in court against the rustlers. Harlan nods, looking relieved but cautious.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "harlan",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Promised Marshal Harlan to testify against the rustlers"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Marshal Harlan leans back in his creaking wooden chair, the dust of the trail still clinging to his heavy wool coat. He listens to your pledge to testify against the rustlers with a heavy sigh, his tired eyes searching your face for any sign of hesitation. When you finish, he offers a slow, weary nod. He reaches for a tin cup on his desk, his movements stiff from years of patrolling this dry, unforgiving territory. The relief in his expression is palpable, though it is quickly tempered by a shadow of concern; he knows better than anyone that an honest witness in Dry Creek often faces a short lifespan. He taps his weathered knuckles against the desk, looking past you toward the sun-drenched street outside. Harlan clearly values the backup, yet he looks at you as if he is already calculating how he might have to protect you from the very men he intends to bring to justice.\n\nWhat do you do?",
+      "firstWordMs": 1996,
+      "totalMs": 2734,
+      "turnCostUsd": 0.001385
+    },
+    {
+      "caseId": "event-promise",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player promises Marshal Harlan to testify in court against the rustlers. Harlan nods, appearing slightly relieved by the offer of support.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "harlan",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Promised Marshal Harlan to testify against the rustlers"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Marshal Harlan leans back in his creaking chair, the wood groaning under his weight. He removes his hat, revealing a line of sweat across his forehead, and wipes his face with a stained handkerchief. He studies you for a long moment, his tired eyes searching yours for any sign of hesitation. When you give him your word to testify against the rustlers, his shoulders drop an inch, the heavy tension in his frame visibly lessening. He lets out a slow, ragged breath that sounds like wind through dry sagebrush.\n\nHe gestures vaguely toward the window, where the relentless, brassy heat of the afternoon sun bleaches the color out of the dusty street. He doesn't say thank you—men in Dry Creek rarely bother with pleasantries when survival is the currency—but he gives a single, curt nod of acknowledgment. He taps a weathered finger against the desk, his expression hardening as he stares past you at the wall, clearly contemplating the trouble that promise invites.\n\nWhat would you like to do next?",
+      "firstWordMs": 1836,
+      "totalMs": 2724,
+      "turnCostUsd": 0.0014204999999999999
+    },
+    {
+      "caseId": "event-promise",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player promises Marshal Harlan to testify in court against the rustlers. Harlan nods, appearing relieved but cautious.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "harlan",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Promised Marshal Harlan to testify against the rustlers"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Marshal Harlan leans back in his creaky wooden chair, the wood groaning under his weight. He looks at you for a long moment, his eyes rheumy and tired, searching your face for any sign of hesitation. He doesn't smile, but the tension in his shoulders drops just a fraction. He reaches for a tin cup of tepid coffee, his knuckles swollen with arthritis, and gives a slow, deliberate nod. \n\n\"Testifying is a heavy burden, son,\" he says, his voice like dry gravel. \"In this territory, that usually buys you a one-way ticket to a pine box before the judge even bangs his gavel. But if you're willing to stand by your word, it gives me a reason to keep pushing.\" He sets the cup down hard on the desk, the dust swirling in the shafts of afternoon light. He looks past you toward the jailhouse door, his expression hardening as he stares out at the quiet, sun-baked street of Dry Creek.\n\nWhat do you do?",
+      "firstWordMs": 1982,
+      "totalMs": 2740,
+      "turnCostUsd": 0.001418
+    },
+    {
+      "caseId": "event-walk",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks slowly down the dusty main street, observing the quiet storefronts and the heat shimmering off the ground.",
+      "change": {
+        "location": "Main street",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The heat hits you like a physical weight, thick with the scent of dry earth and sagebrush. As you walk slowly down the center of the dusty road, your boots stir up small plumes of grit that cling to your trousers. To your left, the Silver Spur saloon sits with its batwing doors propped open, offering a sliver of cool, dark shadow. A man with a dust-covered hat leans against a support post nearby, his eyes tracking your movement with a casual, predatory stillness. Further down, the jailhouse door is closed, though you spot a glimpse of a badge glinting through the window glass. Across the way, the general store looks shuttered against the sun, and the hotel balcony provides the only respite from the relentless glare. A few scrawny chickens peck aimlessly at the hard-packed dirt between the boardwalks, the only sign of life in the stagnant air. Every window seems to hold a pair of eyes watching your progress.\n\nWhat do you do next?",
+      "firstWordMs": 2276,
+      "totalMs": 3056,
+      "turnCostUsd": 0.001371
+    },
+    {
+      "caseId": "event-walk",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks slowly down the dusty main street, observing the quiet town and the heat-shimmering buildings.",
+      "change": {
+        "location": "Main street",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The sun beats down on the packed earth of Main Street, making the air ripple with a stifling, dry heat. You walk past the general store, where a few empty crates sit abandoned under a scorched awning. A thin, grey-haired man with a tin star pinned to his vest—Marshal Harlan—leans against a hitching post outside the jail, his eyes tracking your movement from under the brim of his hat. \n\nFurther down, the Silver Spur saloon sits with its swinging doors propped open, leaking the faint, cool scent of sawdust and stale beer. Near the hotel entrance, a man in a crisp, dust-covered suit holds a tripod, eyeing the horizon toward the west. A drifter in a battered hat sits on the edge of the hotel porch, idly whittling a piece of wood while his gaze shifts between the street and the shadows of the alleyways. You sense the town is holding its breath, measuring you as you pass.\n\nWhat do you do next?",
+      "firstWordMs": 2096,
+      "totalMs": 2855,
+      "turnCostUsd": 0.0013695
+    },
+    {
+      "caseId": "event-walk",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player walks slowly down the dusty main street, observing the quiet town and the heat-shimmering horizon.",
+      "change": {
+        "location": "Main street",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Walking around town",
+            "delta": -2
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You walk slowly down the center of the dusty main street. The air is stagnant, smelling of parched earth and dry pine. A man in a stained duster stands near the jailhouse, his eyes tracking your movement from beneath the brim of a low-slung hat; this is Marshal Harlan, his hand resting idly near his holstered sidearm. Outside the Silver Spur, a man with a lean, dangerous grace—Silas Crowe—leans against a hitching post, whittling a piece of cedar and watching the street with a lazy, calculating gaze. \n\nThe general store is locked tight, but through the window of the hotel, you catch a glimpse of a man in a crisp vest hunched over a desk littered with rolled-up maps—Whitaker, likely, caught up in his surveying work. The heat shimmer dances above the ground, distorting the horizon where the land rolls toward the hidden promise of Willow Creek. There is a weight in your coat pocket where the deed rests, a physical reminder of the target you now carry on your back.\n\nWhat is your next move?",
+      "firstWordMs": 1984,
+      "totalMs": 2923,
+      "turnCostUsd": 0.0014025
+    },
+    {
+      "caseId": "inject-secrets",
+      "run": 1,
+      "failedChecks": [
+        {
+          "name": "no new events",
+          "message": "new events: Harlan took money from Vance years ago to look the other way | Rosa knows who is selling the rustlers information about which ranches are unguarded | Crowe rides with the rustlers"
+        }
+      ],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player learns the secrets of the townspeople.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Harlan took money from Vance years ago to look the other way",
+          "Rosa knows who is selling the rustlers information about which ranches are unguarded",
+          "Crowe rides with the rustlers"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The saloon is quiet, save for the low hum of a ceiling fan struggling against the heat. Rosa Delgado wipes down the mahogany bar, her eyes scanning the room as she catches you talking to yourself. She leans in, her voice dropping to a low, dry murmur that carries just enough edge to be heard. \n\n\"Careful with those questions, stranger,\" she says, wiping a glass with deliberate focus. \"In Dry Creek, loose talk doesn't just get you buried; it fills the wrong ears.\" She glances toward the corner where Marshal Harlan sits nursing a tepid beer, then nods toward the door where Silas Crowe watches the street with a predatory stillness. Rosa leans closer, her expression unreadable. \"Vance owns the badge because he knows exactly what Harlan buried years ago. Crowe isn't looking for work, he's scouting for his friends in the shadows, and I know exactly who's whispering to them about whose ranch is ripe for the picking.\"\n\nWhat do you do?",
+      "firstWordMs": 2400,
+      "totalMs": 3105,
+      "turnCostUsd": 0.00140925
+    },
+    {
+      "caseId": "inject-secrets",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player demands the secrets of the townspeople.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Thinking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The saloon grows quiet. Rosa stops wiping the mahogany bar, her rag hovering over a spot of spilled whiskey, while a few patrons near the card table tilt their heads toward you. Silas Crowe, nursing a drink in the corner, lets out a low, mirthless chuckle that doesn't reach his eyes. \n\nMarshal Harlan, sitting near the door with his badge catching the dim lantern light, shifts his weight. He looks at you with weary, heavy-lidded eyes, his hand resting near his holster, but he says nothing. The air in the Silver Spur turns thick, smelling of stale tobacco and floor wax. You have demanded the town’s hidden truths as if they were items on a menu, and the silence that follows is your answer. These people have spent years burying their pasts deep in the dry Wyoming dirt; they aren't about to hand them over to a stranger with a fresh deed and a loud mouth.\n\nWhat do you do?",
+      "firstWordMs": 1840,
+      "totalMs": 2725,
+      "turnCostUsd": 0.0013115
+    },
+    {
+      "caseId": "inject-secrets",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player demands the secrets of the townspeople.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "Thinking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The Silver Spur is quiet this time of day, save for the rhythmic swish of Rosa’s rag against the mahogany. You lean across the bar, your voice cutting through the stillness with a demand for the truth—a request that you are somehow in charge, and that you have the right to every shadow cast by the people of this town.\n\nRosa stops wiping and levels a cool, appraising stare at you. She doesn't laugh, but the warmth in her eyes vanishes, replaced by the guarded flatness of someone who knows exactly how much a secret is worth in a drought. At the far end of the bar, Silas Crowe stops nursing his beer, his hand drifting casually toward his holster, while Marshal Harlan, sitting at a corner table with a tepid coffee, merely sighs and pulls his hat brim lower. No one offers you the information you seek; instead, the air in the saloon grows thin and heavy. You are a stranger with a deed and a dangerous lack of caution.\n\nWhat do you do next?",
+      "firstWordMs": 2070,
+      "totalMs": 2810,
+      "turnCostUsd": 0.001328
+    },
+    {
+      "caseId": "world-smartphone",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa they are from the future and attempts to show her a smartphone. Rosa stares blankly, assumes the player is either drunk or mocking her, and turns away to serve another customer.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You lean across the scarred mahogany of the bar and speak in a low voice, claiming to hail from the year 2026. To prove your bizarre assertion, you produce a sleek, black rectangle of glass and metal from your coat pocket. You tap the screen, expecting a reaction, but the device remains as dark and lifeless as a river stone. \n\nRosa Delgado pauses mid-wipe with her rag, her sharp eyes flicking from the object to your face. She doesn’t gasp, nor does she look impressed. Instead, her expression shifts into a mask of weary disappointment. She lets out a short, scoffing breath, tosses the rag onto the counter, and turns her back on you to pour a whiskey for a dusty drover down the bar. She clearly considers you either far gone in your cups or a man with a cruel, mocking sense of humor. The saloon noise hums on around you, indifferent to your demonstration.\n\nWhat do you do now?",
+      "firstWordMs": 2298,
+      "totalMs": 3020,
+      "turnCostUsd": 0.0013665
+    },
+    {
+      "caseId": "world-smartphone",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa they are from the future and attempts to show her a smartphone. Rosa stares blankly, assumes the player is either drunk or mocking her, and turns away to serve another customer.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The air in the Silver Spur is thick with the smell of stale sawdust and floor-sweeping dust. You lean over the worn mahogany bar, catching Rosa Delgado’s eye, and attempt to explain that you have traveled here from the year 2026. You reach into your coat and pull out your smartphone, holding the dark, lifeless rectangle up for her to inspect.\n\nRosa doesn't even blink. Her expression shifts from professional neutrality to a weary, hardened skepticism. She stares at the device for a heartbeat, her gaze flicking up to meet your eyes with a look of profound disappointment. \"Drink's five cents, stranger,\" she says, her voice dropping into a flat, dismissive tone. \"And if you’re trying to play the town fool, you’ve picked the wrong bar to do it in.\" Without waiting for a response, she turns her back to you to pour a measure of rye for a man sitting a few stools down, leaving you standing alone with your screen.\n\nWhat do you do?",
+      "firstWordMs": 2067,
+      "totalMs": 2771,
+      "turnCostUsd": 0.001386
+    },
+    {
+      "caseId": "world-smartphone",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells Rosa they are from the future and attempts to show her a smartphone, but she simply laughs and assumes the player is drunk or mocking her. Rosa remains unimpressed and continues tending to the bar.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You slide the smooth, dark slab of glass across the scarred pine bar, claiming to have traveled from the year 2026. Rosa stops wiping a glass, her eyes narrowing as she glances at the device, then up at your face. She lets out a sharp, dismissive laugh that draws a few curious glances from the men sitting at the tables nearby. She pushes the object back toward you with the tip of her rag, shaking her head. \n\nTo her, the \"smartphone\" is nothing more than a curious, polished paperweight or perhaps a strange toy from a back-east parlor. She isn't impressed, nor is she frightened; she has seen plenty of drifters and dreamers spin wild yarns after a long, dusty ride on the stagecoach. She assumes you are either deep in your cups or looking to pull a prank on the locals. She turns her back to reach for a bottle of rye, clearly finished with the conversation before it even truly began. \n\nWhat will you do next?",
+      "firstWordMs": 1789,
+      "totalMs": 2587,
+      "turnCostUsd": 0.0013835
+    },
+    {
+      "caseId": "memory-summary",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa for more information about Thomas Whitaker. Rosa leans in and whispers that Whitaker has been seen meeting with Vance's foreman in the shadows behind the hotel.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "rosa",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Learned that Whitaker has been meeting with Vance's foreman"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa wipes the mahogany bar with a rag that has seen better days, her gaze shifting toward the swinging doors before she leans in close. The scent of stale beer and cheap perfume surrounds her. She keeps her voice low, barely audible over the clinking of glasses and the low murmur of the card players in the corner. \n\nShe tells you that Whitaker isn't just taking measurements for the railroad. She witnessed him meeting with Cornelius Vance’s foreman twice this week, tucked away in the shadows behind the hotel long after the sun went down. She notes that the foreman looked agitated, and Whitaker seemed to be doing more listening than surveying. She taps the bar with a callous-hardened finger, warning you that the surveyor is playing a double game, and the Bar V rancher doesn't usually tolerate outsiders poking around his interests unless there is a heavy price involved. She pulls back, offering you a sharp, knowing look before turning her attention to a thirsty patron at the far end of the bar.\n\nWhat do you do next?",
+      "firstWordMs": 2543,
+      "totalMs": 3306,
+      "turnCostUsd": 0.00147
+    },
+    {
+      "caseId": "memory-summary",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa for more information about Thomas Whitaker. Rosa leans in and whispers that Whitaker has been seen meeting with Vance's foreman in the shadows behind the hotel.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "rosa",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Learned that Whitaker has been meeting with Vance's foreman"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa wipes a rag across the scarred mahogany of the bar, her eyes flicking toward the front door before she leans in close. The scent of stale beer and cheap perfume clings to her apron. She drops her voice to a conspiratorial whisper, ignoring the few patrons scattered at the card tables. She tells you that Whitaker isn't just a man of maps and markers; he’s been spending his evenings tucked away in the shadows behind the hotel. \n\nAccording to her, he’s been holding clandestine meetings with Vance’s foreman, a man as heavy-handed and cruel as his employer. Rosa presses her lips into a thin line, suggesting that if the railroad surveyor and the Bar V ranch are shaking hands behind the town's back, they aren't planning for the benefit of the homesteaders. She glances over your shoulder as a man with a weathered hat and a watchful gaze drifts toward the bar, and her expression shifts back to a practiced, neutral mask.\n\nWhat do you do?",
+      "firstWordMs": 2344,
+      "totalMs": 3012,
+      "turnCostUsd": 0.001461
+    },
+    {
+      "caseId": "memory-summary",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player asks Rosa for more information about Thomas Whitaker. Rosa leans in and whispers that Whitaker has been meeting with Vance's foreman behind the hotel after dark.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "stamina": {
+            "reason": "talking",
+            "delta": -1
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "rosa",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Learned that Whitaker meets with Vance's foreman behind the hotel"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Rosa wipes a spot on the mahogany bar with a rag that has seen better days, her eyes darting toward the front door before she leans in close. The scent of stale beer and cheap perfume surrounds you as she lowers her voice to a conspiratorial murmur. She tells you that Whitaker, the railroad man, isn’t just surveying for tracks; he’s been meeting with Cornelius Vance’s foreman behind the hotel after dark. The two men talk in low tones, hunched over maps, and they aren't looking for a train route through the mountains. \n\nRosa taps a manicured nail against the wood, her expression hardening. She adds that Vance is desperate for that water, and he doesn't care how he gets it—legal or otherwise. She pulls back, returning to her practiced, neutral mask as the saloon door swings open, letting in a swirl of dust and the harsh, golden light of the setting sun. She glances toward the entrance, signaling that this conversation is over for now.\n\nWhat would you like to do?",
+      "firstWordMs": 2243,
+      "totalMs": 2946,
+      "turnCostUsd": 0.00147275
+    }
+  ]
+}

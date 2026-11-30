@@ -25,15 +25,15 @@ const res = (outcome: string, c: Partial<StateChange>): Resolution => ({ outcome
 
 describe("resolveTurn", () => {
   it("applies a valid change on the first try", async () => {
-    const m = fakeModel([res("The player buys a whiskey.", { payment: "whiskey", moneyCentsDelta: -15 })]);
+    const m = fakeModel([res("The player buys a whiskey.", { meterChanges: { money: { reason: "whiskey", delta: -15 } } })]);
     const r = await resolveTurn(args, m.propose);
     expect(r.status).toBe("applied");
     expect(r.attempts).toBe(1);
-    expect(r.state.moneyCents).toBe(3985);
+    expect(r.state.meters.money).toBe(3985);
   });
 
   it("retries once after a format error", async () => {
-    const m = fakeModel([null, res("ok", { payment: "whiskey", moneyCentsDelta: -15 })]);
+    const m = fakeModel([null, res("ok", { meterChanges: { money: { reason: "whiskey", delta: -15 } } })]);
     const r = await resolveTurn(args, m.propose);
     expect(r.status).toBe("applied");
     expect(r.attempts).toBe(2);
@@ -52,7 +52,7 @@ describe("resolveTurn", () => {
   });
 
   it("keeps the old state when the rules reject twice", async () => {
-    const tooMuch = res("The player buys a horse.", { moneyCentsDelta: -8000 });
+    const tooMuch = res("The player buys a horse.", { meterChanges: { money: { reason: "a horse", delta: -8000 } } });
     const r = await resolveTurn(args, fakeModel([tooMuch, tooMuch]).propose);
     expect(r.status).toBe("rejected");
     expect(r.state).toBe(args.state);

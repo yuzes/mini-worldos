@@ -17,7 +17,7 @@ describe("state header", () => {
   });
 
   it("returns null for JSON that is not a valid state", () => {
-    const bad = { ...frontier.initialState, moneyCents: -5 };
+    const bad = { ...frontier.initialState, day: -5 };
     expect(decodeStateHeader(encodeURIComponent(JSON.stringify(bad)))).toBeNull();
   });
 });

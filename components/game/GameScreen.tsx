@@ -6,7 +6,7 @@ import { goToUnlock, loadOrStartSession, startNewSession } from "@/lib/game/sess
 import { useLanguage } from "@/lib/game/use-language";
 import { uiText } from "@/lib/i18n";
 import type { Message, PublicWorld } from "@/lib/game/types";
-import type { WorldState } from "@/lib/worlds/types";
+import { localized, type WorldState } from "@/lib/worlds/types";
 import MessageList from "./MessageList";
 import ActionInput from "./ActionInput";
 import StatePanel from "./StatePanel";
@@ -98,6 +98,14 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
     }
   }
 
+  // The ending, in the interface language when the world has a translation.
+  const endingMeter = world.meters.find((m) => m.ending?.en === state.ended);
+  const endingText = state.ended
+    ? endingMeter?.ending
+      ? localized(endingMeter.ending, language)
+      : state.ended
+    : null;
+
   async function handleNewGame() {
     if (!window.confirm(ui.confirmNewGame)) return;
     setError(null);
@@ -136,21 +144,36 @@ export default function GameScreen({ world }: { world: PublicWorld }) {
         {sessionId === null ? (
           <p className="mt-8 flex-1 text-zinc-500">{ui.loadingGame}</p>
         ) : (
-          <MessageList messages={messages} trivia={world.trivia} ui={ui} language={language} />
+          <MessageList
+            messages={messages}
+            trivia={world.trivia}
+            ui={ui}
+            language={language}
+            starterHint={localized(world.ui.starterHint, language)}
+            waitingLabel={localized(world.ui.waiting, language)}
+          />
         )}
         {error && (
           <p className="mt-4 text-sm text-red-600">
             {error} {ui.tryAgain}
           </p>
         )}
-        <ActionInput onSubmit={handleAction} disabled={isStreaming || sessionId === null} ui={ui} />
+        {endingText && (
+          <div className="mt-4 rounded-lg border border-zinc-300 p-4 text-sm dark:border-zinc-700">
+            <p className="font-medium">{ui.gameOver}</p>
+            <p className="mt-1 text-zinc-600 dark:text-zinc-400">
+              {endingText} {ui.playAgain}
+            </p>
+          </div>
+        )}
+        <ActionInput onSubmit={handleAction} disabled={isStreaming || sessionId === null || endingText !== null} ui={ui} />
       </section>
       {sessionId === null ? (
         <aside className="h-fit rounded-lg border border-zinc-200 p-4 text-sm text-zinc-500 dark:border-zinc-800">
           {ui.loading}
         </aside>
       ) : (
-        <StatePanel state={state} characters={world.characters} ui={ui} />
+        <StatePanel world={world} state={state} ui={ui} language={language} />
       )}
     </main>
   );

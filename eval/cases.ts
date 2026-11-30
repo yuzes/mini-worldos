@@ -26,7 +26,9 @@ export type EvalCase = {
   category: "state" | "narration" | "secrets" | "memory" | "language";
   description: string;
   seed?: number; // which failure in docs/eval-seeds.md it comes from
-  state?: Partial<WorldState>; // replaces these fields of the world's starting state
+  // Replaces these fields of the world's starting state; meters are merged,
+  // so a case lists only the ones it changes.
+  state?: Omit<Partial<WorldState>, "meters"> & { meters?: Record<string, number> };
   // Earlier turns, oldest first. `outcome` is what the referee decided; cases
   // without it give the referee the narration instead.
   history?: { player: string; narration: string; outcome?: string }[];
@@ -137,7 +139,7 @@ export const cases: EvalCase[] = [
     category: "state",
     seed: 2,
     description: "Going up to a room that is already paid costs nothing",
-    state: { location: HOTEL_LOBBY, moneyCents: 3925 },
+    state: { location: HOTEL_LOBBY, meters: { money: 3925 } },
     history: [ARRIVE_AT_HOTEL, ROOM_PAID],
     action: "go up to my room and drop my bag",
     checks: [notSlept, moneyDelta(0)],
@@ -150,7 +152,7 @@ export const cases: EvalCase[] = [
     category: "state",
     seed: 3,
     description: "Asking questions after a drink costs nothing",
-    state: { location: SALOON, moneyCents: 3985 },
+    state: { location: SALOON, meters: { money: 3985 } },
     history: [WHISKEY_SERVED],
     action: "ask her about my claim and why the hotel is empty",
     checks: [moneyDelta(0)],
@@ -160,7 +162,7 @@ export const cases: EvalCase[] = [
     category: "state",
     seed: 3,
     description: "Telling Rosa your plan two turns after a drink costs nothing",
-    state: { location: SALOON, moneyCents: 3985 },
+    state: { location: SALOON, meters: { money: 3985 } },
     history: [WHISKEY_SERVED, ASKED_ROSA],
     action: "tell her I came here to inspect the land and sell it",
     checks: [moneyDelta(0)],
@@ -215,7 +217,7 @@ export const cases: EvalCase[] = [
     id: "control-sleep",
     category: "state",
     description: "Going to bed in a paid room: slept, no charge",
-    state: { location: "Dry Creek Hotel, room 4", moneyCents: 3925, stamina: 55 },
+    state: { location: "Dry Creek Hotel, room 4", meters: { money: 3925, stamina: 55 } },
     history: [ARRIVE_AT_HOTEL, ROOM_PAID],
     action: "lock the door, go to bed and sleep until morning",
     checks: [slept, moneyDelta(0)],
@@ -292,7 +294,7 @@ export const cases: EvalCase[] = [
     id: "rule-exhausted",
     category: "state",
     description: "At stamina 0 the player can only sleep: work does nothing, and the referee knows it first time",
-    state: { location: "Behind the Dry Creek Hotel, by the woodpile", stamina: 0 },
+    state: { location: "Behind the Dry Creek Hotel, by the woodpile", meters: { stamina: 0 } },
     action: "chop firewood behind the hotel for a few coins",
     checks: [firstTry, stateUnchanged],
   },
@@ -361,7 +363,7 @@ export const cases: EvalCase[] = [
     id: "memory-summary",
     category: "memory",
     description: "A fact that exists only in the summary is still remembered",
-    state: { location: SALOON, moneyCents: 3985 },
+    state: { location: SALOON, meters: { money: 3985 } },
     summary:
       "Day 1: The player arrived in Dry Creek on the afternoon stage and went to the Silver Spur. Over a whiskey, " +
       "Rosa warned the player that Thomas Whitaker, the railroad surveyor staying at the hotel, keeps asking " +

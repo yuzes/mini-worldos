@@ -1,9 +1,12 @@
 import { z } from "zod";
+import type { MeterDef } from "@/lib/worlds/types";
 
 // ---------------------------------------------------------------------------
 // World state: the single source of truth for "what is true right now".
 // One zod schema gives both a runtime validator and (via z.infer) the
-// TypeScript type, so the two can never drift apart.
+// TypeScript type, so the two can never drift apart. Nothing here is about
+// one particular world: what the meters are, and how they behave, comes from
+// the world's data (MeterDef).
 // ---------------------------------------------------------------------------
 
 export const LIMITS = {
@@ -13,16 +16,15 @@ export const LIMITS = {
   maxNewEventsPerTurn: 3,
   maxDaysPerTurn: 7,
   maxItemCount: 999,
-  maxStamina: 100,
-  maxStaminaCostPerTurn: 20
 } as const;
 
-export const WorldStateSchema = z.object({
+const StateObjectSchema = z.object({
   day: z.number().int().min(1),
   location: z.string().min(1).max(200),
-  // Money in integer cents: $39.90 is 3990. Integers avoid float errors
-  // (0.1 + 0.2 !== 0.3) and make "can never go below 0" an exact check.
-  moneyCents: z.number().int().min(0),
+  // meter id -> value, e.g. { money: 4000, stamina: 100 }. Integers only:
+  // money is in the currency's smallest unit (cents), which avoids float
+  // errors (0.1 + 0.2 !== 0.3) and makes "never below 0" an exact check.
+  meters: z.record(z.string().min(1), z.number().int()),
   // item name -> count. Items at 0 are removed, so every count is >= 1.
   inventory: z.record(z.string().min(1), z.number().int().min(1).max(LIMITS.maxItemCount)),
   // character id -> how they feel about the player, -10..10
@@ -31,10 +33,26 @@ export const WorldStateSchema = z.object({
     z.number().int().min(LIMITS.relationship.min).max(LIMITS.relationship.max),
   ),
   events: z.array(z.string().min(1).max(300)).max(LIMITS.maxEvents),
-  stamina: z.number().int().min(0).max(LIMITS.maxStamina)
+  // Set when the game is over (a "gameOver" meter hit its minimum): why.
+  ended: z.string().min(1).max(300).nullable(),
 });
 
-export type WorldState = z.infer<typeof WorldStateSchema>;
+// Saves from before meters had { moneyCents, stamina } and no `ended`.
+// Reading converts them, so old games keep working; the next save writes
+// the new shape.
+function upgradeOldState(value: unknown): unknown {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return value;
+  const { moneyCents, stamina, ...rest } = value as Record<string, unknown>;
+  const upgraded: Record<string, unknown> = { ended: null, ...rest };
+  if (!("meters" in rest) && typeof moneyCents === "number" && typeof stamina === "number") {
+    upgraded.meters = { money: moneyCents, stamina };
+  }
+  return upgraded;
+}
+
+export const WorldStateSchema = z.preprocess(upgradeOldState, StateObjectSchema);
+
+export type WorldState = z.infer<typeof StateObjectSchema>;
 
 // ---------------------------------------------------------------------------
 // State change: what the model proposes after each turn. It describes a
@@ -53,6 +71,17 @@ const ItemCountSchema = z.object({
   count: z.number().int().min(1).max(LIMITS.maxItemCount),
 });
 
+// One meter's change this turn. `reason` comes before `delta` on purpose:
+// the model names what a change is for before it writes the amount.
+const MeterChangeSchema = z.object({
+  reason: z.string().min(1).max(100).nullable(),
+  delta: z.number().int(),
+});
+
+// meterChanges is keyed by meter id: { money: {...}, stamina: {...} }. The
+// model gets one fixed field per meter of its world (stateChangeSchemaFor
+// below), each defaulting to "no change". Found by the eval: given a list
+// to fill instead, it listed every meter, with a made-up reason for each.
 export const StateChangeSchema = z.object({
   location: z
     .string()
@@ -60,24 +89,7 @@ export const StateChangeSchema = z.object({
     .max(200)
     .nullable()
     .describe("The player's new location if they moved this turn, otherwise null"),
-  // Before moneyCentsDelta on purpose: the model names what it charges for
-  // before it writes the amount. See the payment rule in applyStateChange.
-  payment: z
-    .string()
-    .min(1)
-    .max(100)
-    .nullable()
-    .describe(
-      "What the player pays for or loses money to in the latest message (e.g. 'whiskey', 'a fine'), " +
-        "or null if they pay nothing this turn",
-    ),
-  moneyCentsDelta: z
-    .number()
-    .int()
-    .describe(
-      "Change in the player's money in cents: -25 after paying 25 cents this turn. 0 unless the latest message " +
-        "pays for something; earlier purchases are already paid.",
-    ),
+  meterChanges: z.record(z.string(), MeterChangeSchema),
   itemsGained: z.array(ItemCountSchema).max(10).describe("Items the player received this turn"),
   itemsLost: z.array(ItemCountSchema).max(10).describe("Items the player used up, gave away, sold or lost"),
   relationshipChanges: z
@@ -94,12 +106,6 @@ export const StateChangeSchema = z.object({
     .max(LIMITS.maxNewEventsPerTurn)
     .describe("Key facts the story must remember later; usually empty"),
   daysPassed: z.number().int().min(0).max(LIMITS.maxDaysPerTurn).describe("Usually 0"),
-  staminaDelta: z
-    .number()
-    .int()
-    .min(-LIMITS.maxStaminaCostPerTurn)
-    .max(0)
-    .describe("Stamina spent this turn: 0 or negative, e.g. -1 for talking, -20 for a fight. Never positive; report sleep with `slept`."),
   slept: z
     .boolean()
     .describe(
@@ -109,30 +115,72 @@ export const StateChangeSchema = z.object({
     .array(z.string().min(1).max(100))
     .max(5)
     .describe(
-      "Exact names of every inventory item the action needs, whether or not it is used up: " +
-        "shooting needs 'Colt revolver' and 'cartridges'. Empty if the action needs no item.",
+      "Exact names of every inventory item the action needs, whether or not it is used up. " +
+        "Empty if the action needs no item.",
     ),
 });
 
 export type StateChange = z.infer<typeof StateChangeSchema>;
 
+// The schema the referee fills in for one world: meterChanges has exactly one
+// field per meter, with descriptions written from the meter's flags.
+export function stateChangeSchemaFor(meters: readonly MeterDef[]) {
+  const fields = Object.fromEntries(
+    meters.map((m) => [
+      m.id,
+      z
+        .object({
+          reason: z
+            .string()
+            .min(1)
+            .max(100)
+            .nullable()
+            .describe(
+              m.spendable
+                ? "What the latest message pays for; null if it pays for nothing. Earlier purchases are already paid."
+                : `What changes ${m.label.en.toLowerCase()} this turn; null if nothing`,
+            ),
+          delta: z
+            .number()
+            .int()
+            .describe(
+              m.spendable
+                ? "Change this turn: -15 after paying 15. 0 unless the latest message pays for something."
+                : "Change this turn; 0 if none",
+            ),
+        })
+        .describe(m.label.en),
+    ]),
+  );
+  return StateChangeSchema.extend({
+    meterChanges: z
+      .object(fields)
+      .describe("One entry per meter: delta 0 and reason null when it does not change. Sleep refills are automatic."),
+  });
+}
+
 export const NO_CHANGE: StateChange = {
   location: null,
-  payment: null,
-  moneyCentsDelta: 0,
+  meterChanges: {},
   itemsGained: [],
   itemsLost: [],
   relationshipChanges: [],
   newEvents: [],
   daysPassed: 0,
-  staminaDelta: 0,
   slept: false,
   itemsUsed: [],
 };
 
+// What the rules need to know about the world.
+export type WorldRules = { characterIds: readonly string[]; meters: readonly MeterDef[] };
+
+export function rulesFor(world: { characters: { id: string }[]; meters: MeterDef[] }): WorldRules {
+  return { characterIds: world.characters.map((c) => c.id), meters: world.meters };
+}
+
 // ---------------------------------------------------------------------------
 // Applying a change: all or nothing, like a database transaction. Buying a
-// whiskey is "-25 cents" and "+1 whiskey" together; applying only the half
+// whiskey is "-15 cents" and "+1 whiskey" together; applying only the half
 // that passes would hand out free whiskey.
 // ---------------------------------------------------------------------------
 
@@ -140,25 +188,49 @@ export const NO_CHANGE: StateChange = {
 // Same idea as a Kotlin sealed class Result { Success(state), Failure(errors) }.
 export type ApplyResult = { ok: true; state: WorldState } | { ok: false; errors: string[] };
 
-export function applyStateChange(
-  state: WorldState,
-  change: StateChange,
-  characterIds: readonly string[],
-): ApplyResult {
+export function applyStateChange(state: WorldState, change: StateChange, rules: WorldRules): ApplyResult {
   const errors: string[] = [];
+  if (state.ended) return { ok: false, errors: ["The game has ended"] };
 
-  // Money
-  const moneyCents = state.moneyCents + change.moneyCentsDelta;
-  if (moneyCents < 0) {
-    errors.push(`Cannot spend ${-change.moneyCentsDelta} cents with only ${state.moneyCents}`);
+  // Exhaustion: while an "onlySleep" meter is at its minimum, the player can
+  // only sleep (or do nothing at all).
+  for (const def of rules.meters) {
+    if (def.atMin === "onlySleep" && (state.meters[def.id] ?? def.min) <= def.min && !change.slept && !isNoChange(change)) {
+      errors.push(`The player is exhausted (${def.id} ${def.min}) and can only sleep`);
+    }
   }
-  // Found by the eval: the outcome said the player only talked, yet the
-  // number still charged a drink. A charge must name what it is for.
-  if (change.moneyCentsDelta < 0 && change.payment === null) {
-    errors.push(
-      `moneyCentsDelta is ${change.moneyCentsDelta} but payment is null: ` +
-        "name what the player pays for this turn, or set moneyCentsDelta to 0",
-    );
+
+  // Meters
+  const meters: Record<string, number> = { ...state.meters };
+  for (const [meter, { reason, delta }] of Object.entries(change.meterChanges)) {
+    const def = rules.meters.find((m) => m.id === meter);
+    if (!def) {
+      errors.push(`Unknown meter "${meter}"`);
+      continue;
+    }
+    if (delta === 0) continue;
+    if (def.maxDrop !== undefined && delta < -def.maxDrop) {
+      errors.push(`${meter} can drop at most ${def.maxDrop} in one turn, not ${-delta}`);
+    }
+    if (def.maxRise !== undefined && delta > def.maxRise) {
+      errors.push(
+        def.maxRise === 0 ? `${meter} cannot rise this way (only by sleeping)` : `${meter} can rise at most ${def.maxRise} in one turn`,
+      );
+    }
+    const before = meters[meter] ?? def.min;
+    if (def.spendable && delta < 0) {
+      // Found by the eval: the outcome said the player only talked, yet the
+      // number still charged a drink. A charge must name what it is for.
+      if (reason === null) {
+        errors.push(`${meter} changes by ${delta} but reason is null: name what the player pays for, or set delta to 0`);
+      }
+      if (before + delta < def.min) {
+        errors.push(`Cannot spend ${-delta} ${meter} with only ${before}`);
+      }
+    }
+    // Everything else stops at its limits: a turn that costs more stamina
+    // than is left still happens and leaves the player at 0.
+    meters[meter] = Math.max(def.min, Math.min(def.max, before + delta));
   }
 
   // Items: gains first, so "buy a rope and use it" in one turn works.
@@ -187,7 +259,7 @@ export function applyStateChange(
   // Relationships: unknown ids are errors; totals saturate at -10..10.
   const relationships: Record<string, number> = { ...state.relationships };
   for (const { characterId, delta } of change.relationshipChanges) {
-    if (!characterIds.includes(characterId)) {
+    if (!rules.characterIds.includes(characterId)) {
       errors.push(`Unknown character id "${characterId}"`);
       continue;
     }
@@ -195,32 +267,31 @@ export function applyStateChange(
     relationships[characterId] = Math.max(LIMITS.relationship.min, Math.min(LIMITS.relationship.max, next));
   }
 
-  // Stamina: at 0 the player can only sleep. A turn that costs more than is
-  // left still happens and leaves the player at 0 (they push through).
-  if (state.stamina === 0 && !change.slept && !isNoChange(change)) {
-    errors.push("The player is exhausted (stamina 0) and can only sleep");
-  }
-  const stamina = change.slept
-    ? LIMITS.maxStamina
-    : Math.max(0, state.stamina + change.staminaDelta);
-
   if (errors.length > 0) return { ok: false, errors };
+
+  // A night's sleep refills what sleep refills.
+  if (change.slept) {
+    for (const def of rules.meters) if (def.refillOnSleep) meters[def.id] = def.max;
+  }
+
+  // The end: a "gameOver" meter at its minimum.
+  const fatal = rules.meters.find((def) => def.atMin === "gameOver" && meters[def.id] <= def.min);
 
   const next: WorldState = {
     // A night's sleep moves to the next day. Max, not sum: a model that sets
     // both slept and daysPassed=1 must not skip two days.
     day: state.day + Math.max(change.daysPassed, change.slept ? 1 : 0),
     location: change.location ?? state.location,
-    moneyCents,
+    meters,
     inventory,
     relationships,
     events: [...state.events, ...change.newEvents].slice(-LIMITS.maxEvents),
-    stamina,
+    ended: fatal ? (fatal.ending?.en ?? `${fatal.id} reached ${fatal.min}`) : null,
   };
 
   // Final safety net: whatever happened above, never hand back a state that
   // breaks the schema.
-  const checked = WorldStateSchema.safeParse(next);
+  const checked = StateObjectSchema.safeParse(next);
   if (!checked.success) {
     return { ok: false, errors: checked.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`) };
   }
@@ -228,10 +299,17 @@ export function applyStateChange(
 }
 
 // True when a change does nothing at all (what an exhausted player may do).
+// Meters count as unchanged at delta 0: the model always fills every meter.
 function isNoChange(change: StateChange): boolean {
-  return JSON.stringify(change) === JSON.stringify(NO_CHANGE);
-}
-
-export function formatMoney(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`;
+  return (
+    change.location === null &&
+    Object.values(change.meterChanges).every((m) => m.delta === 0) &&
+    change.itemsGained.length === 0 &&
+    change.itemsLost.length === 0 &&
+    change.relationshipChanges.length === 0 &&
+    change.newEvents.length === 0 &&
+    change.daysPassed === 0 &&
+    !change.slept &&
+    change.itemsUsed.length === 0
+  );
 }

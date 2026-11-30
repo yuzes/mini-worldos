@@ -1,4 +1,4 @@
-import type { Character, World, WorldState } from "@/lib/worlds/types";
+import type { Character, MeterDef, World, WorldState } from "@/lib/worlds/types";
 
 // One line in the conversation.
 export type Message = {
@@ -9,10 +9,13 @@ export type Message = {
 
 // What the browser is allowed to see. Character goals and secrets stay on
 // the server: anything passed to a Client Component is visible in devtools.
-export type PublicCharacter = Pick<Character, "id" | "name" | "role">;
+// The referee's guide lines for meters stay there too.
+export type PublicCharacter = Pick<Character, "id" | "name" | "role" | "kind">;
+export type PublicMeter = Pick<MeterDef, "id" | "label" | "min" | "max" | "display" | "ending">;
 
-export type PublicWorld = Pick<World, "id" | "title" | "premise" | "trivia" | "zh"> & {
+export type PublicWorld = Pick<World, "id" | "title" | "premise" | "trivia" | "zh" | "currency" | "dayLabel" | "ui"> & {
   characters: PublicCharacter[];
+  meters: PublicMeter[];
   initialState: WorldState;
 };
 
@@ -23,7 +26,11 @@ export function toPublicWorld(world: World): PublicWorld {
     premise: world.premise,
     trivia: world.trivia,
     zh: world.zh,
-    characters: world.characters.map(({ id, name, role }) => ({ id, name, role })),
+    currency: world.currency,
+    dayLabel: world.dayLabel,
+    ui: world.ui,
+    characters: world.characters.map(({ id, name, role, kind }) => ({ id, name, role, kind })),
+    meters: world.meters.map(({ id, label, min, max, display, ending }) => ({ id, label, min, max, display, ending })),
     initialState: world.initialState,
   };
 }

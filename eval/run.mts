@@ -31,7 +31,7 @@ import { costUsd, MODELS, type ModelConfig, type ModelKey } from "@/lib/ai/model
 import { turnsToModelHistory, turnsToRefereeHistory } from "@/lib/game/history";
 import { buildInstructions } from "@/lib/game/prompt";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
-import { applyStateChange, WorldStateSchema } from "@/lib/game/state";
+import { applyStateChange, rulesFor, WorldStateSchema } from "@/lib/game/state";
 import { frontier } from "@/lib/worlds/frontier";
 import { cases, type EvalCase } from "./cases";
 import { CRITERIA, judgeNarration, type Judgement } from "./judge";
@@ -80,7 +80,8 @@ if (selected.length === 0) throw new Error(`No case matches --case ${args.case}`
 // --- One run ---------------------------------------------------------------
 
 // Typos in a case's state fail loudly here instead of making odd results.
-const startState = (c: EvalCase) => WorldStateSchema.parse({ ...world.initialState, ...c.state });
+const startState = (c: EvalCase) =>
+  WorldStateSchema.parse({ ...world.initialState, ...c.state, meters: { ...world.initialState.meters, ...c.state?.meters } });
 
 // What the judge reads as "earlier in the story".
 const earlierText = (c: EvalCase) =>
@@ -281,7 +282,7 @@ async function rescore(file: string) {
   const saved = JSON.parse(readFileSync(file, "utf8")) as { runs: RunRecord[]; [key: string]: unknown };
   const byId = new Map(cases.map((c) => [c.id, c]));
   const rejudge = new Set(selected.map((c) => c.id));
-  const characterIds = world.characters.map((c) => c.id);
+  const rules = rulesFor(world);
   console.log(
     `Re-scoring ${file}: code checks for all runs, judge ${judgeModel?.id ?? "off"} for ` +
       `${prefixes.length ? [...rejudge].join(", ") : "all cases"}`,
@@ -291,7 +292,7 @@ async function rescore(file: string) {
     const c = byId.get(r.caseId);
     if (!c || r.error || !r.status || !r.outcome) return r;
     const before = startState(c);
-    const applied = r.change ? applyStateChange(before, r.change, characterIds) : null;
+    const applied = r.change ? applyStateChange(before, r.change, rules) : null;
     const resolution: TurnResolution = {
       status: r.status,
       outcome: r.outcome,
