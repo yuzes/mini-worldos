@@ -1,8 +1,10 @@
-# Mini WorldOS
+# Walk-In Worlds
 
-An AI text-world simulator. You type anything; an AI game master decides what
-happens, and the server keeps the world's state consistent: money, items,
-stamina, relationships, days. Built in a weekend to learn Next.js and to do
+**AI text adventures where you can do anything.** Pick a world, type whatever
+you want to do, and an AI game master plays out what happens, while the
+server keeps the world's state consistent: money, items, stamina,
+relationships, days. (The repo and the site are still called mini-worldos.)
+Built in a weekend to learn Next.js and to do
 LLM product work properly: structured output, server-side validation, memory,
 evals, cost and latency.
 
@@ -12,12 +14,20 @@ evals, cost and latency.
   Vercel AI SDK · zod · Supabase (Postgres) · Vercel
 - **Models:** Gemini 3.1 Flash-Lite (cheap, default) and GPT-6.2 Sol (strong)
 
-<img src="docs/turn.png" alt="A game in Dry Creek: the player's actions on the right, the narration below them, and the state panel with day, place, money, stamina, inventory, relationships and key events" width="800">
+<img src="docs/home.webp" alt="The home page: two world cards with generated cover art, Dry Creek 1876 (a dusty frontier main street) and Kamurocho 1988 (a neon Tokyo street in the rain)" width="520">
 
-The world is **Dry Creek, 1876**: a drought-stricken cattle town where you hold
-the deed to the only creek that never runs dry. Five characters with their own
-goals and secrets want it. Narration comes in English, plain English for
-learners, or Chinese.
+Two worlds, each one data file:
+
+- **Dry Creek, 1876**: a drought-stricken cattle town where you hold the deed
+  to the only creek that never runs dry. Five characters with their own goals
+  and secrets want it.
+- **Kamurocho, 1988**: bubble-era Tokyo, inspired by Yakuza 0 (a
+  non-commercial fan project). You own a cabaret club in a building that
+  stands in the way of a billion-yen redevelopment; 20 characters and groups
+  want your signature. Daily running costs, nightly takings, and a beating
+  that wakes you up in a back-room clinic with half your cash.
+
+Narration comes in English, plain English for learners, or Chinese.
 
 ## How a turn works
 

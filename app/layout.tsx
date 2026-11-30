@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Text World Simulator",
-  description: "An AI game master runs a text world you can act in.",
+  title: "Walk-In Worlds",
+  description: "AI text adventures where you can do anything.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

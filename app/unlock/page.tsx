@@ -32,7 +32,7 @@ export default function UnlockPage() {
 
   return (
     <main className="mx-auto w-full max-w-sm px-6 py-24">
-      <h1 className="text-2xl font-semibold">Text World Simulator</h1>
+      <h1 className="text-2xl font-semibold">Walk-In Worlds</h1>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
         This demo is invite-only. Enter the access code you were given.
         <br />

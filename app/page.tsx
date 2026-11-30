@@ -7,7 +7,7 @@ import { worlds } from "@/lib/worlds";
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-semibold">Text World Simulator</h1>
+      <h1 className="text-3xl font-semibold">Walk-In Worlds</h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
         Pick a world. Type anything you want to do; an AI game master plays out what happens.
         <br />
