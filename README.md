@@ -12,7 +12,7 @@ evals, cost and latency.
   Vercel AI SDK · zod · Supabase (Postgres) · Vercel
 - **Models:** Gemini 3.1 Flash-Lite (cheap, default) and GPT-6.2 Sol (strong)
 
-<!-- TODO(you): add a screenshot or GIF of one turn here, e.g. docs/turn.gif -->
+<img src="docs/turn.png" alt="A game in Dry Creek: the player's actions on the right, the narration below them, and the state panel with day, place, money, stamina, inventory, relationships and key events" width="800">
 
 The world is **Dry Creek, 1876**: a drought-stricken cattle town where you hold
 the deed to the only creek that never runs dry. Five characters with their own
