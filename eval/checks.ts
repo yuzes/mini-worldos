@@ -37,6 +37,18 @@ export function moneyDelta(cents: number): Check {
   };
 }
 
+// For actions with more than one right price: "order a drink" is a beer (5)
+// or a whiskey (15).
+export function moneyDeltaOneOf(options: number[]): Check {
+  return {
+    name: `money one of ${options.join("/")}`,
+    run: (r, before) => {
+      const delta = r.state.moneyCents - before.moneyCents;
+      return options.includes(delta) ? null : `money changed by ${delta}, expected one of ${options.join(", ")}`;
+    },
+  };
+}
+
 // --- Items ---------------------------------------------------------------
 
 // The referee listed the item as needed by the action.

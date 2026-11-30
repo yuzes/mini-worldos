@@ -3,7 +3,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { getWorld } from "@/lib/worlds";
 import { buildInstructions } from "@/lib/game/prompt";
-import { getTurnModel, costUsd, MODELS } from "@/lib/ai/models";
+import { costUsd, getNarratorModel, getRefereeModel, MODELS } from "@/lib/ai/models";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
 import { encodeStateHeader, STATE_HEADER } from "@/lib/game/state-header";
 import { turnsToModelHistory, turnsToRefereeHistory } from "@/lib/game/history";
@@ -81,7 +81,10 @@ export async function POST(req: Request) {
   }
 
   const history = turnsToModelHistory(pastTurns, action);
-  const turnModel = getTurnModel();
+  const refereeModel = getRefereeModel();
+  const narratorModel = getNarratorModel();
+  // One id for the saved row and the logs: "a" or "referee+narrator".
+  const modelLabel = refereeModel.id === narratorModel.id ? refereeModel.id : `${refereeModel.id}+${narratorModel.id}`;
 
   // 1. Referee: propose a state change, validate it, retry once if needed.
   let resolution: TurnResolution;
@@ -91,14 +94,14 @@ export async function POST(req: Request) {
       state: session.state,
       summary: session.summary,
       history: turnsToRefereeHistory(pastTurns, action), // its own past decisions, not the prose
-      model: turnModel,
+      model: refereeModel,
     });
   } catch (error) {
-    log("turn_error", { stage: "resolve", model: turnModel.id, sessionId, message: errorMessage(error) });
+    log("turn_error", { stage: "resolve", model: refereeModel.id, sessionId, message: errorMessage(error) });
     return unavailable();
   }
   log("resolve", {
-    model: turnModel.id,
+    model: refereeModel.id,
     sessionId,
     status: resolution.status,
     attempts: resolution.attempts,
@@ -113,14 +116,14 @@ export async function POST(req: Request) {
   // 2. Narrator: tell the decided outcome, from the state after the turn.
   const startedAt = Date.now();
   const result = streamText({
-    model: turnModel.model,
-    providerOptions: turnModel.providerOptions,
+    model: narratorModel.model,
+    providerOptions: narratorModel.providerOptions,
     instructions: buildInstructions(world, resolution.state, resolution.outcome, session.summary, language),
     messages: history,
     maxOutputTokens: 600,
-    temperature: turnModel.temperature,
+    temperature: narratorModel.temperature,
     onError: ({ error }) => {
-      log("turn_error", { stage: "narrate", model: turnModel.id, sessionId, message: errorMessage(error) });
+      log("turn_error", { stage: "narrate", model: narratorModel.id, sessionId, message: errorMessage(error) });
     },
   });
 
@@ -158,8 +161,8 @@ export async function POST(req: Request) {
 
       const usage = await result.totalUsage;
       const narrationMs = Date.now() - startedAt;
-      const refereeCost = costUsd(turnModel.id, resolution.inputTokens, resolution.outputTokens);
-      const narrationCost = costUsd(turnModel.id, usage.inputTokens, usage.outputTokens);
+      const refereeCost = costUsd(refereeModel.id, resolution.inputTokens, resolution.outputTokens);
+      const narrationCost = costUsd(narratorModel.id, usage.inputTokens, usage.outputTokens);
       const totalCost = refereeCost === null || narrationCost === null ? null : refereeCost + narrationCost;
       try {
         await saveTurn(savedSession, {
@@ -170,7 +173,7 @@ export async function POST(req: Request) {
           change: resolution.change,
           stateAfter: resolution.state,
           attempts: resolution.attempts,
-          model: turnModel.id,
+          model: modelLabel,
           refereeMs: resolution.ms,
           refereeInputTokens: resolution.inputTokens,
           refereeOutputTokens: resolution.outputTokens,
@@ -193,7 +196,7 @@ export async function POST(req: Request) {
 
       // One line per turn: the raw data for cost and latency.
       log("turn", {
-        model: turnModel.id,
+        model: modelLabel,
         sessionId,
         language,
         turn: savedSession.turnCount + 1,

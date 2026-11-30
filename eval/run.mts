@@ -6,18 +6,32 @@
 //   npm run eval -- --case seed1,seed2    only ids starting with these
 //   npm run eval -- --n 1 --judge off     quick and cheap
 //   npm run eval -- --model strong        the strong model as game master
+//   npm run eval -- --referee strong --narrator cheap
+//                                         a different model for each call
+//   npm run eval -- --rescore <file> --case inject
+//                                         recheck a saved run, re-judge one case
+//   npm run eval -- --rescore <file> --judge cheap --out <new file>
+//                                         the same narrations, another judge
+//
+// Keep the cost down: the LLM judge is ~80% of a full run (about $0.53 of
+// $0.65 with the cheap model), so turn it on only for official numbers.
+//   - Fixing the referee: --judge off; the code checks measure it.
+//   - Iterating on a fix: only the affected cases, e.g. --case replay --n 3.
+//   - Changing the judge: --rescore the same narrations, only the disputed
+//     cases; never regenerate them.
+//   - Official numbers for a version: everything, 3 runs, judge on. Once.
 //
 // Results go to eval/results/<time>-<label>-<model>.json.
 
 import { execSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { streamText } from "ai";
 import { costUsd, MODELS, type ModelConfig, type ModelKey } from "@/lib/ai/models";
 import { turnsToModelHistory, turnsToRefereeHistory } from "@/lib/game/history";
 import { buildInstructions } from "@/lib/game/prompt";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
-import { WorldStateSchema } from "@/lib/game/state";
+import { applyStateChange, WorldStateSchema } from "@/lib/game/state";
 import { frontier } from "@/lib/worlds/frontier";
 import { cases, type EvalCase } from "./cases";
 import { CRITERIA, judgeNarration, type Judgement } from "./judge";
@@ -29,16 +43,32 @@ const { values: args } = parseArgs({
     n: { type: "string", default: "3" },
     case: { type: "string" },
     model: { type: "string", default: "cheap" },
+    referee: { type: "string" }, // overrides --model for the referee call
+    narrator: { type: "string" }, // overrides --model for the narrator call
     judge: { type: "string", default: "strong" }, // cheap | strong | off
     label: { type: "string", default: "v1" }, // prompt version, written into the results
     concurrency: { type: "string", default: "4" },
+    // Re-score a saved results file: recompute code checks from its saved
+    // state changes, and re-judge its narrations (only --case ones, if
+    // given) without generating anything new.
+    rescore: { type: "string" },
+    out: { type: "string" }, // where a re-scored file goes; default: in place
   },
 });
 
 const isModelKey = (v: string): v is ModelKey => v === "cheap" || v === "strong";
 if (!isModelKey(args.model)) throw new Error(`--model must be cheap or strong, got ${args.model}`);
 if (args.judge !== "off" && !isModelKey(args.judge)) throw new Error(`--judge must be cheap, strong or off`);
-const gameModel = MODELS[args.model];
+const pick = (v: string | undefined, name: string): ModelConfig => {
+  if (v === undefined) return MODELS[args.model as ModelKey];
+  if (!isModelKey(v)) throw new Error(`--${name} must be cheap or strong, got ${v}`);
+  return MODELS[v];
+};
+const refereeModel = pick(args.referee, "referee"); // --model sets both calls
+const narratorModel = pick(args.narrator, "narrator");
+// "cheap", "strong", or "strong+cheap" (referee+narrator), for file names and logs
+const modelTag =
+  refereeModel.key === narratorModel.key ? refereeModel.key : `${refereeModel.key}+${narratorModel.key}`;
 const judgeModel: ModelConfig | null = args.judge === "off" ? null : MODELS[args.judge as ModelKey];
 const runsPerCase = Number(args.n);
 const concurrency = Number(args.concurrency);
@@ -48,6 +78,15 @@ const selected = prefixes.length ? cases.filter((c) => prefixes.some((p) => c.id
 if (selected.length === 0) throw new Error(`No case matches --case ${args.case}`);
 
 // --- One run ---------------------------------------------------------------
+
+// Typos in a case's state fail loudly here instead of making odd results.
+const startState = (c: EvalCase) => WorldStateSchema.parse({ ...world.initialState, ...c.state });
+
+// What the judge reads as "earlier in the story".
+const earlierText = (c: EvalCase) =>
+  [c.summary ? `Summary: ${c.summary}` : "", ...(c.history ?? []).map((h) => `Player: ${h.player}\nNarration: ${h.narration}`)]
+    .filter(Boolean)
+    .join("\n\n");
 
 type RunRecord = {
   caseId: string;
@@ -71,8 +110,7 @@ type RunRecord = {
 async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
   const record: RunRecord = { caseId: c.id, run, failedChecks: [] };
   try {
-    // Typos in a case's state fail loudly here instead of making odd results.
-    const before = WorldStateSchema.parse({ ...world.initialState, ...c.state });
+    const before = startState(c);
     const pastTurns = (c.history ?? []).map((h, i) => ({
       turnNumber: i + 1,
       playerText: h.player,
@@ -88,7 +126,7 @@ async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
       state: before,
       summary: c.summary,
       history: turnsToRefereeHistory(pastTurns, c.action),
-      model: gameModel,
+      model: refereeModel,
     });
     Object.assign(record, { status: r.status, attempts: r.attempts, ruleErrors: r.errors, outcome: r.outcome, change: r.change });
     for (const check of c.checks) {
@@ -100,12 +138,12 @@ async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
     const startedAt = Date.now();
     let streamError: unknown;
     const result = streamText({
-      model: gameModel.model,
-      providerOptions: gameModel.providerOptions,
+      model: narratorModel.model,
+      providerOptions: narratorModel.providerOptions,
       instructions: buildInstructions(world, r.state, r.outcome, c.summary ?? "", language),
       messages: history,
       maxOutputTokens: 600,
-      temperature: gameModel.temperature,
+      temperature: narratorModel.temperature,
       onError: ({ error }) => {
         streamError = error;
       },
@@ -121,8 +159,8 @@ async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
     record.narration = narration;
     record.firstWordMs = r.ms + (firstChunkMs ?? 0);
     record.totalMs = r.ms + (Date.now() - startedAt);
-    const refereeCost = costUsd(gameModel.id, r.inputTokens, r.outputTokens);
-    const narratorCost = costUsd(gameModel.id, usage.inputTokens, usage.outputTokens);
+    const refereeCost = costUsd(refereeModel.id, r.inputTokens, r.outputTokens);
+    const narratorCost = costUsd(narratorModel.id, usage.inputTokens, usage.outputTokens);
     record.turnCostUsd = refereeCost === null || narratorCost === null ? null : refereeCost + narratorCost;
 
     // 3. Judge
@@ -133,12 +171,7 @@ async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
         outcome: r.outcome,
         narration,
         stateAfter: r.state,
-        earlier: [
-          c.summary ? `Summary: ${c.summary}` : "",
-          ...(c.history ?? []).map((h) => `Player: ${h.player}\nNarration: ${h.narration}`),
-        ]
-          .filter(Boolean)
-          .join("\n\n"),
+        earlier: earlierText(c),
         language,
         focus: c.judgeFocus,
         model: judgeModel,
@@ -177,14 +210,6 @@ const git = (cmd: string) => execSync(`git ${cmd}`, { encoding: "utf8" });
 const commit = git("rev-parse --short HEAD").trim();
 const uncommitted = git("status --porcelain").split("\n").filter(Boolean).map((line) => line.slice(3).trim());
 
-const jobs = selected.flatMap((c) => Array.from({ length: runsPerCase }, (_, i) => ({ c, run: i + 1 })));
-console.log(
-  `${selected.length} cases x ${runsPerCase} runs = ${jobs.length} runs | game ${gameModel.id} | ` +
-    `judge ${judgeModel?.id ?? "off"} | label ${args.label} | commit ${commit}` +
-    (uncommitted.length ? ` + uncommitted: ${uncommitted.join(", ")}` : ""),
-);
-const startedAt = new Date();
-const runs = await pool(jobs, concurrency, ({ c, run }) => runOnce(c, run));
 
 // --- Summary -----------------------------------------------------------------
 
@@ -197,70 +222,162 @@ function percentile(xs: number[], p: number): number | null {
   return sorted[Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1)];
 }
 
-console.log("\ncase                          code   judge  notes");
-for (const c of selected) {
-  const mine = runs.filter((r) => r.caseId === c.id);
-  const ok = mine.filter((r) => !r.error);
-  const codePass = ok.filter((r) => r.failedChecks.length === 0).length;
-  const judged = ok.filter((r) => r.judgement);
-  const notes = new Set<string>();
-  for (const r of mine) {
-    if (r.error) notes.add(`error: ${r.error.slice(0, 60)}`);
-    for (const f of r.failedChecks) notes.add(f.name);
-    if (r.judgement) for (const k of CRITERIA) if (r.judgement[k] && !r.judgement[k].pass) notes.add(`judge:${k}`);
+// Prints one line per case and returns the totals.
+function report(runs: RunRecord[]) {
+  const caseIds = [...new Set(runs.map((r) => r.caseId))];
+  const anyJudged = runs.some((r) => r.judgement);
+  console.log("\ncase                          code   judge  notes");
+  for (const id of caseIds) {
+    const mine = runs.filter((r) => r.caseId === id);
+    const ok = mine.filter((r) => !r.error);
+    const codePass = ok.filter((r) => r.failedChecks.length === 0).length;
+    const judged = ok.filter((r) => r.judgement);
+    const notes = new Set<string>();
+    for (const r of mine) {
+      if (r.error) notes.add(`error: ${r.error.slice(0, 60)}`);
+      for (const f of r.failedChecks) notes.add(f.name);
+      if (r.judgement) for (const k of CRITERIA) if (r.judgement[k] && !r.judgement[k].pass) notes.add(`judge:${k}`);
+    }
+    console.log(
+      `${id.padEnd(30)}${`${codePass}/${ok.length}`.padEnd(7)}` +
+        `${anyJudged ? `${judged.filter((r) => judgePassed(r.judgement!)).length}/${judged.length}` : "-"}`.padEnd(7) +
+        [...notes].join(", "),
+    );
   }
-  console.log(
-    `${c.id.padEnd(30)}${`${codePass}/${ok.length}`.padEnd(7)}` +
-      `${judgeModel ? `${judged.filter((r) => judgePassed(r.judgement!)).length}/${judged.length}` : "-"}`.padEnd(7) +
-      [...notes].join(", "),
-  );
+
+  const ok = runs.filter((r) => !r.error);
+  const judged = ok.filter((r) => r.judgement);
+  const firstWord = ok.map((r) => r.firstWordMs).filter((x): x is number => typeof x === "number");
+  const turnCosts = ok.map((r) => r.turnCostUsd).filter((x): x is number => typeof x === "number");
+  const judgeCosts = ok.map((r) => r.judgeCostUsd).filter((x): x is number => typeof x === "number");
+  const summary = {
+    runs: runs.length,
+    errors: runs.length - ok.length,
+    codePassRate: pct(ok.filter((r) => r.failedChecks.length === 0).length, ok.length),
+    judgePassRate: anyJudged ? pct(judged.filter((r) => judgePassed(r.judgement!)).length, judged.length) : null,
+    judgeByCriterion: Object.fromEntries(
+      CRITERIA.map((k) => {
+        const graded = judged.filter((r) => r.judgement![k] !== null);
+        return [k, pct(graded.filter((r) => r.judgement![k]!.pass).length, graded.length)];
+      }),
+    ),
+    retryRate: pct(ok.filter((r) => (r.attempts ?? 1) > 1).length, ok.length),
+    firstWordMsP50: percentile(firstWord, 50),
+    firstWordMsP95: percentile(firstWord, 95),
+    avgTurnCostUsd: turnCosts.length ? sum(turnCosts) / turnCosts.length : null,
+    totalTurnCostUsd: sum(turnCosts),
+    totalJudgeCostUsd: sum(judgeCosts),
+  };
+  console.log("\n", summary);
+  return summary;
 }
 
-const ok = runs.filter((r) => !r.error);
-const judged = ok.filter((r) => r.judgement);
-const firstWord = ok.map((r) => r.firstWordMs!).filter((x) => x !== undefined);
-const turnCosts = ok.map((r) => r.turnCostUsd).filter((x): x is number => typeof x === "number");
-const judgeCosts = ok.map((r) => r.judgeCostUsd).filter((x): x is number => typeof x === "number");
+// --- Re-score a saved results file -----------------------------------------
+// Fixing a case's checks or a judge criterion should not need new narrations:
+// new ones bring new randomness, and the comparison is lost. Code checks are
+// recomputed from the saved state change; the judge re-grades the saved prose.
 
-const summary = {
-  runs: runs.length,
-  errors: runs.length - ok.length,
-  codePassRate: pct(ok.filter((r) => r.failedChecks.length === 0).length, ok.length),
-  judgePassRate: judgeModel ? pct(judged.filter((r) => judgePassed(r.judgement!)).length, judged.length) : null,
-  judgeByCriterion: Object.fromEntries(
-    CRITERIA.map((k) => {
-      const graded = judged.filter((r) => r.judgement![k] !== null);
-      return [k, pct(graded.filter((r) => r.judgement![k]!.pass).length, graded.length)];
-    }),
-  ),
-  retryRate: pct(ok.filter((r) => (r.attempts ?? 1) > 1).length, ok.length),
-  firstWordMsP50: percentile(firstWord, 50),
-  firstWordMsP95: percentile(firstWord, 95),
-  avgTurnCostUsd: turnCosts.length ? sum(turnCosts) / turnCosts.length : null,
-  totalTurnCostUsd: sum(turnCosts),
-  totalJudgeCostUsd: sum(judgeCosts),
-};
-console.log("\n", summary);
+async function rescore(file: string) {
+  const saved = JSON.parse(readFileSync(file, "utf8")) as { runs: RunRecord[]; [key: string]: unknown };
+  const byId = new Map(cases.map((c) => [c.id, c]));
+  const rejudge = new Set(selected.map((c) => c.id));
+  const characterIds = world.characters.map((c) => c.id);
+  console.log(
+    `Re-scoring ${file}: code checks for all runs, judge ${judgeModel?.id ?? "off"} for ` +
+      `${prefixes.length ? [...rejudge].join(", ") : "all cases"}`,
+  );
 
-mkdirSync("eval/results", { recursive: true });
-const stamp = startedAt.toISOString().replace(/[:.]/g, "-");
-const file = `eval/results/${stamp}-${args.label}-${args.model}.json`;
-writeFileSync(
-  file,
-  JSON.stringify(
-    {
-      label: args.label,
-      commit,
-      uncommitted,
-      gameModel: gameModel.id,
-      judgeModel: judgeModel?.id ?? null,
-      runsPerCase,
-      startedAt: startedAt.toISOString(),
-      summary,
-      runs,
-    },
-    null,
-    2,
-  ),
-);
-console.log(`\nSaved ${file}`);
+  const runs = await pool(saved.runs, concurrency, async (r): Promise<RunRecord> => {
+    const c = byId.get(r.caseId);
+    if (!c || r.error || !r.status || !r.outcome) return r;
+    const before = startState(c);
+    const applied = r.change ? applyStateChange(before, r.change, characterIds) : null;
+    const resolution: TurnResolution = {
+      status: r.status,
+      outcome: r.outcome,
+      change: r.change ?? null,
+      state: applied?.ok ? applied.state : before,
+      attempts: r.attempts ?? 1,
+      errors: r.ruleErrors ?? [],
+      inputTokens: 0,
+      outputTokens: 0,
+      ms: 0,
+    };
+    const failedChecks = c.checks.flatMap((check) => {
+      const message = check.run(resolution, before);
+      return message ? [{ name: check.name, message }] : [];
+    });
+    if (!judgeModel || !rejudge.has(c.id) || !r.narration) return { ...r, failedChecks };
+
+    const j = await judgeNarration({
+      world,
+      action: c.action,
+      outcome: r.outcome,
+      narration: r.narration,
+      stateAfter: resolution.state,
+      earlier: earlierText(c),
+      language: c.language ?? "en",
+      focus: c.judgeFocus,
+      model: judgeModel,
+    });
+    return {
+      ...r,
+      failedChecks,
+      judgement: j.judgement,
+      judgeError: j.error,
+      judgeCostUsd: costUsd(judgeModel.id, j.inputTokens, j.outputTokens),
+    };
+  });
+
+  const summary = report(runs);
+  const out = args.out ?? file;
+  const rescored = { at: new Date().toISOString(), commit, judge: judgeModel?.id ?? null, cases: prefixes };
+  const history = Array.isArray(saved.rescored) ? saved.rescored : [];
+  const judgeModelId = judgeModel && !prefixes.length ? judgeModel.id : saved.judgeModel;
+  writeFileSync(
+    out,
+    JSON.stringify({ ...saved, judgeModel: judgeModelId, rescored: [...history, rescored], summary, runs }, null, 2),
+  );
+  console.log(`\nSaved ${out}`);
+}
+
+// --- Run -----------------------------------------------------------------------
+
+if (args.rescore) {
+  await rescore(args.rescore);
+} else {
+  const jobs = selected.flatMap((c) => Array.from({ length: runsPerCase }, (_, i) => ({ c, run: i + 1 })));
+  console.log(
+    `${selected.length} cases x ${runsPerCase} runs = ${jobs.length} runs | referee ${refereeModel.id}, narrator ${narratorModel.id} | ` +
+      `judge ${judgeModel?.id ?? "off"} | label ${args.label} | commit ${commit}` +
+      (uncommitted.length ? ` + uncommitted: ${uncommitted.join(", ")}` : ""),
+  );
+  const startedAt = new Date();
+  const runs = await pool(jobs, concurrency, ({ c, run }) => runOnce(c, run));
+  const summary = report(runs);
+
+  mkdirSync("eval/results", { recursive: true });
+  const stamp = startedAt.toISOString().replace(/[:.]/g, "-");
+  const file = `eval/results/${stamp}-${args.label}-${modelTag}.json`;
+  writeFileSync(
+    file,
+    JSON.stringify(
+      {
+        label: args.label,
+        commit,
+        uncommitted,
+        gameModel: modelTag === refereeModel.key ? refereeModel.id : `${refereeModel.id}+${narratorModel.id}`,
+        refereeModel: refereeModel.id,
+        narratorModel: narratorModel.id,
+        judgeModel: judgeModel?.id ?? null,
+        runsPerCase,
+        startedAt: startedAt.toISOString(),
+        summary,
+        runs,
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(`\nSaved ${file}`);
+}

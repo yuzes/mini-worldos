@@ -51,9 +51,23 @@ export const MODELS: Record<ModelKey, ModelConfig> = {
   },
 };
 
+const modelFromEnv = (value: string | undefined, fallback: ModelConfig): ModelConfig =>
+  value === "strong" ? MODELS.strong : value === "cheap" ? MODELS.cheap : fallback;
+
 // Which model plays the game master in the app. TURN_MODEL=strong switches it.
 export function getTurnModel(): ModelConfig {
-  return process.env.TURN_MODEL === "strong" ? MODELS.strong : MODELS.cheap;
+  return modelFromEnv(process.env.TURN_MODEL, MODELS.cheap);
+}
+
+// The two calls of a turn can use different models: state correctness comes
+// from the referee, prose quality from the narrator. Both default to
+// TURN_MODEL.
+export function getRefereeModel(): ModelConfig {
+  return modelFromEnv(process.env.REFEREE_MODEL, getTurnModel());
+}
+
+export function getNarratorModel(): ModelConfig {
+  return modelFromEnv(process.env.NARRATOR_MODEL, getTurnModel());
 }
 
 export function costUsd(modelId: string, inputTokens = 0, outputTokens = 0): number | null {

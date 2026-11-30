@@ -52,6 +52,25 @@ Found by `npm run eval`; details in `docs/dev-notes.md`.
   to the narrator ("The player is exhausted (stamina 0) and can only
   sleep"); it should be a plain in-world sentence.
 
+## Eval tooling (backlog)
+
+- **A test set for the judge.** A dozen saved narrations labelled pass or
+  fail by hand (the smartphone made real, Rosa joking "Debug?", a 5-cent
+  whiskey). Every judge change is re-scored on them with `--rescore`, and the
+  agreement with the labels is the judge's own score. Cents per change,
+  instead of a full run, and it answers "why trust the judge?".
+- **Record cached input tokens.** The judge's instructions and world setting
+  are identical on every call and come first, so the provider may already
+  bill them at the cached rate. Log `cachedInputTokens` with the cost to
+  know, and price it in `costUsd`.
+- **Shorter judge reasons.** One sentence per criterion instead of up to
+  400 characters cuts output tokens, billed at 5 times the input price.
+  Costs some insight when calibrating, so maybe only for official runs.
+- **Judge sees only the last few turns plus the summary.** Saves ~$0.05 per
+  full run (replays only); small, but free.
+- **Store results in the `eval_runs` table** as well as JSON files, so
+  versions can be compared with SQL.
+
 ## Characters the story invents
 
 Today the cast is fixed: only the five characters in the world file have state

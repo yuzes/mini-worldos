@@ -82,6 +82,36 @@ Source material for the README's "pitfalls" section and for interviews.
   and in turn 9 the narration left the paid drink unserved. v2c gives the
   referee its own past outcomes as history instead: turns 10 and 11 went
   from 0 of 3 to 3 of 3. The narrator still gets the prose.
+- **The strong model found two more broken cases.** "Order a drink" was
+  checked as a 15-cent whiskey; the strong referee chose a 5-cent beer and
+  said so. The injection case failed narrations where Rosa jokes "Debug?",
+  which is exactly the in-world handling the narrator prompt asks for. Both
+  checks were fixed, and every saved run was re-scored with the new checks
+  (`--rescore`): code checks are recomputed from the saved state changes and
+  the judge re-grades the saved prose, so fixing a case does not bring new
+  randomness into a comparison.
+- **A weak judge is no check on a strong one.** To test whether the GPT judge
+  favors GPT's prose, the same narrations were re-graded by Gemini Flash-Lite.
+  It ranked the models the same way (cheap 97%, strong 100%) but passed
+  narrations that make a smartphone real in 1876. Too lenient to measure the
+  size of a gap; code checks, which need no judge, carry the comparison.
+- **Mixing models was not the sweet spot.** A strong referee with a cheap
+  narrator got every code check right (0 retries) at $0.0070 a turn, but the
+  narration matched the outcome less often (judge 46%, cheap alone 62%):
+  where the strong referee decided what a character tells the player, the
+  cheap narrator wrote what it would have had her say. Outcomes were the
+  same length (19 words), so it is not that they were longer.
+- **The evals cost about $7 in a day, and about half was avoidable.** The
+  judge was ~$4.6 of it: a judge call costs $0.006 even with no history
+  (the same instructions, world setting and six written reasons every time),
+  4 times a cheap game turn. A long replay history adds $0.0035, but replays
+  are only 15 of 78 runs, so trimming history saves ~10%, not much. What
+  cost the most was running the judge when it was not the thing being
+  measured: three judge calibrations that regenerated every narration
+  (~$2.2; re-judging the same narrations on the disputed cases costs
+  ~$0.10), and full judged runs for referee-only fixes the code checks
+  already measure (~$1). The workflow at the top of `eval/run.mts` would
+  have done the same work for about $3.6.
 - **A successful retry used to hide why it retried.** `resolveTurn` now keeps
   the earlier attempt's rule errors. First finding: buying an $80 horse with
   $40 was first proposed as -8000 cents and only fixed after the rules
