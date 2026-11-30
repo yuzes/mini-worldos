@@ -3,6 +3,32 @@
 Not in scope for the first demo. Collected while building, with the reasoning,
 so they can become a roadmap or an interview answer to "what would you add?".
 
+## A second world (backlog)
+
+Adding a world is mostly one data file (`lib/worlds/<id>.ts`) plus one line in
+`lib/worlds/index.ts`: saves, referee, narrator, rule checks, memory and
+languages all read from the world's data. Before a second world, move the
+few frontier-specific pieces out of the code and into the world file:
+
+- Currency: `formatMoney`, both prompts and the `moneyCentsDelta` description
+  assume dollars and cents. Add `currency` to `World` (symbol, major and minor
+  unit names).
+- Examples: the referee prompt and the `itemsUsed` description use whiskey,
+  the Colt revolver, the jail, Crowe and Harlan. Add `examples` to `World`
+  (a sample action and outcome, an item use, stamina costs, a character acting
+  on a secret).
+- The Chinese narration rule names Rosa and the Silver Spur; the empty-chat
+  hint suggests ordering a whiskey. Both should come from the world.
+
+About 30 minutes for the refactor, 30 to 45 for a new world drafted by a
+model and reviewed by hand. Candidate settings, compared on contrast with the
+Old West, fit with the state system, eval-ability and IP or content risk:
+a Mars colony (resources as hard numbers), Sengoku Japan or ancient Rome
+(factions and loyalty), a modern office (social reputation and time), and an
+original time-loop town (what resets vs what the player keeps). Settings from
+existing franchises are better recreated as original worlds with the same
+appeal than shipped in a public repo.
+
 ## Characters the story invents
 
 Today the cast is fixed: only the five characters in the world file have state

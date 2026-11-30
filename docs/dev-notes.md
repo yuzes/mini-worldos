@@ -42,3 +42,23 @@ Source material for the README's "pitfalls" section and for interviews.
 
 - **An empty API key looked filled.** A check that printed `KEY=<redacted>`
   printed it for empty values too. Check the value's length instead.
+
+## Evals
+
+- **The first judge was too strict.** With "be strict", the LLM judge passed
+  36% of narrations, but reading its reasons showed most failures were
+  nitpicks ("you take a moment to breathe", "where you tucked the deed").
+  It also flagged things it could not know were fine: items the player
+  carries, and facts from the world setting (Whitaker staying at the hotel).
+  Fix: fail only for problems that change what is true in the game, list
+  what does and does not count, and give the judge the state and the public
+  character list. Same 11 cases: 82% after, and the remaining failures were
+  real. Lesson: read the judge's reasons before trusting its numbers.
+- **A case needs exactly one right answer.** One case's history said the
+  hotel desk was empty, then expected the booking to succeed. The referee
+  reasonably said nobody was there to book with. That measures the case, not
+  the model.
+- **A successful retry used to hide why it retried.** `resolveTurn` now keeps
+  the earlier attempt's rule errors. First finding: buying an $80 horse with
+  $40 was first proposed as -8000 cents and only fixed after the rules
+  refused it.

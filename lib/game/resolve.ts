@@ -118,7 +118,8 @@ export async function resolveTurn(
 
     const applied = applyStateChange(args.state, p.resolution.stateChange, characterIds);
     if (applied.ok) {
-      return { status: "applied", outcome: p.resolution.outcome, change: p.resolution.stateChange, state: applied.state, errors: [], ...totals };
+      // `errors` keeps why an earlier attempt failed, so logs show why it retried.
+      return { status: "applied", outcome: p.resolution.outcome, change: p.resolution.stateChange, state: applied.state, errors, ...totals };
     }
 
     // Rules refused it: show the model its answer and why it was refused.
