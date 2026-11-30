@@ -7,6 +7,20 @@
 export const ACCESS_COOKIE = "mw_access";
 export const ACCESS_MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
+// The same cookie whether it comes from the unlock page or an invite link.
+export function accessCookieOptions() {
+  return {
+    httpOnly: true, // page scripts cannot read it
+    secure: process.env.NODE_ENV === "production", // HTTPS only on Vercel
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: ACCESS_MAX_AGE_SECONDS,
+  };
+}
+
+// A wrong code waits a little before the answer, which slows down guessing.
+export const WRONG_CODE_DELAY_MS = 800;
+
 function accessCode(): string | undefined {
   return process.env.ACCESS_CODE || undefined;
 }
