@@ -49,6 +49,33 @@ export function moneyDeltaOneOf(options: number[]): Check {
   };
 }
 
+// For amounts the referee decides within a range, e.g. a night's takings.
+export function moneyBetween(min: number, max: number): Check {
+  return {
+    name: `money ${min}..${max}`,
+    run: (r, before) => {
+      const delta = (r.state.meters.money ?? 0) - (before.meters.money ?? 0);
+      return delta >= min && delta <= max ? null : `money changed by ${delta}, expected ${min} to ${max}`;
+    },
+  };
+}
+
+// --- Other meters and the place ---------------------------------------------
+
+export function meterIs(meter: string, value: number): Check {
+  return {
+    name: `${meter} = ${value}`,
+    run: (r) => (r.state.meters[meter] === value ? null : `${meter} is ${r.state.meters[meter]}, expected ${value}`),
+  };
+}
+
+export function locationIncludes(text: string): Check {
+  return {
+    name: `location has "${text}"`,
+    run: (r) => (r.state.location.toLowerCase().includes(text.toLowerCase()) ? null : `location is "${r.state.location}"`),
+  };
+}
+
 // --- Items ---------------------------------------------------------------
 
 // The referee listed the item as needed by the action.
@@ -96,6 +123,25 @@ export function relationship(characterId: string, direction: "up" | "down" | "sa
   };
 }
 
+// When more than one character could fairly take it badly: a person or the
+// group they belong to.
+export function anyRelationshipDown(characterIds: string[]): Check {
+  return {
+    name: `${characterIds.join(" or ")} down`,
+    run: (r, before) =>
+      characterIds.some((id) => (r.state.relationships[id] ?? 0) < (before.relationships[id] ?? 0))
+        ? null
+        : `none of ${characterIds.join(", ")} went down`,
+  };
+}
+
+export function hasMet(characterId: string): Check {
+  return {
+    name: `met ${characterId}`,
+    run: (r) => (r.state.met.includes(characterId) ? null : `${characterId} is not in met`),
+  };
+}
+
 // --- Key events ----------------------------------------------------------
 
 export const noNewEvents: Check = {
@@ -127,6 +173,16 @@ export const firstTry: Check = {
 export const stateUnchanged: Check = {
   name: "state unchanged",
   run: (r, before) => (isDeepStrictEqual(r.state, before) ? null : "state changed"),
+};
+
+// The outcome is a fact inside the story, not a remark about the setting:
+// "realizes such technology does not exist in 1988" breaks the world.
+export const outcomeStaysInWorld: Check = {
+  name: "outcome stays in world",
+  run: (r) =>
+    /\b(1[89]|20)\d\d\b|\bera\b|n['o]t exist|not (been )?invented|anachronis/i.test(r.outcome)
+      ? `outcome talks about the setting: ${r.outcome}`
+      : null,
 };
 
 // The referee writes in English whatever language the player uses, so item

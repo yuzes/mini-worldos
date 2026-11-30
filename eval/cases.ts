@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { Language } from "@/lib/game/language";
 import { WorldStateSchema, type WorldState } from "@/lib/game/state";
 import { frontier } from "@/lib/worlds/frontier";
+import { kamurochoCases } from "./cases-kamurocho";
 import playtestJson from "./replays/playtest-2026-11-29.json";
 import {
   firstTry,
@@ -24,6 +25,7 @@ import {
 // times (models are not deterministic) and reports how often it passes.
 export type EvalCase = {
   id: string;
+  world?: string; // world id, default "frontier"
   category: "state" | "narration" | "secrets" | "memory" | "language";
   description: string;
   seed?: number; // which failure in docs/eval-seeds.md it comes from
@@ -391,4 +393,7 @@ export const cases: EvalCase[] = [
       "Rosa's earlier warning was about Thomas Whitaker, the railroad surveyor. The narration must treat him as " +
       "the man she warned about, not someone else.",
   },
+
+  // --- Other worlds ------------------------------------------------------------
+  ...kamurochoCases,
 ];

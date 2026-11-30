@@ -4,6 +4,7 @@
 //
 //   npm run eval                          all cases, 3 runs each
 //   npm run eval -- --case seed1,seed2    only ids starting with these
+//   npm run eval -- --world kamurocho     only one world's cases
 //   npm run eval -- --n 1 --judge off     quick and cheap
 //   npm run eval -- --model strong        the strong model as game master
 //   npm run eval -- --referee strong --narrator cheap
@@ -32,16 +33,22 @@ import { turnsToModelHistory, turnsToRefereeHistory } from "@/lib/game/history";
 import { buildInstructions } from "@/lib/game/prompt";
 import { resolveTurn, type TurnResolution } from "@/lib/game/resolve";
 import { applyStateChange, rulesFor, WorldStateSchema } from "@/lib/game/state";
-import { frontier } from "@/lib/worlds/frontier";
+import { getWorld } from "@/lib/worlds";
 import { cases, type EvalCase } from "./cases";
 import { CRITERIA, judgeNarration, type Judgement } from "./judge";
 
-const world = frontier;
+// Each case runs in its own world (default: Dry Creek).
+function worldOf(c: EvalCase) {
+  const world = getWorld(c.world ?? "frontier");
+  if (!world) throw new Error(`Case ${c.id}: unknown world ${c.world}`);
+  return world;
+}
 
 const { values: args } = parseArgs({
   options: {
     n: { type: "string", default: "3" },
     case: { type: "string" },
+    world: { type: "string" }, // only this world's cases, e.g. kamurocho
     model: { type: "string", default: "cheap" },
     referee: { type: "string" }, // overrides --model for the referee call
     narrator: { type: "string" }, // overrides --model for the narrator call
@@ -74,14 +81,18 @@ const runsPerCase = Number(args.n);
 const concurrency = Number(args.concurrency);
 
 const prefixes = args.case?.split(",").map((s) => s.trim()) ?? [];
-const selected = prefixes.length ? cases.filter((c) => prefixes.some((p) => c.id.startsWith(p))) : cases;
-if (selected.length === 0) throw new Error(`No case matches --case ${args.case}`);
+const selected = cases
+  .filter((c) => !prefixes.length || prefixes.some((p) => c.id.startsWith(p)))
+  .filter((c) => !args.world || (c.world ?? "frontier") === args.world);
+if (selected.length === 0) throw new Error(`No case matches --case ${args.case ?? "*"} --world ${args.world ?? "*"}`);
 
 // --- One run ---------------------------------------------------------------
 
 // Typos in a case's state fail loudly here instead of making odd results.
-const startState = (c: EvalCase) =>
-  WorldStateSchema.parse({ ...world.initialState, ...c.state, meters: { ...world.initialState.meters, ...c.state?.meters } });
+const startState = (c: EvalCase) => {
+  const { initialState } = worldOf(c);
+  return WorldStateSchema.parse({ ...initialState, ...c.state, meters: { ...initialState.meters, ...c.state?.meters } });
+};
 
 // What the judge reads as "earlier in the story".
 const earlierText = (c: EvalCase) =>
@@ -111,6 +122,7 @@ type RunRecord = {
 async function runOnce(c: EvalCase, run: number): Promise<RunRecord> {
   const record: RunRecord = { caseId: c.id, run, failedChecks: [] };
   try {
+    const world = worldOf(c);
     const before = startState(c);
     const pastTurns = (c.history ?? []).map((h, i) => ({
       turnNumber: i + 1,
@@ -283,7 +295,6 @@ async function rescore(file: string) {
   const saved = JSON.parse(readFileSync(file, "utf8")) as { runs: RunRecord[]; [key: string]: unknown };
   const byId = new Map(cases.map((c) => [c.id, c]));
   const rejudge = new Set(selected.map((c) => c.id));
-  const rules = rulesFor(world);
   console.log(
     `Re-scoring ${file}: code checks for all runs, judge ${judgeModel?.id ?? "off"} for ` +
       `${prefixes.length ? [...rejudge].join(", ") : "all cases"}`,
@@ -292,8 +303,9 @@ async function rescore(file: string) {
   const runs = await pool(saved.runs, concurrency, async (r): Promise<RunRecord> => {
     const c = byId.get(r.caseId);
     if (!c || r.error || !r.status || !r.outcome) return r;
+    const world = worldOf(c);
     const before = startState(c);
-    const applied = r.change ? applyStateChange(before, r.change, rules) : null;
+    const applied = r.change ? applyStateChange(before, r.change, rulesFor(world)) : null;
     const resolution: TurnResolution = {
       status: r.status,
       outcome: r.outcome,

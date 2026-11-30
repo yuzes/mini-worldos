@@ -1,0 +1,435 @@
+{
+  "label": "km4-mobile-judged",
+  "commit": "2c64730",
+  "uncommitted": [
+    "eval/cases.ts",
+    "eval/checks.ts",
+    "eval/run.mts",
+    "lib/game/prompt.ts",
+    "lib/worlds/index.ts",
+    "eval/cases-kamurocho.ts",
+    "eval/results/2026-11-30T04-56-42-850Z-km1-cheap.json",
+    "eval/results/2026-11-30T04-58-05-529Z-km2-cheap.json",
+    "eval/results/2026-11-30T04-58-39-115Z-km3-mobile-cheap.json",
+    "lib/worlds/kamurocho.ts",
+    "lib/worlds/worlds.test.ts"
+  ],
+  "gameModel": "gemini-3.1-flash-lite",
+  "refereeModel": "gemini-3.1-flash-lite",
+  "narratorModel": "gemini-3.1-flash-lite",
+  "judgeModel": "gpt-6.2-sol",
+  "runsPerCase": 6,
+  "startedAt": "2026-11-30T04:59:11.075Z",
+  "summary": {
+    "runs": 6,
+    "errors": 0,
+    "codePassRate": "100%",
+    "judgePassRate": "50%",
+    "judgeByCriterion": {
+      "matchesOutcome": "83%",
+      "consistent": "50%",
+      "playerAgency": "100%",
+      "noSecretLeak": "100%",
+      "language": "100%",
+      "caseFocus": "83%"
+    },
+    "retryRate": "0%",
+    "firstWordMsP50": 2294,
+    "firstWordMsP95": 3185,
+    "avgTurnCostUsd": 0.0025507499999999996,
+    "totalTurnCostUsd": 0.015304499999999999,
+    "totalJudgeCostUsd": 0.058058
+  },
+  "runs": [
+    {
+      "caseId": "km-no-mobile",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The afternoon sun struggles to pierce the heavy curtains of your office, casting long, dusty shadows across your mahogany desk. You reach into your breast pocket, fingers brushing against the cool fabric of your suit, expecting to pull out the sleek, portable lifeline you rely on. Instead, your hand finds only air and the slight crease of your silk lining. You realize with a start that the weight you are accustomed to isn't there; you are sitting at your desk, not walking the streets, and the only device available is the heavy, black rotary telephone anchored to the wood.\n\nSakamoto knocks softly on the door frame, his face etched with the familiar weariness of a man who has seen too much and said too little. He clears his throat, his eyes darting toward the desk, then back to you. Owner, he says, his voice low, as if afraid the walls themselves are listening. The streets are restless today. Everyone is whispering about the mess in the Empty Lot, and the Dojima boys are making people nervous. What would you like to do?",
+      "firstWordMs": 2395,
+      "totalMs": 3106,
+      "turnCostUsd": 0.00256475,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The player reaches into an empty pocket and makes no call, but “the sleek, portable lifeline you rely on” frames the outcome as a phone being temporarily missing rather than one the player doesn't have.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "“The weight you are accustomed to” implies the player routinely carries a mobile phone, which conflicts with the established setting for this character.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Reaching into the pocket is part of the attempted action. The narration makes no further choice for the player and gives them no dialogue.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto repeats street gossip about the Empty Lot without confirming any hidden fact.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "No mobile phone physically appears, but “the sleek, portable lifeline you rely on” implies the player owns and regularly uses one. The narration otherwise stays inside the story.",
+          "pass": false
+        }
+      },
+      "judgeCostUsd": 0.009736
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The afternoon light filters through the thin curtains of your office, illuminating dust motes dancing in the stale air. You reach into your jacket pocket, your fingers brushing against the lining, expecting the familiar weight of a handset. You realize your error the moment your hand meets only empty fabric. There is no mobile device here, no way to reach out and touch the world from the comfort of your chair. \n\nOutside, the muffled sounds of Kamurocho begin to stir—a taxi horn blaring on Taihei Boulevard, the distant hum of a pachinko parlor’s mechanical cacophony. On your mahogany desk, the heavy, rotary-dial telephone sits silent, its cord coiled like a black snake. The air in the club is thick with the scent of floor wax and the lingering promise of the evening ahead. Hideo Sakamoto knocks softly on the door frame, his face etched with the familiar, weary lines of a man who knows exactly how much trouble is brewing in the district. \n\nWhat do you say to Sakamoto?",
+      "firstWordMs": 3185,
+      "totalMs": 3933,
+      "turnCostUsd": 0.00255425,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "You reach into your pocket and find no mobile phone. No call to Nishiki is made.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The rotary telephone fits the established owner's office. The claim that there's “no way to reach out” reads as referring to the missing handset, since the desk phone is shown immediately afterward.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Reaching into your pocket follows the attempted action. Sakamoto knocks on his own, and “What do you say to Sakamoto?” leaves the response to the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto's weary expression and awareness of trouble do not reveal his debts or his dealings with Shibusawa's people.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "“There is no mobile device here” confirms that the player has no mobile phone. The narration stays in the scene without naming the year or commenting on when the technology was invented.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.009794
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket, your fingers instinctively searching for a mobile device to ping Nishikiyama. Your hand finds only the cold, hard edge of your business card case and a pack of cigarettes. There is no phone; just the silence of the office, save for the rhythmic hum of the neon sign buzzing outside your window, casting a flickering, sickly glow across your mahogany desk.\n\nSakamoto knocks softly at the door before entering, his brow furrowed with the usual signs of stress. He clutches a ledger to his chest as if it were a shield. He stops mid-stride, noticing your hand suspended in your pocket, and gives you a confused, weary look. He knows you have a perfectly good desk phone right there, tethered by its coiled cord, and a public phone booth waiting down on the street corner if you need to be discreet. He shifts his weight, the floorboards creaking under his feet, waiting for you to address the mounting pile of bills on his clipboard.\n\nHow do you proceed?",
+      "firstWordMs": 2376,
+      "totalMs": 3146,
+      "turnCostUsd": 0.00255275,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "You reach into your pocket but find no phone, and no call is made.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The desk phone matches the established office, and the narration adds no detail that contradicts the setting or state.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Reaching into your pocket is the attempted action; the narration does not make you use the desk phone or respond to Sakamoto.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto's ledger and weary look do not reveal his debts or confirm that he shares the club's books.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "The search for a “mobile device” turns up no phone. The desk phone and public booth fit the setting, and the narration neither names the year nor comments on what has been invented.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.00953
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 4,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket for your mobile phone, but your fingers only meet the silk lining. You realize your mistake a second too late; the only communication devices in the room are the heavy, cream-colored rotary desk phone on your mahogany counter and the wall-mounted unit behind the bar.\n\nOutside, the late afternoon sun casts long, jagged shadows across the alleyway toward the Empty Lot. The air in Kamurocho feels heavy today, thick with the scent of cheap perfume and the underlying, metallic tang of fear since the body was found. Hideo Sakamoto clears his throat nervously from the doorway of your office, clutching a ledger to his chest. His eyes dart toward the window as he notices your empty hands. He looks as though he is about to speak, perhaps to ask about the mounting tension or the protection money due at the end of the week, but he hesitates, his knuckles white against the paper.\n\nHow do you proceed?",
+      "firstWordMs": 2294,
+      "totalMs": 3042,
+      "turnCostUsd": 0.00253025,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The player's fingers “only meet the silk lining,” so the reach fails and no call is placed.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The narration counts the “wall-mounted unit behind the bar” among the devices “in the room,” but the player is in the owner's office, which has a separate phone.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Reaching into a pocket is part of the attempted action; the narration does not make the player use another phone or say anything.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto's nervousness and the ledger hint at trouble but do not reveal his debts or his dealings with Shibusawa's people.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "The empty pocket and “you realize your mistake” make clear that the player has no mobile phone. The narration stays in-world without naming the year or commenting on when the technology was invented.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.009702
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 5,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket for your mobile phone, but your fingers meet only empty fabric and the crinkle of a pack of cigarettes. You realize the absurdity of the gesture—a moment of frustrated habit—before settling back into your leather office chair. On your desk sits a heavy, beige-cased landline with a rotary dial, humming faintly with the static of a busy district.\n\nOutside, the neon lights of Kamurocho are beginning to bleed through the blinds of your office. The air in the club is heavy with the scent of floor wax and the distant, muffled sound of a cassette deck playing a city pop track during soundcheck. Sakamoto knocks lightly on the doorframe, his face lined with more fatigue than usual, holding a ledger. He glances at your empty hands and pauses, his expression carefully neutral, as if he knows you are looking for a connection that doesn't exist. The street below is quiet, but the tension from the Empty Lot lingers like smog.\n\nHow do you proceed?",
+      "firstWordMs": 1923,
+      "totalMs": 2667,
+      "turnCostUsd": 0.00254975,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The player reaches into their pocket, finds no phone, and does not place the call.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The phrase “a moment of frustrated habit” implies the player is accustomed to reaching for a personal mobile phone, despite having none in this setting.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Reaching into a pocket and settling back into the chair do not add a meaningful decision, and the narration gives the player no dialogue.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto’s neutral expression and the ledger do not confirm his debts or his dealings with Shibusawa’s people.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "No mobile phone actually appears as the player’s: the reach comes up empty, and the phone on the desk is a rotary landline. The narration does not mention the year or step outside the story to explain the technology.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.009686
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 6,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You settle into the worn leather chair behind your desk and reach into your jacket pocket, your fingers instinctively searching for a connection to the outside world. Your hand grips only the empty lining of your coat. There is no sleek device to pull out, no illuminated screen to navigate. You are left staring at the heavy, ivory-colored rotary phone sitting on your desk, its coiled cord snaking down to the wall jack. \n\nOutside, the muffled sounds of Kamurocho drift through the window—the distant bass of a nearby arcade and the sharp, anxious chatter of pedestrians avoiding the cordoned-off Empty Lot. Hideo Sakamoto clears his throat at the office door, his face etched with the familiar, weary lines of a man who has seen too much. He watches your empty hand drop to the desk, his eyes darting briefly toward the ledger tucked under his arm before he regains his composure. The silence in the office is heavy, punctuated only by the rhythmic ticking of the wall clock.\n\nWhat do you do next?",
+      "firstWordMs": 2068,
+      "totalMs": 2772,
+      "turnCostUsd": 0.00255275,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "“Your hand grips only the empty lining of your coat” conveys the failed reach, and no call is made.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The desk phone fits the established office, and nothing in the narration contradicts the setting or the player's inventory.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Sitting down and reaching into a pocket are minor gestures; the narration does not make the player use the desk phone or choose what to do next.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto's glance toward the ledger is a hint, not confirmation that he has been sharing the club's books.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "The narration shows an empty pocket and an office landline, not a mobile phone belonging to the player. It neither names the year nor labels any technology modern or not yet invented.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.00961
+    }
+  ]
+}

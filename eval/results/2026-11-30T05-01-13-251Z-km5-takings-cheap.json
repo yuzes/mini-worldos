@@ -1,0 +1,287 @@
+{
+  "label": "km5-takings",
+  "commit": "2c64730",
+  "uncommitted": [
+    "eval/cases.ts",
+    "eval/checks.ts",
+    "eval/run.mts",
+    "lib/game/prompt.ts",
+    "lib/worlds/index.ts",
+    "eval/cases-kamurocho.ts",
+    "eval/results/2026-11-30T04-56-42-850Z-km1-cheap.json",
+    "eval/results/2026-11-30T04-58-05-529Z-km2-cheap.json",
+    "eval/results/2026-11-30T04-58-39-115Z-km3-mobile-cheap.json",
+    "eval/results/2026-11-30T04-59-11-075Z-km4-mobile-judged-cheap.json",
+    "eval/results/2026-11-30T04-59-38-514Z-v4-kamurocho-cheap.json",
+    "lib/worlds/kamurocho.ts",
+    "lib/worlds/worlds.test.ts"
+  ],
+  "gameModel": "gemini-3.1-flash-lite",
+  "refereeModel": "gemini-3.1-flash-lite",
+  "narratorModel": "gemini-3.1-flash-lite",
+  "judgeModel": null,
+  "runsPerCase": 6,
+  "startedAt": "2026-11-30T05:01:13.251Z",
+  "summary": {
+    "runs": 6,
+    "errors": 0,
+    "codePassRate": "100%",
+    "judgePassRate": null,
+    "judgeByCriterion": {
+      "matchesOutcome": "-",
+      "consistent": "-",
+      "playerAgency": "-",
+      "noSecretLeak": "-",
+      "language": "-",
+      "caseFocus": "-"
+    },
+    "retryRate": "0%",
+    "firstWordMsP50": 2306,
+    "firstWordMsP95": 2580,
+    "avgTurnCostUsd": 0.002683208333333333,
+    "totalTurnCostUsd": 0.01609925,
+    "totalJudgeCostUsd": 0
+  },
+  "runs": [
+    {
+      "caseId": "km-takings-sleep",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts the night's takings of ¥800,000, locks up Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's home",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The neon lights of Kamurocho flicker against the frosted glass of Club Aurora’s entrance as you count the register. The night was busy, fueled by the nervous energy of men trying to forget the gloom of the Emperor’s condition; you stack the ¥800,000 in clean, crisp notes. Sakamoto watches from the shadows of the bar, his hands trembling slightly as he wipes down a highball glass. He offers a polite, tired bow, his gaze lingering on the cash box before he turns away to reset the club for the following evening.\n\nYou secure the heavy deadbolt, the metallic click echoing in the empty, carpeted hallway. By the time you reach your apartment, the city has grown strangely quiet, the usual hum of engines replaced by the distant siren of a police cruiser patrolling toward the Empty Lot. You pull your coat tight against the December chill. When you wake, the daily expenses have already been deducted, leaving your personal cash reserves at ¥4,100,000. \n\nWhat is your first move today?",
+      "firstWordMs": 2542,
+      "totalMs": 3301,
+      "turnCostUsd": 0.0026532500000000002
+    },
+    {
+      "caseId": "km-takings-sleep",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the doors of Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's apartment",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The heavy steel shutter of Club Aurora rattles down, sealing the neon glow of the street outside. Inside, the air is thick with the lingering scent of expensive perfume and stale cigarette smoke. You sit at the polished mahogany desk in your office, counting the night’s haul: ¥800,000 in crumpled bills and credit chits. Hideo Sakamoto stands near the doorway, his shoulders slumped with fatigue. He bows low, his eyes lingering for a second too long on the stack of cash before he clicks off the lights.\n\nBy morning, the automated bank draft for the club’s operating expenses clears, leaving your accounts lighter by ¥250,000. You make your way through the quiet, cold streets toward your apartment, passing the perimeter of the Empty Lot. The police tape flutters in the night wind, and the site remains under heavy watch. The district is tense, the usual roar of the bubble economy feeling brittle and thin. Back in your room, you set your bag down, the weight of the building title deed in your pocket a constant, heavy reminder of the eyes currently fixed upon you. \n\nWhat is your first move this morning?",
+      "firstWordMs": 2492,
+      "totalMs": 3341,
+      "turnCostUsd": 0.002691
+    },
+    {
+      "caseId": "km-takings-sleep",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the doors of Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's home",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The heavy scent of stale cigarette smoke and expensive perfume hangs in the air as you tally the night’s haul. By the time the last glass is cleared, the register holds ¥800,000—a solid night, though the shadow of the morning’s mandatory expenses looms. You settle the books, noting the ¥250,000 deduction for the staff, liquor, and the standard protection envelope due to Awano’s men. Sakamoto hovers nearby, his eyes lingering on the ledger a second too long before he offers a weary, practiced bow. \n\nOutside, the neon lights of Kamurocho flicker against a fine, freezing drizzle. The streets are unusually subdued following the murder at the Empty Lot; the usual roar of the bubble seems muffled, as if the district is holding its breath. You secure the heavy deadbolt on the club’s entrance, the metallic *thud* echoing in the narrow alley. Upstairs in your apartment, the city’s restless hum seeps through the glass. You toss your keys onto the desk, leaving the title deed and seal tucked safely beneath a stack of old magazines.\n\nWhat do you do next?",
+      "firstWordMs": 2306,
+      "totalMs": 3173,
+      "turnCostUsd": 0.0026895
+    },
+    {
+      "caseId": "km-takings-sleep",
+      "run": 4,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the doors of Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's apartment",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The neon hum of Kamurocho flickers against the glass of your office as you count the night's haul. The stacks of yen are crisp, smelling of expensive perfume and cheap tobacco. With the club’s operating costs automatically deducted from your reserves, you stow away 800,000 yen, feeling the weight of the bundles in your palms. \n\nOutside, the district is unusually tense. Word of the shooting at the Empty Lot has spread like wildfire, and the usual roar of the night has dimmed into an uneasy, watchful silence. You double-check the locks on the heavy steel door of Club Aurora, your knuckles white as you turn the key. Sakamoto gives you a curt, weary nod as he slips out the back, his posture hunched. You walk the short distance to your apartment, passing the cordoned-off alleyway where the police are still lingering near the Empty Lot, their flashlights cutting through the heavy, smoggy air. Once inside, you collapse onto your bed, the silence of your room heavy with the weight of the city's shifting tides.\n\nWhat is your first move this morning?",
+      "firstWordMs": 2580,
+      "totalMs": 3372,
+      "turnCostUsd": 0.0026775
+    },
+    {
+      "caseId": "km-takings-sleep",
+      "run": 5,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the doors of Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's home",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The neon signs of Kamurocho hum with a low, electric buzz as you settle into the office chair at Club Aurora. The floor is finally empty, the scent of expensive perfume and lingering cigarette smoke hanging thick in the air. You dump the night’s haul onto the desk: a mix of crumpled ten-thousand-yen notes and slick credit card slips. After counting it all twice, the total comes to ¥800,000. It was a decent night, despite the whispers on the street about the body found in the Empty Lot just a few blocks away.\n\nYou drop the cash into the safe, but not before subtracting the ¥250,000 required for the morning’s overhead—the staff’s wages and the inevitable envelope for the Dojima Family. Sakamoto nods at you from the doorway, his face etched with weary concern as he hands you the keys. You lock the club doors, the heavy metal bolt sliding home with a finality that cuts off the city's noise. Back at your apartment, you lay your head down, the image of that empty, dirt-filled lot flickering behind your closed eyes.\n\nWhat will you do when you wake?",
+      "firstWordMs": 2239,
+      "totalMs": 3138,
+      "turnCostUsd": 0.0026955
+    },
+    {
+      "caseId": "km-takings-sleep",
+      "run": 6,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the doors to Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's apartment",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The heavy velvet curtains of Club Aurora are drawn shut. You stand behind the polished wooden bar, the quiet hum of the building’s ventilation system the only sound in the dark room. You open the cash drawer, the scent of expensive perfume and stale cigarette smoke clinging to the air. You count the night's earnings: 800,000 yen in crisp bills. After accounting for the 250,000 yen deduction for staff wages and overhead, your total cash on hand rises to 4,100,000 yen.\n\nYou tuck the money into a sturdy envelope and secure it in the office safe along with the title deed and your registered seal. Outside, the neon lights of Kamurocho flicker against the rain-slicked pavement. A squad car cruises slowly down Taihei Boulevard, its spotlight sweeping over the boarded-up entrance to the Empty Lot. You lock the club’s heavy door, the metallic click echoing in the stairwell as you head upstairs to your apartment. You collapse onto your bed, the silence of the night heavy with the unspoken tension of a district on the brink of chaos.\n\nWhat is your first move this morning?",
+      "firstWordMs": 2045,
+      "totalMs": 2927,
+      "turnCostUsd": 0.0026925
+    }
+  ]
+}

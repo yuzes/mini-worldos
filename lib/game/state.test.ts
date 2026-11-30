@@ -223,7 +223,7 @@ describe("daily costs and knockouts", () => {
   it("takes the daily cost when a day passes, and says so", () => {
     const r = applyStateChange(club, change({ slept: true }), clubRules);
     expect(r.ok && r.state.meters.money).toBe(750_001);
-    expect(r.ok && r.notes[0]).toBe("Overnight, money fell by ¥250,000.");
+    expect(r.ok && r.notes[0]).toBe("Overnight, money fell by ¥250,000 to ¥750,001.");
   });
 
   it("takes nothing on a turn where no day passes", () => {
@@ -246,7 +246,10 @@ describe("daily costs and knockouts", () => {
     expect(r.state.meters.money).toBe(500_001); // lost 500,000 of 1,000,001
     expect(r.state.location).toBe("Kamurocho clinic");
     expect(r.state.ended).toBe(null); // the game goes on
-    expect(r.notes.at(-1)).toMatch(/knocked out/);
+    // Says what is left, so the narrator does not empty the player's pockets.
+    expect(r.notes.at(-1)).toBe(
+      "The player is knocked out and wakes up at Kamurocho clinic, having lost ¥500,000 of money (¥500,001 left).",
+    );
   });
 });
 

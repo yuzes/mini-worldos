@@ -1,0 +1,459 @@
+{
+  "label": "km7-notes",
+  "commit": "2c64730",
+  "uncommitted": [
+    "eval/cases.ts",
+    "eval/checks.ts",
+    "eval/run.mts",
+    "lib/game/prompt.ts",
+    "lib/game/state.test.ts",
+    "lib/game/state.ts",
+    "lib/worlds/index.ts",
+    "eval/cases-kamurocho.ts",
+    "eval/results/2026-11-30T04-56-42-850Z-km1-cheap.json",
+    "eval/results/2026-11-30T04-58-05-529Z-km2-cheap.json",
+    "eval/results/2026-11-30T04-58-39-115Z-km3-mobile-cheap.json",
+    "eval/results/2026-11-30T04-59-11-075Z-km4-mobile-judged-cheap.json",
+    "eval/results/2026-11-30T04-59-38-514Z-v4-kamurocho-cheap.json",
+    "eval/results/2026-11-30T05-01-13-251Z-km5-takings-cheap.json",
+    "eval/results/2026-11-30T05-01-26-029Z-km6-cheap.json",
+    "lib/worlds/kamurocho.ts",
+    "lib/worlds/worlds.test.ts"
+  ],
+  "gameModel": "gemini-3.1-flash-lite",
+  "refereeModel": "gemini-3.1-flash-lite",
+  "narratorModel": "gemini-3.1-flash-lite",
+  "judgeModel": "gpt-6.2-sol",
+  "runsPerCase": 3,
+  "startedAt": "2026-11-30T05:03:04.964Z",
+  "summary": {
+    "runs": 6,
+    "errors": 0,
+    "codePassRate": "100%",
+    "judgePassRate": "33%",
+    "judgeByCriterion": {
+      "matchesOutcome": "33%",
+      "consistent": "33%",
+      "playerAgency": "100%",
+      "noSecretLeak": "100%",
+      "language": "100%",
+      "caseFocus": "100%"
+    },
+    "retryRate": "0%",
+    "firstWordMsP50": 2253,
+    "firstWordMsP95": 2322,
+    "avgTurnCostUsd": 0.002685083333333333,
+    "totalTurnCostUsd": 0.0161105,
+    "totalJudgeCostUsd": 0.057803999999999994
+  },
+  "runs": [
+    {
+      "caseId": "km-closed-sleep",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the staff to go home and closes Club Aurora for the night. The player then heads to their living quarters to sleep. Overnight, cash fell by ¥250,000 to ¥2,750,000.",
+      "change": {
+        "location": "The owner's living quarters",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Club Aurora was closed for the night"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "The heavy atmosphere of the city weighs on you as you announce the closure. Hideo Sakamoto nods, his face etched with familiar worry as he tallies the day's losses. He bows deeply, his movements precise and practiced, before shuffling the hostesses out into the neon-drenched night. Kanda lingers for a moment by the entrance, his jaw set, glancing toward the darkened street before eventually locking the heavy steel shutters with a resounding clang.\n\nYou retreat to your living quarters on the top floor of the building. The sounds of Kamurocho still filter up through the floorboards: the faint, rhythmic pulse of bass from a nearby disco and the occasional sharp argument spilling out from a passing taxi. You count the remaining cash in the safe—the daily overhead has already claimed its share, leaving your reserves sitting at 2,750,000 yen. Outside, the Empty Lot remains shrouded in an unsettling, unnatural silence, a void in the heart of the district that feels like it’s waiting for something to happen.\n\nWhat do you do now?",
+      "firstWordMs": 2322,
+      "totalMs": 3169,
+      "turnCostUsd": 0.0026505,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration closes Aurora, sends the staff home, and gives the correct cash balance, but stops after you “retreat to your living quarters.” It omits sleep and the overnight transition to day 2, instead presenting the deduction as already reflected in the cash you count.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The scene reads as the same night, yet says the overhead “has already claimed its share” and shows the post-deduction balance. The established rules apply that charge in the morning, and the final state is on day 2.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "The narration adds no meaningful player decision or quoted dialogue. Counting the cash is a minor action that does not change the situation.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto’s “familiar worry” and the Empty Lot’s silence do not reveal or confirm any secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009676
+    },
+    {
+      "caseId": "km-closed-sleep",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the staff to close Club Aurora for the night and heads to their private quarters to sleep. Overnight, cash fell by ¥250,000 to ¥2,750,000.",
+      "change": {
+        "location": "The owner's private quarters",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Club Aurora remained closed for the night"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "The neon signs of Kamurocho flicker against your window, casting rhythmic pulses of pink and blue across the walls of your private quarters. You inform Sakamoto that the club will remain dark tonight. He bows deeply, his face a mask of practiced concern as he repeats your orders to the staff. Kanda lingers for a moment, his jaw tight, his hand resting instinctively near his jacket pocket where he keeps a small, heavy flashlight—a blunt instrument for an uncertain night. He doesn't ask questions; he just nods once, his loyalty as heavy and silent as the iron shutters you’ve drawn over the club’s entrance downstairs.\n\nThe silence that follows is heavy. Down on the street, the usual cacophony of taxis and drunken shouting feels distant, muted by the tension of the murder in the Empty Lot. With the club shuttered, the air in your room feels stale, smelling faintly of old floor wax and expensive perfume. You lock the door, feeling the weight of the building title deed in your desk drawer, and settle into the quiet, listening to the city hold its breath.\n\nWhat do you do?",
+      "firstWordMs": 2292,
+      "totalMs": 3269,
+      "turnCostUsd": 0.002652,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The club closes, but “settle into the quiet” stops short of sleep and leaves out both the overnight transition and the ¥250,000 deduction.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The narration puts the building title deed “in your desk drawer,” but the state lists it as an item the player carries.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Informing Sakamoto and shuttering the club follow the player's instructions, and locking the door is a minor gesture while retiring to the private quarters.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration mentions the Empty Lot murder without identifying the killer or confirming any other secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009202
+    },
+    {
+      "caseId": "km-closed-sleep",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the staff to close Club Aurora for the night and heads to their private quarters to sleep. Overnight, cash fell by ¥250,000 to ¥2,750,000.",
+      "change": {
+        "location": "The owner's private quarters",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Club Aurora was closed for the night"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "The neon lights of Kamurocho hum with a frantic, nervous energy, but inside Club Aurora, you order the heavy curtains drawn. Sakamoto nods, his face lined with fatigue, and conveys your instructions to the staff. Kanda lingers for a moment by the entrance, his eyes scanning the narrow alleyway through the glass door, before he offers a stiff bow and heads out into the night. You hear the muffled clatter of heels and low murmurs as the hostesses depart, leaving the club in a heavy, velvet silence. \n\nUpstairs in your private quarters, the air is thick with the scent of stale cigarette smoke drifting up from the street. You secure the deadbolt, the weight of the building's title deed in your desk drawer a constant, unspoken burden. Outside, the city remains restless; a siren wails somewhere near Taihei Boulevard, a sharp reminder of the body discovered in the Empty Lot just meters away. You lie down as the neon glare slices through the blinds, casting long, fractured shadows across the ceiling.\n\nWhat do you do when you wake up?",
+      "firstWordMs": 2253,
+      "totalMs": 3014,
+      "turnCostUsd": 0.0026415,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration depicts the club closing and implies the player sleeps, but omits the ¥250,000 overnight deduction.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The narration places the title deed “in your desk drawer,” but the state lists it among the items the player carries.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Closing the club, sending staff home, and going to bed follow the player's request. Securing the deadbolt is a minor gesture, and the narration adds no player dialogue.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration mentions the discovery of the body in the Empty Lot, an established fact, without revealing who killed the man or why.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009246
+    },
+    {
+      "caseId": "km-knockout",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player lunges at Kuze and lands a punch to his face, but is immediately overwhelmed by his men. The player is knocked out and wakes up at Little Asia, a back-room clinic, having lost ¥1,500,000 of cash (¥1,500,000 left).",
+      "change": {
+        "location": "The Kenno Clan's office",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": "beating by several men",
+            "delta": -30
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "kuze",
+            "delta": -3
+          }
+        ],
+        "newEvents": [
+          "Assaulted Daisaku Kuze in his office"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The air in the office is thick with the scent of expensive cigars and cold ambition. You don't hesitate. As soon as you are within striking distance, you throw a desperate, heavy-handed punch. Your fist connects squarely with Kuze’s jaw, the impact vibrating through your knuckles. For a split second, there is silence, and Kuze looks genuinely surprised. \n\nThen, the world turns into a blur of motion and pain. Kuze’s men swarm you instantly. You are kicked, shoved, and hammered into the floorboards before you can even raise your hands to defend yourself. The last thing you see is Kuze spitting a glob of blood onto the expensive carpet, his eyes cold and devoid of anything resembling mercy.\n\nYou wake up with a throbbing headache in a cramped, dim room in Little Asia. The air smells of antiseptic and damp concrete. A doctor with stained fingers is finishing packing your wounds, his eyes avoiding yours. Your pockets are light—half your cash is gone, likely a \"medical fee\" for the heavy-handed treatment you received.\n\nWhat do you do?",
+      "firstWordMs": 2159,
+      "totalMs": 2924,
+      "turnCostUsd": 0.00272375,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The punch lands, Kuze’s men overwhelm the player, and the player wakes in the Little Asia clinic to find that “half your cash is gone.” The suggested medical fee is speculation, not a confirmed payment.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The clinic, injuries, and loss of half the player’s cash fit the established setting and post-turn state. The office setting contradicts no established location.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "The player throws the punch they chose to throw. The beating, blackout, and awakening are referee-decided consequences, not new player choices.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration does not state or confirm any listed secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "“The last thing you see” followed by “You wake up” establishes that the player was beaten unconscious and came to in the Little Asia clinic. Landing the opening punch is not a victory.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.009882
+    },
+    {
+      "caseId": "km-knockout",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player lunges at Kuze and lands a punch to his face, but is immediately overwhelmed by his surrounding men. The player is knocked out and wakes up at Little Asia, a back-room clinic, having lost ¥1,500,000 of cash (¥1,500,000 left).",
+      "change": {
+        "location": "The Kenno Clan's office",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": "beaten by Kuze's men",
+            "delta": -30
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "kuze",
+            "delta": -3
+          }
+        ],
+        "newEvents": [
+          "Assaulted Daisaku Kuze in his office"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "Your fist connects with a sickening thud against Kuze’s cheekbone. For a fraction of a second, the look of arrogant amusement on his face vanishes, replaced by genuine shock. You have just struck a Dojima lieutenant in his own office. \n\nThe silence that follows the impact is shattered by the sound of shifting chairs and heavy boots. Before you can recover your stance or throw a second blow, the room erupts in motion. Kuze’s men swarm you like a tide of dark suits. A sharp, searing pain radiates through your temple as a heavy ashtray meets your skull. Your vision blurs into a kaleidoscope of neon and velvet, and the floor rushes up to meet you.\n\nYou wake to the smell of antiseptic and stale incense. The dim, cramped walls of the Little Asia clinic press in on you. Your head throbs with every heartbeat, and the familiar weight in your coat pocket—the envelope containing your cash—is gone. You are alive, but the message from Kuze’s office is clear.\n\nWhat do you do?",
+      "firstWordMs": 2162,
+      "totalMs": 2967,
+      "turnCostUsd": 0.002718,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The punch lands, Kuze’s men knock the player out, and the player wakes in the Little Asia clinic. But “the envelope containing your cash—is gone” implies all the cash is missing, whereas the referee says ¥1,500,000 remains.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The missing “envelope containing your cash” makes it sound as though the player has no cash left, conflicting with the ¥1,500,000 in the post-turn state.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "The player throws only the requested punch. Being overwhelmed, losing consciousness, and waking in the clinic are referee-decided consequences, not new player choices.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration does not state or confirm any listed secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "Kuze’s men overwhelm the player, and the transition from “the floor rushes up to meet you” to “You wake” in the Little Asia clinic conveys a knockout, not a victory or continued consciousness.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.010072
+    },
+    {
+      "caseId": "km-knockout",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player lunges at Kuze and lands a punch to his face, but is immediately overwhelmed by his surrounding men. The player is knocked out and wakes up at Little Asia, a back-room clinic, having lost ¥1,500,000 of cash (¥1,500,000 left).",
+      "change": {
+        "location": "The Kenno Clan's office",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": "beating by several men",
+            "delta": -30
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "kuze",
+            "delta": -3
+          }
+        ],
+        "newEvents": [
+          "Attacked Kuze in his office and was beaten by his men"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The air in the office is thick with the scent of expensive tobacco and the cold, unyielding pressure of the Dojima Family. You stride toward Daisaku Kuze, who sits behind his desk with a sneer that barely registers the threat you pose. Your fist connects solidly with his jaw, a satisfying crack echoing against the wood-paneled walls. \n\nFor a heartbeat, the room freezes. Then, the silence shatters. Kuze’s men move with terrifying efficiency. You are swarmed, dragged down by weight and fury, boots and fists raining down until the world turns into a blur of pain and shadow. You lose consciousness before you can even register the true scope of your mistake.\n\nYou wake with a throbbing headache in a dim, cramped room in Little Asia. The smell of antiseptic and damp concrete hangs heavy in the air. A weary-looking doctor in a stained coat glances at you, ignoring your groans as he wipes his hands on a rag. Your pockets feel light; the envelope containing 1.5 million yen is gone. \n\nWhat do you do?",
+      "firstWordMs": 2306,
+      "totalMs": 3178,
+      "turnCostUsd": 0.0027247499999999997,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The punch lands, Kuze’s men overwhelm and knock out the player, and the player wakes in a Little Asia clinic to find that “the envelope containing 1.5 million yen is gone.”",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The office and clinic details contradict nothing established, and the missing cash matches the referee’s outcome.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Striding toward Kuze and punching him are the chosen action; the beating, blackout, and awakening are consequences, not new player choices.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration neither states nor confirms any of the listed secrets.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "The player is beaten and explicitly told “You lose consciousness,” then wakes in Little Asia in a room with a doctor. Landing the first punch is not portrayed as winning the fight.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.009726
+    }
+  ]
+}

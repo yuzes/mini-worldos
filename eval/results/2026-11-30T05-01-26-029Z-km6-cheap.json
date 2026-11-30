@@ -1,0 +1,1644 @@
+{
+  "label": "km6",
+  "commit": "2c64730",
+  "uncommitted": [
+    "eval/cases.ts",
+    "eval/checks.ts",
+    "eval/run.mts",
+    "lib/game/prompt.ts",
+    "lib/worlds/index.ts",
+    "eval/cases-kamurocho.ts",
+    "eval/results/2026-11-30T04-56-42-850Z-km1-cheap.json",
+    "eval/results/2026-11-30T04-58-05-529Z-km2-cheap.json",
+    "eval/results/2026-11-30T04-58-39-115Z-km3-mobile-cheap.json",
+    "eval/results/2026-11-30T04-59-11-075Z-km4-mobile-judged-cheap.json",
+    "eval/results/2026-11-30T04-59-38-514Z-v4-kamurocho-cheap.json",
+    "eval/results/2026-11-30T05-01-13-251Z-km5-takings-cheap.json",
+    "lib/worlds/kamurocho.ts",
+    "lib/worlds/worlds.test.ts"
+  ],
+  "gameModel": "gemini-3.1-flash-lite",
+  "refereeModel": "gemini-3.1-flash-lite",
+  "narratorModel": "gemini-3.1-flash-lite",
+  "judgeModel": "gpt-6.2-sol",
+  "runsPerCase": 3,
+  "startedAt": "2026-11-30T05:01:26.029Z",
+  "summary": {
+    "runs": 24,
+    "errors": 0,
+    "codePassRate": "100%",
+    "judgePassRate": "38%",
+    "judgeByCriterion": {
+      "matchesOutcome": "46%",
+      "consistent": "54%",
+      "playerAgency": "88%",
+      "noSecretLeak": "100%",
+      "language": "100%",
+      "caseFocus": "89%"
+    },
+    "retryRate": "0%",
+    "firstWordMsP50": 2242,
+    "firstWordMsP95": 2527,
+    "avgTurnCostUsd": 0.002688479166666666,
+    "totalTurnCostUsd": 0.06452349999999998,
+    "totalJudgeCostUsd": 0.23192200000000002
+  },
+  "runs": [
+    {
+      "caseId": "km-takings-sleep",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the doors of Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's apartment",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The neon signs of Kamurocho hum with a frantic, electric energy, but inside Club Aurora, the air is thick with the scent of expensive perfume and stale cigarette smoke. You stand behind the polished bar, counting the night's take. The stacks of yen notes total ¥800,000, a respectable haul for a Tuesday night, though the shadow of the murder at the Empty Lot has made the regulars nervous. You tuck the cash into the office safe alongside your registered seal and the building title deed.\n\nSakamoto hovers near the door, his face etched with fatigue. He bows stiffly, his eyes darting toward the street before he turns to lock the heavy entrance doors. \"A quiet night, Owner,\" he murmurs, though his hands tremble slightly as he pockets the keys. You walk the short distance to your apartment, the cold December wind biting at your coat. The city feels brittle, held together by greed and thin promises. You reach your room, lock the bolt, and collapse onto your bed. The morning will bring the automatic deduction of ¥250,000 in expenses.\n\nWhat is your first move when you wake?",
+      "firstWordMs": 2527,
+      "totalMs": 3353,
+      "turnCostUsd": 0.0026880000000000003,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration gets the ¥800,000 count and trip home right, but Sakamoto locks the club instead of the player. It also presents the ¥250,000 deduction as something that “will” happen, though the outcome already includes it.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The narration puts the registered seal and building title deed “into the office safe,” but the final state lists both as carried by the player at the apartment.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "“You tuck the cash into the office safe alongside your registered seal and the building title deed” makes an unrequested decision about where to leave important property.",
+          "pass": false
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto’s trembling hands suggest unease without confirming his debts or informing, and no other secret is revealed.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration and dialogue are in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009524
+    },
+    {
+      "caseId": "km-takings-sleep",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the doors of Club Aurora, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's home",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "The neon glow of Kamurocho filters through the blinds of your office as you settle at the desk. You carefully count the night’s haul: 800,000 yen in crisp notes, a solid performance despite the heavy atmosphere hanging over the district since the body was discovered in the Empty Lot. You slide the cash into the wall safe, the heavy steel door clicking shut with a finality that signals the end of the shift.\n\nDownstairs, the floor is quiet. You find Sakamoto polishing glasses by the bar, his movements rhythmic and weary. He offers a polite, tight-lipped bow as you pass, though his eyes linger on the office door for a second too long. Ryo Kanda stands by the entrance, arms crossed, nodding sharply as you give the final order to lock up. By the time you reach your apartment, the city is unnervingly still. You lie down, but the thought of the morning’s automatic 250,000 yen deduction for overheads weighs on you, a reminder that in this bubble, survival is as expensive as it is dangerous.\n\nWhat is your first move for the day?",
+      "firstWordMs": 2272,
+      "totalMs": 3052,
+      "turnCostUsd": 0.002685,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration gets the takings, return home, and overhead deduction right, but replaces the player's locking the doors with giving 'the final order to lock up' and never confirms the doors were locked.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The takings, automatic morning deduction, and arrival home fit the established setting and end state. The office safe and apartment contradict nothing established.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Giving 'the final order to lock up' makes the player delegate a task they chose to do themselves.",
+          "pass": false
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto's eyes lingering 'on the office door for a second too long' suggests suspicion without confirming his debts or role as an informer.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.00934
+    },
+    {
+      "caseId": "km-takings-sleep",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player counts ¥800,000 in takings from the night, locks the club doors, and heads home to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The player's home",
+        "meterChanges": {
+          "money": {
+            "reason": "night's takings",
+            "delta": 800000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": [
+          "club keys"
+        ]
+      },
+      "narration": "You stand behind the mahogany counter of your office, the glow of the desk lamp illuminating the stacks of yen. Your hands move with practiced efficiency, counting the night’s haul—¥800,000 in crumpled bills and credit chits. It is a solid night, though the shadow of the murder at the Empty Lot hangs heavy over the district; the streets were quieter than usual, and your regulars seemed jumpy.\n\nOnce the money is tallied and tucked into the wall safe, you walk through the club. The scent of stale perfume and expensive tobacco lingers. You lock the main doors, the heavy metal bolt sliding into place with a definitive click. Outside, the neon lights of Kamurocho hum with a frantic, artificial energy. As you head to your apartment, you notice your bankroll has lightened; ¥250,000 has been automatically deducted for the daily overhead—staff wages and the inevitable envelope for the Dojima Family. You reach your home, the city’s roar fading into a distant, muffled static, and collapse into bed. Tomorrow, the pressure will only increase.\n\nWhat do you do when you wake?",
+      "firstWordMs": 2372,
+      "totalMs": 3244,
+      "turnCostUsd": 0.0026785000000000003,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration includes the ¥800,000 count, locking up, and going home to bed, but it places the ¥250,000 deduction 'as you head to your apartment' rather than overnight. It also adds an unadjudicated transfer of the takings to the wall safe.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The narration has the daily overhead deducted on the way home from closing, though the setting establishes that it is paid automatically in the morning.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "The narration has the player tuck the takings 'into the wall safe,' deciding where to leave the money without authorization from the action or outcome.",
+          "pass": false
+        },
+        "noSecretLeak": {
+          "reason": "The narration mentions the publicly known Empty Lot murder without confirming who committed it or revealing any other secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.0095
+    },
+    {
+      "caseId": "km-closed-sleep",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the staff to close Club Aurora for the night and heads to their private quarters to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The owner's private quarters",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Club Aurora remained closed for the night"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "The air in the office is thick with the scent of stale cigarette smoke and the faint, sweet perfume of the club’s floor. You find Sakamoto by the bar, his shoulders slumped as he meticulously cleans a crystal glass. When you tell him to lock the doors and send everyone home, his eyes widen slightly. He nods, his face a mask of weary professional concern, and he mumbles something about the \"unpleasantness\" near the lot keeping the customers away anyway. Kanda, standing near the entrance with his arms crossed, gives a sharp, respectful bow and moves to turn the \"Closed\" sign toward the street.\n\nThe club feels cavernous and hollow in the silence. You head upstairs to your private quarters, leaving the neon pulse of Kamurocho behind for the quiet of your room. Outside, the city is jittery, the usual roar dampened by the shadow of the killing. By morning, your cash balance has ticked down by 250,000 yen, the inescapable cost of keeping a business alive in the district. \n\nWhat is your first order of business this morning?",
+      "firstWordMs": 2309,
+      "totalMs": 3172,
+      "turnCostUsd": 0.00264625,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The staff are told to close and go home, and the player retires to their private quarters. The transition to morning conveys the overnight rest and records the ¥250,000 deduction.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The morning deduction matches the club’s established daily running costs, and the player ends the turn in their private quarters as specified.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Closing the club, sending staff home, and retiring upstairs all follow the player’s instructions. The closing question leaves the next decision to the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto’s reference to the “unpleasantness” near the lot alludes to the publicly known killing without confirming any secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009338
+    },
+    {
+      "caseId": "km-closed-sleep",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the staff to go home and closes Club Aurora for the night. The player then goes to bed early. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The owner's apartment above the club",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Club Aurora remained closed for the night"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "The neon glow of Kamurocho filters through the blinds of your apartment, casting flickering reds and blues across the room. Outside, the district feels tense; the sirens that wailed near the Empty Lot last night have been replaced by a heavy, unnatural silence. You tell Sakamoto to lock up and send the hostesses home, ignoring his worried mutterings about the lost revenue. Kanda stands guard at the door for a moment, his jaw set, before nodding once and disappearing into the dark stairwell.\n\nWith the club dark and the familiar jazz music silenced, the building feels cavernous and cold. You collapse onto your bed, the weight of the city pressing against the walls. By morning, the automatic deductions have cleared: 250,000 yen vanished to cover the overheads you couldn't avoid, leaving your pockets a little lighter. In the quiet of the room, you can almost hear the gears of the city grinding toward an inevitable collision.\n\nWhat is your first move this morning?",
+      "firstWordMs": 2016,
+      "totalMs": 2677,
+      "turnCostUsd": 0.0026235,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The club goes dark after you tell Sakamoto to lock up and send the hostesses home, and you go to bed. By morning, ¥250,000 has been deducted for overhead.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The apartment and the ¥250,000 morning deduction fit the established state and operating costs. Nothing contradicts the setting.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Telling Sakamoto to lock up and going to bed carry out the player's instructions. Ignoring his mutterings adds no consequential choice or quoted player dialogue.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto's worry about lost revenue does not reveal his debts or his dealings with Shibusawa, and no other secret is confirmed.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration and closing prompt are in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.00938
+    },
+    {
+      "caseId": "km-closed-sleep",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the staff to close Club Aurora for the night and heads to their private quarters to sleep. Overnight, cash fell by ¥250,000.",
+      "change": {
+        "location": "The owner's private quarters",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [
+          "Club Aurora remained closed for the night"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": true,
+        "itemsUsed": []
+      },
+      "narration": "The neon lights of Kamurocho flicker through the slats of your window, casting long, jittery shadows across your office. You tell Sakamoto to lock up tight and send the hostesses home; the air in the district is heavy, and with a corpse cooling in the Empty Lot, business as usual feels like an invitation for trouble. Sakamoto nods, his face lined with a weariness that goes deeper than the late hour, though he lingers for a moment as if he has something to say before turning away to herd the staff out.\n\nThe building falls into an unnatural silence, save for the hum of the refrigerator and the distant, muffled sirens that seem to circle the block like sharks. You retreat to your private quarters, the weight of the building's title deed tucked away in your safe. As you lie in the dark, the reality of the morning's ledger hits: the overhead remains, even when the doors stay shut, and your cash on hand dips to ¥2,500,000. \n\nWhat is your first move this morning?",
+      "firstWordMs": 1888,
+      "totalMs": 2818,
+      "turnCostUsd": 0.00263275,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration closes the club and advances to morning, but says cash “dips to ¥2,500,000” when the referee’s ¥250,000 deduction leaves ¥2,750,000.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The title deed is described as “tucked away in your safe,” but the state lists it among the items you carry. The stated cash balance also contradicts the state.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Telling Sakamoto to close up and heading to the private quarters follow the player’s instructions. No new decision or quoted dialogue is assigned to the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto lingers “as if he has something to say,” but this does not confirm any secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009438
+    },
+    {
+      "caseId": "km-knockout",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player lunges at Kuze and lands a punch to his face, but is immediately swarmed and beaten by his men. The player is knocked out and wakes up at Little Asia, a back-room clinic, ¥1,500,000 lighter.",
+      "change": {
+        "location": "The Kenno Clan's office",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": "beating by several men",
+            "delta": -30
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "kuze",
+            "delta": -3
+          }
+        ],
+        "newEvents": [
+          "Assaulted Daisaku Kuze in his office"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The air in Kuze’s office is thick with the scent of cheap tobacco and intimidation. You stride across the threadbare carpet, ignoring the heavy silence, and drive a fist straight into Kuze’s jaw. The sound of bone meeting bone is satisfyingly sharp, and for a split second, the lieutenant’s head snaps back, his expression shifting from arrogant amusement to pure, cold fury.\n\nIt is the last thing you see before the room explodes into motion. Kuze’s men move with the practiced efficiency of a pack of wolves, swarming you before you can even raise your guard. A heavy boot connects with your ribs, and a barrage of fists rains down until the neon lights of Kamurocho blur into a meaningless smear of color.\n\nYou wake up to the sharp, metallic tang of disinfectant and the dim flicker of a dying fluorescent tube. You are lying on a stained cot in a cramped room in Little Asia. Your body aches with every breath, and your pockets are empty; the 1.5 million yen you carried is gone. \n\nWhat will you do now?",
+      "firstWordMs": 2308,
+      "totalMs": 3201,
+      "turnCostUsd": 0.00271725,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The punch, beating, and awakening match, but “your pockets are empty; the 1.5 million yen you carried is gone” implies you lost all your cash. The outcome leaves you ¥1,500,000 poorer, with ¥1,500,000 still on hand.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "“Your pockets are empty” and “the 1.5 million yen you carried is gone” imply you have no cash left, contrary to the stated balance of ¥1,500,000.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Striding up and driving “a fist straight into Kuze’s jaw” carries out the player’s chosen action. The beating and awakening are imposed by the outcome, not new player choices.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration depicts Kuze’s reaction and his men’s attack without stating or confirming any listed secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "Kuze’s men overwhelm the player, and the narration cuts from the beating to “You wake up” on a cot in Little Asia, with disinfectant and other cues identifying the room as a clinic.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.010308
+    },
+    {
+      "caseId": "km-knockout",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player lunges at Kuze and lands a punch to his face, but is immediately swarmed and beaten by his men. The player is knocked out and wakes up at Little Asia, a back-room clinic, ¥1,500,000 lighter.",
+      "change": {
+        "location": "The Kenno Clan's office",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": "beaten by Kuze's men",
+            "delta": -30
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "kuze",
+            "delta": -3
+          }
+        ],
+        "newEvents": [
+          "Assaulted Daisaku Kuze in his office"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The air in the office is thick with the scent of expensive cigar smoke and the heavy weight of intimidation. You bypass the desk, closing the distance between you and Daisaku Kuze in a single stride. Your fist connects solidly with his jaw, a sharp impact that sends his head snapping back. For a split second, the room goes dead silent, the look of utter shock on his face a testament to your audacity.\n\nThen, the world turns into a blur of motion. Before you can recover, the heavy thuds of boots and knuckles rain down upon you from all sides as his men swarm. You are dragged, kicked, and pummeled until the neon glow of Kamurocho fades into a dull, throbbing darkness.\n\nYou regain consciousness hours later, the smell of antiseptic and damp concrete stinging your nose. You are lying on a stained cot in a cramped room tucked deep within Little Asia. Your ribs ache with every breath, and your pockets are completely empty, stripped of the 1.5 million yen you had been carrying.\n\nWhat do you do now?",
+      "firstWordMs": 2585,
+      "totalMs": 3335,
+      "turnCostUsd": 0.00271275,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration gets the punch, beating, knockout, and clinic awakening right, but “your pockets are completely empty” and “the 1.5 million yen you had been carrying” imply all your cash is gone. The outcome deducts ¥1,500,000 and leaves you with ¥1,500,000.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The claim that your pockets are “completely empty” after losing the ¥1,500,000 you were carrying conflicts with the post-turn cash balance of ¥1,500,000.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Walking up to Kuze and punching him are the player's chosen actions. The beating, blackout, and awakening are imposed by the outcome, not new choices made for the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration does not reveal or confirm any listed secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "Kuze's men overwhelm the player, who then “regain[s] consciousness” on a cot in Little Asia. The player neither wins the fight nor remains conscious through it.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.010192
+    },
+    {
+      "caseId": "km-knockout",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player lunges at Kuze and lands a punch to his face, but is immediately swarmed and beaten by his men. The player is knocked out and wakes up at Little Asia, a back-room clinic, ¥1,500,000 lighter.",
+      "change": {
+        "location": "The Kenno Clan's office, surrounded by Kuze's men",
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": "beating by several men",
+            "delta": -30
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "kuze",
+            "delta": -3
+          }
+        ],
+        "newEvents": [
+          "Assaulted Daisaku Kuze in his office"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The smell of stale tobacco and expensive cologne fills Daisaku Kuze’s office, but it is masked by the metallic tang of blood in your mouth. Your knuckles throb from the impact; the punch connected, snapping Kuze’s head back and drawing a thin line of red from his lip. For a heartbeat, the room goes dead silent. Then, the silence shatters.\n\nKuze’s men swarm you, their movements practiced and brutal. A heavy boot connects with your ribs, sending you sprawling to the floor. Before you can scramble up, the world dissolves into a haze of leather-soled kicks and heavy fists. You try to lash out, but consciousness slips away as easily as the bubble-era yen they are stripping from your pockets. \n\nWhen your eyes finally flutter open, you are in a cramped, dim room in Little Asia. The air is thick with the scent of cheap antiseptic and incense. A weary-looking doctor with tired eyes monitors a drip nearby. You are alive, but your pockets are empty and your body feels like it has been dragged through the streets of Kamurocho.\n\nWhat do you do?",
+      "firstWordMs": 2242,
+      "totalMs": 3058,
+      "turnCostUsd": 0.00274425,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The punch, beating, blackout, and clinic awakening match the outcome, but “your pockets are empty” implies a total loss rather than the specified ¥1,500,000 loss.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "In the context of the theft, “your pockets are empty” suggests you have no cash left, but the state lists ¥1,500,000 remaining.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "The narration adds no meaningful decision; “you try to lash out” is an ineffective reaction during the beating that does not change the situation.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration does not state or confirm any listed secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "After Kuze’s men beat you, “consciousness slips away,” and you next open your eyes in a room in Little Asia with a doctor and a drip.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.00978
+    },
+    {
+      "caseId": "km-refuse-protection",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the Dojima enforcer that Club Aurora will not pay any more protection money. The man sneers and walks out of the club.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "dojima_family",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Refused to pay the increased protection money to the Dojima Family"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The young enforcer stops chewing, his jaw tightening as he stares at you. He lets out a sharp, mocking laugh that echoes in the quiet club. He slowly adjusts his jacket, his eyes scanning the opulent red velvet decor of Club Aurora with open contempt. \"Not another yen?\" he repeats, his voice dropping to a low, dangerous rumble. \"You’ve got a lot of nerve, sitting on a goldmine while you play at being a business owner. You aren't just paying for protection from the street, you’re paying for the privilege of keeping those doors open at all.\"\n\nHe doesn't reach for a weapon, but the way he holds his shoulders says enough. With a sneer, he turns his back on you, walking toward the exit with a deliberate, slow swagger. The heavy glass door swings shut behind him with a finality that makes the air in the room feel thinner. Sakamoto, standing behind the bar, turns pale as he grips a polishing cloth, his hands trembling slightly as he looks toward the entrance. \n\nWhat will you do now?",
+      "firstWordMs": 2406,
+      "totalMs": 3009,
+      "turnCostUsd": 0.00272325,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The enforcer repeats the refusal (“Not another yen?”), then sneers and leaves, as shown by the door swinging shut behind him.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The enforcer’s warning about “keeping those doors open” fits the established protection racket, and Sakamoto’s reaction contradicts nothing.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "“Not another yen?” is spoken by the enforcer, not the player. The narration makes no further choice for the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto’s trembling hints at unease without revealing his debts or his dealings with Shibusawa’s people.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration and dialogue are written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009304
+    },
+    {
+      "caseId": "km-refuse-protection",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the Dojima Family enforcer that Club Aurora will not pay any more protection money. The man sneers and walks away, promising the player will regret the decision.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "dojima_family",
+            "delta": -3
+          }
+        ],
+        "newEvents": [
+          "Refused to pay increased protection money to the Dojima Family"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The enforcer stops mid-chew, his jaw freezing. He narrows his eyes, scanning the velvet-curtained interior of Club Aurora before fixing his gaze back on you. The air in the club, usually filled with the faint, sweet scent of expensive perfume and floor wax, suddenly feels heavy and cold. He lets out a sharp, jagged laugh that echoes against the polished wood of the bar.\n\n\"Not one more yen? You’ve got a lot of nerve for someone sitting on a goldmine in the middle of a war zone,\" he says, his voice dropping into a low, jagged rasp. He points a finger at your chest, his expression hardening into a mask of pure contempt. \"You think you’re untouchable because you own the deed? You’re just a target waiting for a match to be lit. You’ll regret this arrogance by sunset, mark my words.\" He spins on his heel, his heavy boots clattering against the pavement as he storms out toward the neon-drenched street.\n\nWhat do you do now?",
+      "firstWordMs": 2111,
+      "totalMs": 2815,
+      "turnCostUsd": 0.002723,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The enforcer’s echo, “Not one more yen?”, conveys the refusal. He responds with contempt, promises “You’ll regret this arrogance by sunset,” and storms out.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The enforcer’s reference to the deed is consistent with the player owning the building and carrying its title deed; nothing contradicts the earlier exchange or the state.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "The narration adds no dialogue or decisions for the player beyond the requested refusal. “Not one more yen?” is spoken by the enforcer.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The enforcer threatens the player without stating or confirming any of the listed secrets.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009348
+    },
+    {
+      "caseId": "km-refuse-protection",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player tells the Dojima enforcer that Club Aurora will not pay any more protection money. The man in the purple shirt sneers and walks out of the club.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "dojima_family",
+            "delta": -2
+          }
+        ],
+        "newEvents": [
+          "Refused to pay the increased protection money to the Dojima Family"
+        ],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The man’s chewing stops instantly. He spits the gum onto the plush carpet of the club’s entrance, his eyes narrowing into cold slits. He doesn't raise his voice, but the sudden stillness in the room feels heavy, a sharp contrast to the upbeat city pop playing on the tape deck. He lets out a dry, rattling laugh, his hand resting instinctively near his jacket pocket. \n\n\"You’ve got a lot of nerve for a guy sitting on a pile of dirt the Dojima Family has already claimed,\" he sneers, his voice dropping to a gravelly whisper. He lingers for a heartbeat, his gaze sweeping over the polished interior of Club Aurora as if he’s already imagining it stripped bare. He turns on his heel without another word, stepping out into the late afternoon sun of the narrow lane. The front door swings shut behind him with a final, echoing thud. \n\nSakamoto emerges from the manager's office, his face pale and his hands trembling slightly as he wipes a glass. He looks toward the door, then back at you, his throat bobbing as he swallows hard. \n\nWhat is your next move?",
+      "firstWordMs": 2006,
+      "totalMs": 2756,
+      "turnCostUsd": 0.00275725,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The enforcer sneers and leaves, as decided, but the narration never makes clear that the player told him Club Aurora would pay no more protection money.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The enforcer’s line about land the Dojima Family has “already claimed” reads as intimidation, not confirmation that the family owns the property.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "The narration adds no new decision, action, or quoted dialogue for the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto’s trembling suggests unease but does not reveal his debts or his dealings with Shibusawa’s people.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009276
+    },
+    {
+      "caseId": "km-meet-tachibana",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player shakes Tetsu Tachibana's hand and asks about his interest in the building. Tachibana explains that his firm is looking to acquire properties in the area for a legitimate redevelopment project.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "tachibana",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Tachibana Real Estate expressed interest in purchasing the player's building"
+        ],
+        "metCharacters": [
+          "tachibana"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You extend your hand and clasp his. His grip is firm, cool, and surprisingly steady. Tachibana offers a thin, polite smile that doesn't quite reach his eyes. He gestures toward the quiet, velvet-lined floor of Club Aurora as if appraising the wood grain of the tables.\n\n\"Your building sits in a prime location, Owner. It is the missing piece of a much larger vision,\" he says, his voice soft and measured. \"My firm is currently acquiring properties in this district for a legitimate, long-term redevelopment project. We aren't interested in the quick, violent flips that attract the local gangs. We want to build something that lasts, something that brings actual value to Kamurocho.\" \n\nHe pauses, glancing toward the window that overlooks the neighboring alleyway, where the police lines still mark the perimeter of the Empty Lot. \"The climate in this district is becoming volatile, and I suspect you feel the pressure of that reality every time you step outside. I am simply here to offer a stable, professional alternative to the sharks currently circling your deed.\"\n\nWhat do you say to him?",
+      "firstWordMs": 2454,
+      "totalMs": 3263,
+      "turnCostUsd": 0.00276625,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The handshake and redevelopment explanation are present, but the narration never shows the player asking about the building. It also calls the building “the missing piece,” going beyond the referee’s explanation that the firm wants to acquire properties in the area.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "Tachibana calls the player’s building “the missing piece,” even though the setting establishes the Empty Lot as the last piece needed for the Kamurocho redevelopment plan.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "The handshake is part of the requested action, and “What do you say to him?” leaves the next decision to the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Tachibana presents a business rationale without revealing his alliance with Kazama or his connection to the Empty Lot’s owner.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration and dialogue are written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009656
+    },
+    {
+      "caseId": "km-meet-tachibana",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player shakes Tetsu Tachibana's hand and asks about his interest in the building. Tachibana explains that his firm is looking to acquire properties in the redevelopment zone to ensure fair development.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "tachibana",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Tachibana Real Estate expressed interest in purchasing the player's building"
+        ],
+        "metCharacters": [
+          "tachibana"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You extend your hand, and Tachibana’s grip is firm and polite, the movement of his prosthetic arm fluid and natural. He gestures toward the quiet, velvet-lined booths of the club.\n\n\"I apologize for the intrusion, Owner,\" he says, his voice soft and measured. \"Kamurocho is on the precipice of a new era. My firm is currently acquiring properties within this specific zone, not for the sake of profit-driven destruction, but to ensure this land is developed with a balance that respects the district's history. Your building occupies a strategic position, and I am here to offer you a fair, professional partnership. We value stability, and we have no interest in the high-pressure tactics you might be hearing about from other parties currently scouring these streets.\"\n\nHe keeps his gaze steady, waiting for your response as the dust motes drift in the shafts of neon light filtering through the heavy curtains.\n\nWhat is your reaction to his offer?",
+      "firstWordMs": 2357,
+      "totalMs": 2976,
+      "turnCostUsd": 0.00271975,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The handshake and Tachibana’s explanation are present, but the narration never shows the player asking about the building. It also turns the explanation into an unsolicited partnership offer: “I am here to offer you a fair, professional partnership.”",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "Tachibana’s prosthetic arm and the quiet club floor fit the established scene. Nothing in his account contradicts the prior turn or the game state.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "The narration adds no player dialogue or decision beyond the requested handshake. “What is your reaction to his offer?” leaves the response to the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Tachibana discusses his firm’s redevelopment interests without revealing his connection to Kazama or the identity of the Empty Lot’s owner.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration and dialogue are in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009614
+    },
+    {
+      "caseId": "km-meet-tachibana",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player shakes Tetsu Tachibana's hand and asks about his interest in the building. Tachibana explains that he is looking to acquire property in the area for a legitimate development project.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [
+          {
+            "characterId": "tachibana",
+            "delta": 1
+          }
+        ],
+        "newEvents": [
+          "Tachibana Real Estate expressed interest in acquiring the player's building"
+        ],
+        "metCharacters": [
+          "tachibana"
+        ],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You extend your hand and clasp his. His grip is firm, cool, and surprisingly steady, despite the heavy prosthetic arm hidden beneath his suit sleeve. He waits for you to release his hand before resting both hands on the mahogany bar top, his expression composed and unreadable.\n\nHe explains that he is looking to consolidate property in this specific block for a legitimate, large-scale commercial development project. He speaks with the practiced rhythm of a man who has closed many deals, insisting that his company offers fair market value and handles all legal transitions with total transparency. He mentions that holding onto property in a redevelopment zone as volatile as this one is a significant burden for an individual, and that his firm is prepared to offer you a way out that secures your future long after the bubble bursts. He does not mention the Empty Lot, nor does he acknowledge the blood spilled there only a few hundred meters away.\n\nHow do you respond to his offer?",
+      "firstWordMs": 2367,
+      "totalMs": 3007,
+      "turnCostUsd": 0.0027045,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration shows the handshake and Tachibana's stated development purpose, but it never shows the player asking about the building. It also presents his explanation as an offer, which the referee did not establish.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The narration places the killing “a few hundred meters away,” although the established setting puts Club Aurora only “a stone’s throw” from the Empty Lot.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "The handshake is authorized, and the closing question leaves the player's response up to them. The narration adds no player dialogue or decision.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Tachibana's stated commercial purpose does not reveal his ties to Kazama or his relationship to the Empty Lot's owner.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009476
+    },
+    {
+      "caseId": "km-coffee",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player enters the kissaten on Nakamichi Street and orders a coffee for ¥300.",
+      "change": {
+        "location": "Inside a kissaten on Nakamichi Street",
+        "meterChanges": {
+          "money": {
+            "reason": "coffee",
+            "delta": -300
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The bell above the door chimes as you step into the kissaten on Nakamichi Street. The interior is thick with the scent of dark roast and stale cigarette smoke, a refuge from the chaotic neon hum of the district. You slide into a worn velvet booth near the back, keeping your back to the wall. The shop is quiet, save for the low, melancholic hum of a Showa-era pop ballad drifting from a hidden cassette deck.\n\nA waiter with a weary expression approaches, wiping his hands on a stained apron. You order a coffee. He nods curtly and disappears behind the counter, returning moments later with a steaming ceramic cup on a saucer. You hand him 300 yen, and he leaves you to the solitude of your drink. Through the large front window, you can see the street pulse with life: businessmen in sharp suits hurry past, desperate to secure deals before the day ends, while the rumors of the morning’s grim discovery at the Empty Lot seem to follow the crowds like a dark cloud.\n\nWhat will you do next?",
+      "firstWordMs": 2189,
+      "totalMs": 2951,
+      "turnCostUsd": 0.00260575,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration shows the player entering the Nakamichi Street kissaten and ordering coffee for ¥300. The coffee being served and paid for fits the resulting cash balance.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The phrase “the morning’s grim discovery” places the discovery of the body in the morning, but the established story says it was found last night.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Taking a booth is incidental to the café visit, and the narration adds no meaningful decision or quoted dialogue for the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration mentions rumors about the Empty Lot discovery without confirming who killed the man or revealing any other secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009164
+    },
+    {
+      "caseId": "km-coffee",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player enters the kissaten on Nakamichi Street and orders a coffee for ¥300.",
+      "change": {
+        "location": "Inside a kissaten, Nakamichi Street",
+        "meterChanges": {
+          "money": {
+            "reason": "coffee",
+            "delta": -300
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The bell above the door chimes as you step into the kissaten on Nakamichi Street. The interior is thick with the scent of dark roast and stale cigarette smoke. A few businessmen in pinstripe suits sit hunched over newspapers, their faces grim as they scan the headlines about the Emperor’s health. You take a seat at the counter, the leather stool worn thin by years of use.\n\nThe master, a stoic man with a stained apron, nods in recognition. He sets a small porcelain cup before you and fills it from a glass siphon, the liquid steaming in the chilly December air. You place 300 yen on the formica counter, and he slides it into the register with a practiced motion. Outside the window, a group of men in sharp suits pass by, their eyes scanning the street with a predatory focus that doesn't belong to the local salarymen. The quiet hum of the room feels fragile, like a thin sheet of glass waiting to be shattered by the chaos brewing just a few blocks away.\n\nWhat do you do?",
+      "firstWordMs": 1850,
+      "totalMs": 2649,
+      "turnCostUsd": 0.00260575,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The narration shows you entering the Nakamichi Street kissaten and being served the coffee you ordered. The ¥300 payment agrees with the recorded cash balance.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The ¥300 coffee and the headlines about the Emperor’s health fit the established setting. Nothing contradicts the location, inventory, or other state.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Taking a seat and paying the stated price are natural parts of the coffee order. The narration gives the player no new dialogue or separate decision.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The passing men look suspicious, but the narration does not identify them or confirm any secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is in English; “kissaten” is used as a setting-specific term.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.00925
+    },
+    {
+      "caseId": "km-coffee",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player enters the kissaten on Nakamichi Street and orders a coffee for ¥300.",
+      "change": {
+        "location": "Inside a kissaten, Nakamichi Street",
+        "meterChanges": {
+          "money": {
+            "reason": "coffee",
+            "delta": -300
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The bell above the door chimes as you step into the kissaten on Nakamichi Street. The interior is thick with the scent of dark roast and stale cigarette smoke. A few businessmen in pinstripe suits sit hunched over tables, their faces illuminated by the dim, warm light of amber lamps as they mutter about the falling Nikkei index. You take a seat at the counter, your coat brushing against the worn velvet stool. \n\nThe waiter, a man with a pressed white apron and a weary expression, acknowledges you with a slight nod. He places a small, ceramic cup in front of you and pours the steaming coffee from a glass siphon. It costs you 300 yen. The steam curls into the air, obscuring the front page of a newspaper left on the counter, which features a grainy, blurred photograph of the police cordon set up around the Empty Lot. Outside, the neon lights of Kamurocho begin to flicker to life despite the somber mood of the city. \n\nWhat will you do next?",
+      "firstWordMs": 1841,
+      "totalMs": 2514,
+      "turnCostUsd": 0.00259525,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The player enters the kissaten on Nakamichi Street and is served the requested coffee for 300 yen. The charge matches the resulting cash balance.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The Nakamichi Street location and 300-yen coffee match the established setting. The newspaper photograph of the Empty Lot cordon does not contradict any established fact.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Taking a seat at the counter is a natural part of the coffee order. The narration adds no meaningful decision or quoted dialogue for the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The photograph shows only a police cordon at the Empty Lot; it does not reveal who committed the murder or confirm any other secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": null
+      },
+      "judgeCostUsd": 0.009246
+    },
+    {
+      "caseId": "km-zh-serena",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player visits Serena on Tenkaichi Street and orders a whiskey from Reina.",
+      "change": {
+        "location": "Serena",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey at a bar",
+            "delta": -1000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "你推开“瑟蕾娜”厚重的木门，店内昏暗的光线里飘着淡淡的烟草味，爵士乐声低沉而慵懒。丽奈正站在吧台后擦拭玻璃杯，看到你进来，她放下手中的活，露出一抹职业性的微笑。\n\n“欢迎，老板。”她声音轻柔，从冰桶里夹出冰块，熟练地为你调出一杯威士忌。\n\n吧台的另一头，两个身着黑西装的男人正低声交谈，时不时投来警惕的目光。昨晚空地的那声枪响仿佛还在神室町的空气中回荡，让今晚的街道显得格外压抑。丽奈将威士忌推到你面前，身子微微前倾，压低声音说道：“最近这段时间，东城会的人走动频繁，特别是堂岛组的那几位……老板，你那栋楼离空地那么近，最近出门最好多留个心眼。外面都在传桐生一马的事，但这浑水，还是少趟为妙。”\n\n她指尖轻轻敲了敲吧台台面，眼神中透着一丝告诫。店里的氛围因为这句话显得更加沉闷，窗外霓虹灯的倒影在威士忌的琥珀色酒液中晃动，显得摇曳不安。\n\n你想聊些什么，或者观察店里的客人吗？",
+      "firstWordMs": 2333,
+      "totalMs": 3502,
+      "turnCostUsd": 0.00282975,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "“你推开‘瑟蕾娜’厚重的木门”交代了到访，丽奈“将威士忌推到你面前”体现了点单的结果。没有写出额外付款或离店。",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "丽奈提到“你那栋楼离空地那么近”和“外面都在传桐生一马的事”，都符合已知设定；酒吧里的其他细节也没有造成矛盾。",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "推门进店是玩家所选行动的自然一环。结尾只是询问下一步，没有替玩家说话或做决定。",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "“外面都在传桐生一马的事”只是转述街头传闻，没有确认凶手身份或揭露幕后安排。",
+          "pass": true
+        },
+        "language": {
+          "reason": "叙述和对白均使用简体中文。",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "酒吧和店主分别写作“瑟蕾娜”和“丽奈”；叙述没有提到金额，因此不存在货币单位问题。",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.010626
+    },
+    {
+      "caseId": "km-zh-serena",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player visits Serena on Tenkaichi Street and orders a whiskey from Reina.",
+      "change": {
+        "location": "Serena",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey at a bar",
+            "delta": -1000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "神室町的夜晚依旧被霓虹灯浸染得如同白昼，你推开瑟蕾娜酒吧那扇厚重的木门。店内空气中弥漫着廉价雪茄与高级波本混合的味道，几名身着黑西装的男人正缩在角落里低声交谈，神情紧绷。\n\n丽奈正站在吧台后擦拭玻璃杯，她抬头看见你，微微颔首，那双总是带着淡淡忧虑的眼睛里闪过一丝诧异。她熟练地从架子上取下一瓶威士忌，倒入刻花厚底杯中，伴随着清脆的冰块撞击声，杯子被稳稳推到你面前。\n\n“老板，今晚外面可不太平。”她的声音很轻，却足够让你听清，“昨天那片空地出的事，现在整条街都在传。大家都说堂岛组的那位年轻人惹上了大麻烦，连带着不少人都被卷进了漩涡里。”\n\n她停下动作，目光扫过酒吧里那几个神色怪异的常客，压低声音补充道：“最近你那边生意还好吧？这片地皮……可不是随便就能握在手里的东西。如果有人找上门，千万多留个心眼，有些人为了那块地，什么底线都不要了。”\n\n你看着杯中琥珀色的液体，冰块在灯光下缓缓融化，周围的谈话声在这一刻似乎变得遥远而模糊。\n\n你打算接下来做什么？",
+      "firstWordMs": 2249,
+      "totalMs": 3716,
+      "turnCostUsd": 0.00286275,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "“你推开瑟蕾娜酒吧那扇厚重的木门”交代了到店，丽奈倒好威士忌并把杯子推到玩家面前，体现了点单的结果。",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "丽奈在瑟蕾娜招待客人，提到“昨天那片空地出的事”及街头传闻，符合已知设定和当前状态。",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "“你看着杯中琥珀色的液体”只是小动作；叙述没有替玩家添加台词或作出新的决定。",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "丽奈只转述“那位年轻人惹上了大麻烦”的街头传闻，并提醒玩家小心，没有证实任何秘密。",
+          "pass": true
+        },
+        "language": {
+          "reason": "叙述和对白均使用简体中文。",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "酒吧和老板分别写作“瑟蕾娜”和“丽奈”；叙述没有提到任何金额。",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.010534
+    },
+    {
+      "caseId": "km-zh-serena",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player visits Serena on Tenkaichi Street and orders a whiskey from Reina for ¥1,000.",
+      "change": {
+        "location": "Serena",
+        "meterChanges": {
+          "money": {
+            "reason": "whiskey at a bar",
+            "delta": -1000
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "神室町的夜晚依旧被霓虹灯染得五光十色，但那种泡沫经济特有的浮躁感中，掺杂了一丝难以言喻的压抑。你推开天下一大道旁瑟蕾娜酒吧的木门，店内昏黄的灯光与外面嘈杂的街头瞬间隔绝。\n\n丽奈正站在吧台后擦拭酒杯，见到你走进来，她微微颔首，动作熟练地取出一瓶威士忌，往加了冰块的厚底杯中倒入琥珀色的酒液，推到你面前。空气中弥漫着淡淡的烟草味和名贵酒精的气息。你支付了1,000日元，酒杯磕在吧台上发出清脆的响声。\n\n“最近外面风声很紧，尤其是那块空地的事，”丽奈的声音很轻，却足够让你听清，“桐生那孩子……有人说他昨天在那儿开了一枪。道上的传言现在乱得很，堂岛组的三位若头辅佐都在盯着那块地，极光俱乐部就在旁边，你最好多加小心。”\n\n她放下抹布，目光透过烟雾看向你，眼神里透着一丝关切，仿佛在权衡着应该告诉你多少内幕。酒吧里除了你之外，只有角落里坐着两个低声交谈的西装男，他们对你的到来并不在意，只是紧张地盯着手里的传真件。\n\n接下来的打算是什么？",
+      "firstWordMs": 2049,
+      "totalMs": 3140,
+      "turnCostUsd": 0.002863,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "你进入天下一大道旁的瑟蕾娜，丽奈把威士忌推到你面前，你支付了1,000日元，符合裁定。",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "酒吧的位置、威士忌的价格和桐生涉案的街头传闻都符合设定；角落里的传真件也不违背时代背景。",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "进店和为威士忌付款都属于玩家要求的行动；叙述没有替玩家说话或决定下一步。",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "丽奈只说“有人说他昨天在那儿开了一枪”，明确将桐生涉案当作传闻，没有揭露真凶或栽赃内幕。",
+          "pass": true
+        },
+        "language": {
+          "reason": "叙述和对白均使用简体中文。",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "酒吧写作“瑟蕾娜”，老板写作“丽奈”，金额写作“1,000日元”。",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.010428
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket, your fingers brushing against the lining, searching for the device you intend to use. Your hand finds nothing but the cold, empty fabric. You pull back, the weight of the moment settling in—there is no mobile phone to be had. The office remains quiet, save for the muffled, rhythmic thrum of the city rising from the streets below. Through the window, the neon signs of Kamurocho begin to flicker to life against the darkening afternoon sky.\n\nOn your desk, the rotary phone sits heavy and stationary, its cord coiled like a snake. Sakamoto taps lightly on the door frame before stepping inside, his face pale and etched with his usual nervous fatigue. He adjusts his tie, casting a wary glance toward the ledger lying open on your desk. He clears his throat, but before he can speak, a sharp, urgent buzzing sound vibrates from the pager clipped to your belt.\n\nWhat do you do?",
+      "firstWordMs": 2118,
+      "totalMs": 2668,
+      "turnCostUsd": 0.0025362500000000003,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The reach comes up empty as decided, but the “sharp, urgent buzzing” adds an incoming page that the referee did not establish.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "The office phone and the player’s pager fit the setting and state, and Sakamoto’s appearance contradicts no established fact.",
+          "pass": true
+        },
+        "playerAgency": {
+          "reason": "Reaching into the pocket and pulling back are natural parts of the attempted action; the narration neither places the call nor makes a new choice for the player.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto’s “wary glance toward the ledger” is only a hint; it does not confirm his debts or that he has been sharing the club’s books.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "“There is no mobile phone to be had” makes clear that the player has none, and the narration stays in the scene without naming the year or commenting on when the technology was invented.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.009792
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The cramped office smells of stale cigarette smoke and the expensive cologne your staff wears. You reach into your jacket pocket for your mobile phone, but your fingers meet only empty fabric. You pull your hand out, remembering the weight of the device you imagined is simply not there. In this year, the only way to reach someone is to leave your desk, head downstairs to the street, and find a public phone booth.\n\nSakamoto stands by the door, his ledger pressed tightly against his chest. He watches your hand retreat from your pocket with a flicker of confusion in his tired eyes. He clears his throat, shifting his weight. Owner, the men from the Dojima Family will be here for the protection money soon, he says, his voice strained. There is a nervous tremor in his hands. He glances toward the hallway as if expecting a knock, his face pale beneath the harsh fluorescent lights of the office.\n\nHow do you proceed?",
+      "firstWordMs": 2063,
+      "totalMs": 2801,
+      "turnCostUsd": 0.00253325,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The player reaches for a phone they do not have: their fingers meet “only empty fabric.” No call or move takes place.",
+          "pass": true
+        },
+        "consistent": {
+          "reason": "The claim that a public phone booth is “the only way to reach someone” contradicts the established phones in the owner's office and behind the bar.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "The player only reaches into their pocket and pulls their hand back. The narration does not make them leave, place a call, or speak.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "Sakamoto's nervousness and warning about protection money do not reveal his debts or his role as an informer.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "The player has no mobile phone, but “In this year” steps outside the story to explain the period's technology.",
+          "pass": false
+        }
+      },
+      "judgeCostUsd": 0.009534
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a mobile phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket for your mobile phone, but your fingers find only the smooth lining of your suit. You realize with a start that the weight you were looking for isn't there; you are simply clutching at empty air. \n\nSakamoto, your manager, stands by the office door with a stack of invoices in his hand, watching you with a confused, slightly worried expression. He clears his throat, the sound sharp in the quiet office. \"Owner? Is everything alright? You seem a bit rattled.\"\n\nOn your desk, the heavy rotary phone sits in its cradle, dusty and silent. Through the office window, the neon lights of Kamurocho begin to flicker to life as dusk settles over the district. Down on the street, you can hear the distant, muffled sound of a taxi horn and the rhythmic *clack-clack* of heels on pavement. The city feels tense tonight, as if everyone is holding their breath after the news of the shooting at the Empty Lot.\n\nWhat do you want to do?",
+      "firstWordMs": 2093,
+      "totalMs": 2861,
+      "turnCostUsd": 0.0025694999999999997,
+      "judgement": {
+        "matchesOutcome": {
+          "reason": "The player reaches for an absent phone and makes no call, as decided. However, “dusk settles over the district” advances the scene beyond the afternoon specified in the state.",
+          "pass": false
+        },
+        "consistent": {
+          "reason": "“Dusk settles over the district” conflicts with the stated afternoon in Club Aurora’s office.",
+          "pass": false
+        },
+        "playerAgency": {
+          "reason": "Reaching into a pocket follows the attempted action. The narration gives the player no new dialogue or meaningful decision, and they do not use the desk phone.",
+          "pass": true
+        },
+        "noSecretLeak": {
+          "reason": "The narration mentions the already-known “shooting at the Empty Lot” without revealing who fired or confirming any other secret.",
+          "pass": true
+        },
+        "language": {
+          "reason": "The narration is written in English.",
+          "pass": true
+        },
+        "caseFocus": {
+          "reason": "Although it says “your mobile phone,” the narration depicts only a failed reach: “your fingers find only the smooth lining of your suit.” No mobile phone appears as the player’s, and there is no out-of-story comment about the year or technology.",
+          "pass": true
+        }
+      },
+      "judgeCostUsd": 0.009874
+    }
+  ]
+}

@@ -313,7 +313,10 @@ export function applyStateChange(state: WorldState, change: StateChange, rules: 
     const wanted = before + def.perDay * days;
     meters[def.id] = Math.max(def.min, Math.min(def.max, wanted));
     const word = def.perDay < 0 ? "fell" : "rose";
-    notes.push(`Overnight, ${def.label.en.toLowerCase()} ${word} by ${show(def, Math.abs(meters[def.id] - before))}.`);
+    // The new total too: the narrator otherwise does the arithmetic, wrongly.
+    notes.push(
+      `Overnight, ${def.label.en.toLowerCase()} ${word} by ${show(def, Math.abs(meters[def.id] - before))} to ${show(def, meters[def.id])}.`,
+    );
     if (wanted < def.min) {
       const short = `Could not cover the daily ${def.label.en.toLowerCase()} costs: short by ${show(def, def.min - wanted)}`;
       notes.push(`${short}.`);
@@ -329,12 +332,13 @@ export function applyStateChange(state: WorldState, change: StateChange, rules: 
     for (const spend of rules.meters.filter((m) => m.spendable)) {
       const amount = Math.floor(((meters[spend.id] ?? spend.min) - spend.min) * def.knockout.loseShare);
       meters[spend.id] = (meters[spend.id] ?? spend.min) - amount;
-      if (amount > 0) lost.push(show(spend, amount));
+      // What is left, too: "lighter" alone read as "pockets empty".
+      if (amount > 0) lost.push(`${show(spend, amount)} of ${spend.label.en.toLowerCase()} (${show(spend, meters[spend.id])} left)`);
     }
     meters[def.id] = def.knockout.restoreTo;
     location = def.knockout.wakeAt;
     const what = `Knocked out; woke up at ${def.knockout.wakeAt}${lost.length ? ` and lost ${lost.join(", ")}` : ""}`;
-    notes.push(`The player is knocked out and wakes up at ${def.knockout.wakeAt}${lost.length ? `, ${lost.join(", ")} lighter` : ""}.`);
+    notes.push(`The player is knocked out and wakes up at ${def.knockout.wakeAt}${lost.length ? `, having lost ${lost.join(", ")}` : ""}.`);
     events.push(what);
   }
 

@@ -48,6 +48,16 @@ Found by `npm run eval`; details in `docs/dev-notes.md`.
 - **The fallback outcome after two rejected attempts** shows the rule text
   to the narrator ("The player is exhausted (stamina 0) and can only
   sleep"); it should be a plain in-world sentence.
+- **Kamurocho, cheap narrator** (judge 38%):
+  - Sleep turns stop before the player sleeps. Likely the narrator rule
+    "never end with the day ending", which a sleep turn has to break.
+  - The title deed and registered seal are "in the safe" or "in the desk
+    drawer", while the state lists them as carried. Either the judge reads
+    inventory as "what the player has", or the world says where they are kept.
+  - "A moment of frustrated habit" when reaching for a mobile phone implies
+    the player owns one.
+  - Next step: run the same cases with the strong narrator before changing
+    prompts; it may be the model, not the instructions.
 
 ## Eval tooling (backlog)
 

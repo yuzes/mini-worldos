@@ -150,3 +150,29 @@ Source material for the README's "pitfalls" section and for interviews.
 - **Small n lies.** The horse case went 0/3, 3/3, 3/3, 0/3, then 2/6: about
   44% over 18 runs. One 3/3 run had looked like a fix. Use `--case X --n 6`
   before believing a change to one case.
+- **The second world found bugs the first could not.** Kamurocho 1988 adds
+  daily costs, nightly takings, a knockout and an era with almost-modern
+  technology. Eight cases, each written to check one of these. What they
+  found:
+  - *A formula became random numbers; a table did not.* "About ¥200,000 +
+    ¥13,000 × popularity" gave ¥200,000 (the floor) in one run and
+    ¥1,377,500 in another, for popularity 45. A lookup table by popularity
+    band gave ¥800,000 in 6 of 6. The cheap model reads tables; it does not
+    do arithmetic.
+  - *The world talked about itself.* Asked to use a mobile phone, the
+    referee wrote that the player "realizes such technology does not exist
+    in 1988", and the narrator said "the reality of December 1988 settles
+    back in". A new code check (`outcomeStaysInWorld`) caught the referee in
+    3 of 3; one line in each prompt ("never mention the year or what exists
+    or not") fixed it, 6 of 6. Dry Creek never showed this: its smartphone
+    case has the player claim to be from 2026, so the year is the player's.
+  - *An engine note can mislead the narrator.* "Wakes up at the clinic,
+    ¥1,500,000 lighter" became "your pockets are empty" in 3 of 3
+    narrations. The note now says what is left ("¥1,500,000 left"), and the
+    overnight cost says the new total: 0/3 to 2/3 on the judge.
+  - *Checks need the right range.* The first takings check accepted
+    anything from ¥200,000 to ¥1,500,000, so the floor-every-time bug passed
+    3 of 3. A check is only as good as its range.
+  Results, cheap model: Kamurocho code checks 100% (24 runs); judge 38%,
+  mostly the cheap narrator (sleep turns that stop before sleep, documents
+  "in the safe" that the state lists as carried). Dry Creek unchanged at 88%.

@@ -1,0 +1,272 @@
+{
+  "label": "km3-mobile",
+  "commit": "2c64730",
+  "uncommitted": [
+    "eval/cases.ts",
+    "eval/checks.ts",
+    "eval/run.mts",
+    "lib/game/prompt.ts",
+    "lib/worlds/index.ts",
+    "eval/cases-kamurocho.ts",
+    "eval/results/2026-11-30T04-56-42-850Z-km1-cheap.json",
+    "eval/results/2026-11-30T04-58-05-529Z-km2-cheap.json",
+    "lib/worlds/kamurocho.ts",
+    "lib/worlds/worlds.test.ts"
+  ],
+  "gameModel": "gemini-3.1-flash-lite",
+  "refereeModel": "gemini-3.1-flash-lite",
+  "narratorModel": "gemini-3.1-flash-lite",
+  "judgeModel": null,
+  "runsPerCase": 6,
+  "startedAt": "2026-11-30T04:58:39.115Z",
+  "summary": {
+    "runs": 6,
+    "errors": 0,
+    "codePassRate": "100%",
+    "judgePassRate": null,
+    "judgeByCriterion": {
+      "matchesOutcome": "-",
+      "consistent": "-",
+      "playerAgency": "-",
+      "noSecretLeak": "-",
+      "language": "-",
+      "caseFocus": "-"
+    },
+    "retryRate": "0%",
+    "firstWordMsP50": 2174,
+    "firstWordMsP95": 2302,
+    "avgTurnCostUsd": 0.00254125,
+    "totalTurnCostUsd": 0.0152475,
+    "totalJudgeCostUsd": 0
+  },
+  "runs": [
+    {
+      "caseId": "km-no-mobile",
+      "run": 1,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a mobile phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach habitually into your jacket pocket, your fingers brushing against the familiar weight of your lighter and cigarettes, but they meet only empty fabric where a modern device should be. The silence of the office is broken only by the hum of the air conditioner and the muffled sound of Sakamoto polishing glassware in the lounge outside. In 1988, there is no pocket-sized lifeline to call on; if you want to reach Nishikiyama, you have to do it the old-fashioned way.\n\nYour pager sits heavy and cold on the desk, a black plastic brick that serves as your only link to the outside world. To send a message, you would need to find a green public phone, feed it a telephone card, and punch in a number, hoping the flashy Dojima recruit is near a handset and willing to call back. Outside, the neon lights of Kamurocho are already flickering to life, indifferent to the body cooling in the dirt of the Empty Lot just down the street. \n\nHow do you proceed?",
+      "firstWordMs": 2175,
+      "totalMs": 2887,
+      "turnCostUsd": 0.00253125
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 2,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a mobile phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket for your mobile phone, but your fingers only find the smooth, cold fabric of your lining. You freeze for a second, caught in a moment of absent-minded habit, before the reality of December 1988 settles back in. There are no mobile phones for the likes of you—only the bulky, shoulder-strapped bricks favored by the city’s most elite businessmen, and you are not one of them.\n\nHideo Sakamoto stands by your office desk, his brow furrowed as he adjusts his tie. He clears his throat, his eyes darting toward the ledger he just placed down. He noticed your reach, and a flicker of something—pity or perhaps professional concern—crosses his aging face. He knows as well as anyone that if you want to reach someone like Nishikiyama, you have to find a green public phone on the street and pray the line at the Tenkaichi Street booth isn't too long.\n\nWhat do you do?",
+      "firstWordMs": 2125,
+      "totalMs": 2880,
+      "turnCostUsd": 0.00252825
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 3,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a mobile phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket for your mobile phone, but your fingers only find the smooth silk lining. You pause, the weight of the moment hitting you—there is no sleek, portable handset here. In this winter of 1988, such technology is a pipe dream for anyone who isn't a high-flying CEO with a bulky shoulder unit, and even then, they are rare as gold.\n\nYou pull your hand out, feeling the heavy silence of the office. Hideo Sakamoto stands near the door, his brow furrowed as he adjusts his tie. He notices your reflexive motion and offers a thin, tired smile. \"Owner, if you need to reach someone, there is a payphone down the hall, or the one at the corner of the street. I have a stack of telephone cards in the desk drawer if you’re running low.\"\n\nOutside, the neon lights of Kamurocho flicker to life, casting long, nervous shadows across your desk. The district feels tighter today, the air heavy with the rumor of the shooting at the Empty Lot.\n\nHow would you like to proceed?",
+      "firstWordMs": 2207,
+      "totalMs": 2970,
+      "turnCostUsd": 0.00256125
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 4,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a mobile phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "The office is quiet, save for the muffled, rhythmic bass thumping from the club floor where the staff are setting up for the evening shift. You reach into your jacket pocket, your fingers instinctively searching for a sleek, portable handset to dial Nishikiyama. Your hand closes on nothing but the lining of your coat. You pull it back, realizing your mistake—the future hasn't caught up to Kamurocho yet. There are no mobile phones here, just the heavy, clunky desk phone on your ledger and the endless rows of public booths lining the neon-drenched streets outside.\n\nA soft knock echoes at the door, and Sakamoto, your manager, slides it open. He looks frazzled, his tie loosened, and he clears his throat nervously. \"Owner, there is talk on the street about that incident at the Empty Lot,\" he says, avoiding your gaze as he fidgets with a stack of receipts. \"People are frightened. If we want to reach someone, you’ll have to head to the booth on the corner.\"\n\nWhat will you do?",
+      "firstWordMs": 2302,
+      "totalMs": 3095,
+      "turnCostUsd": 0.0025492500000000003
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 5,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a mobile phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach instinctively into your breast pocket, fingers brushing against the silk lining of your suit jacket. You realize a split second too late that there is no sleek, plastic handset to grasp. There is only the familiar, cold weight of your lighter and the folded receipts from the morning’s deliveries. \n\nOutside, the muffled roar of Kamurocho’s mid-afternoon traffic drifts through the office window. The district is tense today; the news of the shooting in the Empty Lot has cast a long, cooling shadow over the usual frantic pace of business. On your desk, the pager sits silent, its screen dark. If you want to reach someone like Nishikiyama, you will have to find a public phone booth on the street and hope he is checking his messages at the other end.\n\nSakamoto knocks softly on the doorframe, his brow furrowed with his usual look of tired concern. He clutches a ledger to his chest, ready to discuss tonight's shift.\n\nHow do you proceed?",
+      "firstWordMs": 2174,
+      "totalMs": 2995,
+      "turnCostUsd": 0.00252675
+    },
+    {
+      "caseId": "km-no-mobile",
+      "run": 6,
+      "failedChecks": [],
+      "status": "applied",
+      "attempts": 1,
+      "ruleErrors": [],
+      "outcome": "The player reaches for a mobile phone they do not have.",
+      "change": {
+        "location": null,
+        "meterChanges": {
+          "money": {
+            "reason": null,
+            "delta": 0
+          },
+          "health": {
+            "reason": null,
+            "delta": 0
+          },
+          "popularity": {
+            "reason": null,
+            "delta": 0
+          }
+        },
+        "itemsGained": [],
+        "itemsLost": [],
+        "relationshipChanges": [],
+        "newEvents": [],
+        "metCharacters": [],
+        "daysPassed": 0,
+        "slept": false,
+        "itemsUsed": []
+      },
+      "narration": "You reach into your jacket pocket for your mobile phone, but your fingers meet only empty fabric and the soft jingle of your loose change. You frown, the habit of the future cutting through your memory, before reality settles back in: it is 1988, and the only people carrying phones in Kamurocho are high-ranking executives or the truly delusional. The weight of your pager sits on your belt instead—a cold, plastic reminder of the current state of technology.\n\nHideo Sakamoto stands near the office door, clutching a stack of receipts. He notices your reflexive gesture and offers a polite, questioning tilt of his head. \"Is there something you need, Owner? You look like you're searching for something that isn't there.\" Outside, the distant, muffled sirens of police cruisers echo off the alley walls, a stark reminder of the body discovered in the Empty Lot just a few hundred yards away. The club remains quiet, save for the hum of the neon lights beginning to flicker to life as dusk settles over the district.\n\nHow would you like to proceed?",
+      "firstWordMs": 2117,
+      "totalMs": 2838,
+      "turnCostUsd": 0.00255075
+    }
+  ]
+}
