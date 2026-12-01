@@ -23,7 +23,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {/* On every page; mt-auto keeps it at the bottom of short pages. */}
+        <footer className="mt-auto py-6 text-center text-sm text-zinc-500">
+          Made by{" "}
+          <a
+            href="https://nathan.is-creat.ing/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-zinc-800 dark:hover:text-zinc-200"
+          >
+            Yuze (Nathan) Su
+          </a>
+        </footer>
+      </body>
     </html>
   );
 }
